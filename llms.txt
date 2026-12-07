@@ -1,0 +1,112 @@
+# Miguel Cubillos · GIS engineer (independent studio, Bogotá)
+
+> Cadastral and geodetic engineer. I turn BIM models, drone and satellite images and field data into maps, digital twins and apps that a team can use and maintain. Remote, by assignment, from Bogotá (GMT-5). Site in Spanish and English: https://cubillos22.github.io/ (English: https://cubillos22.github.io/?lang=en).
+
+## Three inputs, one result
+
+- Plans and BIM models: Indoor maps with routes, accessibility and digital twins. Metro stations, university campuses, a school.
+- Drone and satellite images: 3D models, orthophotos, radar and local-scale climate. Point clouds, InSAR, LiDAR, weather stations.
+- Field and live data: Field capture, emergencies and real-time transport. Surveys, databases you can check, moving buses.
+
+## Six cases, each with a measured number and a written limit
+
+- [Bogotá Metro: from the BIM model to a station you can navigate](https://cubillos22.github.io/#metro): 12 min on foot and 14 in a wheelchair, entrance to entrance between two stations. Limit: It is a demonstration: times come from the model, not from a site measurement.
+- [A drone video turned into a georeferenced 3D cloud](https://cubillos22.github.io/#lingbot): 3.71 m of error against the GPS on 4.47 million points; 0.88 m on the low flight. Limit: The error is against the drone GPS, not ground control points.
+- [M7.4 earthquake: a damage database you can check, in 24 hours](https://cubillos22.github.io/#sismo): 83 checked sources: every point enters the map with three or more. Limit: It does not replace the official damage assessment.
+- [Live buses from the city open feed](https://cubillos22.github.io/#buses): 30 s between updates, with heading and speed calculated because the feed sends them empty. Limit: Positions arrive 75 to 100 seconds late, and the task has been paused since 13 November.
+- [Bringing climate data to local scale](https://cubillos22.github.io/#downscaling): 585 stations in Colombia and 50 in Ecuador, 1991–2020, in a workflow anyone can run again. Limit: Ecuador has only 50 stations, and the islands were left out.
+- [A 230 kV corridor read from public LiDAR](https://cubillos22.github.io/#energia-demo): 14.8 M points: 5 structures detected and 4 spans with adjustable sag and clearance. Limit: The conductor is modelled: the cloud barely records the wires.
+
+## Services
+
+- BIM to indoor maps with routes: Revit or CAD models to floor-aware maps, walking and accessible network, 2D/3D viewer. Deliverable: services, viewer and documented network.
+- Map series with Python: ArcPy and ModelBuilder for large map production, data loads and publishing. Deliverable: scripts, templates and user guide.
+- GIS portals and apps: Set up or organise ArcGIS Enterprise or Online: services, permissions, dashboards, Experience Builder, Survey123 and QuickCapture. Deliverable: configured platform and handover.
+- Radar, InSAR and imagery with clear limits: Sentinel-1, multispectral and Planet; maps that keep measured and modelled apart. Deliverable: maps and a scope report.
+- Risk and emergencies: Event and damage databases you can check, public dashboards and layers to decide fast. Deliverable: database with sources, dashboard and written limits.
+- GIS workshops and labs: Hands-on courses for teams that receive a solution and must maintain it. Deliverable: guides, exercises and sessions.
+
+## Frequent questions
+
+- Where do you work from, and at what hours? From Bogotá, GMT-5: the same working day as the US East Coast, and my mornings overlap with the afternoon in Europe. I work remotely and we meet by video call.
+- How do we start? By assignment. With one call and a sample of the data we agree on scope, deliverable and end date, and I quote per batch before starting.
+- Which software and licences? I work on the client's platform and licences, or with open source: QGIS, PostGIS and Python. I do not resell licences.
+- What about confidentiality? I sign a non-disclosure agreement when the project needs it. What you see on this site is my own demos, open data or material that is already public.
+- Which language do we work in? Native Spanish and conversational English (B1), with three years of daily work in English for teams in the UK and Ireland. I deliver the documentation in Spanish or in English.
+- What do you not do? I do not sign drawings or certify measurements: I do not replace the locally licensed surveyor or engineer. I prepare the data, the models and the maps so that professional can review and sign them.
+
+## Work archive
+
+### BIM–GIS and indoor maps
+- [Bogotá Metro: from BIM models to a station you can navigate](https://cubillos22.github.io/#metro): Two stations, Calle 63 and Calle 72, with a walking and wheelchair network, a 3D scene and live buses.
+- [Universidad Nacional: from floor plan to a route between floors](https://cubillos22.github.io/#unal): Indoor pilot I presented at the CUE 2026 plenary. The pilot is private to the client, so it is shown here as video.
+- [A second campus from two Revit models that did not match](https://cubillos22.github.io/#revit-unidades): When I put the two models together, one block was in feet and the other in metres. I found it from the door sizes and the floor heights, before migrating anything.
+- [A whole school: from five CAD drawings to a BIM with building systems and sensors](https://cubillos22.github.io/#colegio): I took the five CAD drawings of a four-level school, from a training exercise, and built the model in Revit by reading the drawings with Python: walls, doors, columns and rooms. Then I added the building systems as native MEP and 708 sensors with their ID, ready for an indoor map and for real-time data.
+
+### Risk management
+- [M7.4 earthquake: a damage database you can check, in 24 hours](https://cubillos22.github.io/#sismo): The map reads the public service I built, live: every point has at least three sources and its precision level.
+- [Count right before you show: cleaning the earthquake reports](https://cubillos22.github.io/#calidad-sismo): The dashboard counted 1,376 “severe or destroyed” structures, but only 737 had real damage: 735 records that were not damage (supply requests, missing people, shelters) carried a severity inherited from the community map. I split urgency from damage and the chart stopped inflating.
+- [When a map is not enough to say the ground moved](https://cubillos22.github.io/#insar): I compared 11 Sentinel-1 interferograms of the same earthquake with the USGS fault model, and wrote down what the radar could not confirm.
+- [Radar for Síor: the Morocco earthquake and the Samoa islands](https://cubillos22.github.io/#insar-sior): For Síor Consulting I made the radar interferometry (InSAR) maps that show how the ground moved: the 2023 Morocco earthquake, the Samoa islands in 2018, Jamaica, Ireland and Western Australia. They are still online, and here you can explore them live.
+- [Setting priorities for El Niño, municipality by municipality](https://cubillos22.github.io/#susceptibilidad): Event patterns 2010–2026 and a susceptibility model for Colombia and Ecuador, which I presented at Universidad Distrital GIS Day.
+
+### Environment and climate
+- [Bringing climate data to local scale](https://cubillos22.github.io/#downscaling): A reproducible downscaling workflow with stations in Colombia and Ecuador, in notebooks that run from any folder.
+- [Groundwater data for a railway and for mining](https://cubillos22.github.io/#hidro): At Síor I managed groundwater data and the links between databases and GIS for the HS2 railway in the UK, and I prepared groundwater information and maps for a gold mine in Australia, with a site visit.
+- [Climate vulnerability in three regions](https://cubillos22.github.io/#vulnerabilidad): Data processing for a climate vulnerability study in Africa, Latin America and the Caribbean.
+
+### Cartography
+- [Map sheets that keep measured and modelled apart](https://cubillos22.github.io/#laminas): A3 and A1 sheets of the Chocó earthquake: the USGS model is labelled as a model, with its source written on the sheet.
+- [Map series that do not depend on one person](https://cubillos22.github.io/#series): Engineering teams in the UK and Australia needed repetitive, consistent map series. At Síor I standardized templates, automated batch exports with Python and ModelBuilder and wrote production guides to ISO standards.
+- [Maps that read well in an auditorium](https://cubillos22.github.io/#proyectar): I remade the GIS Day maps with hypsometric relief and shading, and a temperature scale saturated at ±1 °C, where 97% of the land falls. The first ones looked washed out on the projector.
+
+### Remote sensing, drones and LiDAR
+- [From a GitHub repository to a 3D twin: a drone video turned into a georeferenced point cloud](https://cubillos22.github.io/#lingbot): I saw an AI model on LinkedIn that rebuilds 3D from a video. I cloned the repository, ran it on my laptop with my own drone flights over north Bogotá, georeferenced it with the flight telemetry and compared it with classic photogrammetry. All local, with no cloud and no credits.
+- [Bogotá's university campus in 3D from open data](https://cubillos22.github.io/#ciudad-3d): I downloaded the 5 cm orthophoto and the 50 cm surface and terrain models from Catastro Bogotá's open services, and built the campus in 3D: buildings with height by floors, a mesh and a colour cloud you can explore.
+- [A Melbourne park at 1.7 cm per pixel](https://cubillos22.github.io/#melbourne): On a trip to Australia I flew my drone over an urban park: 60 photos in about 8 minutes, at about 31 m. The next day I had an orthomosaic and a surface model, and I georeferenced the orthomosaic in ArcGIS. In the viewer, a curtain moves from the image to the relief with the mouse.
+- [Which part of the point cloud is ground?](https://cubillos22.github.io/#lidar): Labs with 25.4 million LiDAR points: terrain and surface models, relative heights and slopes, so beginners do not mix up surface and ground.
+- [One drone flight, with and without GNSS correction](https://cubillos22.github.io/#dron): I processed the same flight in Metashape with and without GNSS correction, and in Drone2Map: 341 of 346 images calibrated over about 4 hectares.
+- [A Gaussian splat trained on a laptop](https://cubillos22.github.io/#splat): In August Gaussian splats did not run for me. In November I got them working with a build that ships the graphics-card part already compiled: about 260 images of my own 3D model, trained on a 6 GB card, and a web viewer that opens the result with nothing to install.
+
+### Web GIS platforms
+- [A demo portal that opens without a login](https://cubillos22.github.io/#portal-metro): I organised the public items of the Metro twin with a demo-use notice and real thumbnails, and tested them with no session.
+- [Full metadata, even in an emergency](https://cubillos22.github.io/#metadatos): The 15 earthquake items have a summary, description, credits, a CC BY 4.0 licence and the real extent; the 4 data items also carry ISO 19139 metadata.
+- [A geoscience hub and its InSAR maps for Síor](https://cubillos22.github.io/#hub-sior): I built the public geoscience hub of Síor Consulting, the hydrogeology consultancy in Cork where I was a GIS analyst from 2021 to 2024, and its viewers by region. I also made the radar interferometry (InSAR) products: ground displacement in Ireland, Western Australia, Jamaica and Samoa, the deformation from the 2023 Morocco earthquake, and terrain models of Cork and the UK.
+- [More than 60 silent failures, written down](https://cubillos22.github.io/#fallos-mudos): I keep a log of platform failures that give no error: the service says everything went well and nothing changed, a field name turns to lowercase when it is published, a dashboard stops opening because of one line in its configuration. Each note has the symptom, the cause and the fix I tested.
+
+### Developer
+- [Live buses from the city open feed](https://cubillos22.github.io/#buses): A layer that updates every 30 seconds, with heading and speed calculated, because the feed sends them empty.
+- [A phased migration you can run again](https://cubillos22.github.io/#migracion): Phase scripts and a notebook to move 21,891 2D polygons into the university indoor model, checked with zero orphan records.
+- [Notebooks that do not fail silently](https://cubillos22.github.io/#notebooks): In the climate notebooks, elevation came in empty with no warning in 14.6% of Colombia rows and 44.6% of Ecuador rows. I switched the reading to pandas and it came in complete.
+
+### Vibe coding, with checks
+- [This site and its live viewers](https://cubillos22.github.io/#este-sitio): I built it with an AI agent: three own viewers (the drone 3D cloud, the El Niño layer map and the earthquake map read live) and the link to the public apps. I tested every link with no session before publishing it.
+- [One agent writes, another audits](https://cubillos22.github.io/#dos-agentes): On the Metro twin one agent writes and publishes, and another reviews in read-only mode. The check script passed 119 tests with no failures on 17 November.
+- [An AI assistant connected to GIS, Revit and Blender](https://cubillos22.github.io/#asistente-mcp): I connected an AI assistant to an ArcGIS Enterprise portal, to Revit and to Blender with the MCP protocol. On the portal it finds layers, describes them and queries data with my own permissions; in Revit it counts the elements of a model and cannot change it.
+
+### Teaching
+- [CUE 2026 plenary: the territory does not end at the door](https://cubillos22.github.io/#cue): I presented the Universidad Nacional indoor pilot to more than 3,500 people. “I was surprised by the progress Miguel Cubillos presented with the digital twin,” wrote Camilo Guzmán (translated).
+- [Three GIS modules at Universidad Libre](https://cubillos22.github.io/#ulibre): I prepared and taught modules 1 to 3 of a GIS diploma: 15 hours in July 2026.
+- [A field-capture guide with oriented photos](https://cubillos22.github.io/#guia-campo): 22 pages, 23 figures and a 40-minute workshop for a GIS user event. I worked out the field of view from the phone EXIF data: 24 mm in 9:16 gives 45° and 74°.
+- [From the field plot to the data: a farming workshop with imagery and surveys](https://cubillos22.github.io/#taller-agro): I designed a two-session workshop for 30 instructors of a farming training network: an exercise with Sentinel-2 images to read crop vigour, a field survey with 30 practice plots, and a map of the region with 15 open layers.
+- [Regional events, GIS Day and workshops](https://cubillos22.github.io/#charlas): In 2025 I organised and presented university events in Barranquilla, Manizales, Bucaramanga and Bogotá, and an Arcade workshop with AI at CUE. In 2026 I presented the El Niño analysis at Universidad Distrital GIS Day.
+
+### Defence
+- [A 120-hour GIS diploma](https://cubillos22.github.io/#diplomado): Three cohorts (2025-1, 2025-2 and 2026-1) at a defence-sector training school. Participants who started with no GIS end up making their own maps to institutional specifications.
+- [A whole course in one file, offline](https://cubillos22.github.io/#paquete): I delivered the course material as one HTML file that works without internet: 16 modules and 66 concepts, 42 presentations (16 of my own, with 146 slides), 703 slide views, 20 videos and a 3D atlas with 7 stations and 37 concepts, with missions for the student.
+- [A map series from one approved template](https://cubillos22.github.io/#cartas): I replicated three thematic map sheets from the fourth, already approved one, with 31 layers each, so the series came out consistent.
+- [Talk at an international strategic intelligence conference](https://cubillos22.github.io/#congreso): I presented the use of GIS for analysis at the 6th International Strategic Intelligence Conference.
+
+### Valuation and cadastre
+- [Degree project: an automated assessment system to certify appraisers](https://cubillos22.github.io/#tesis): My degree project in Cadastral and Geodetic Engineering, done as an internship at the Registro Nacional de Avaluadores, with Gerardo Andrés Patiño Montoya and supervised by Edwin Robert Pérez Carvajal. The certification exam was scored by hand, and we moved it to Moodle with automated scoring.
+- [Valuation reports for land restitution and credit](https://cubillos22.github.io/#lonja): As a valuation analyst I prepared reports for land restitution and for mortgage feasibility.
+- [Parcel surveys in the field and the office](https://cubillos22.github.io/#predial): Field work and office clean-up, valuation databases, and physical and geo-economic homogeneous zones.
+
+### Energy and supply
+- [From the factory to the tower, on one map](https://cubillos22.github.io/#energia-demo): A demo you can play with: a supply board with a cut-off date and delay simulation, a real 230 kV corridor processed from public LiDAR with adjustable sag and clearance, and an inspection form that sends the data back to the map.
+
+## Contact
+
+- Email: cubillosmiguel__@hotmail.com
+- LinkedIn: https://www.linkedin.com/in/miguel-cubillos/
+- Portfolio PDF: https://cubillos22.github.io/Miguel_Cubillos_GIS_Portfolio.pdf

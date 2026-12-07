@@ -1,7 +1,7 @@
 /* Estudio: idioma, tema, cordón, linterna, índice y scroll. */
 (() => {
   const d = document, html = d.documentElement;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = document.documentElement.classList.contains("calm");   // lo fija el script del <head>: sistema + eleccion guardada
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const store = {
     get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -59,8 +59,21 @@
   d.addEventListener("estudio:lang", syncLightLabels);
   const saved = store.get("light");
   setLight(saved ? saved === "1" : !matchMedia("(prefers-color-scheme: dark)").matches);
-  const toggleLight = () => { const on = !html.classList.contains("lamp-on"); setLight(on, { save: true }); };
-  pullBtns.forEach(b => b.addEventListener("click", () => { if (b.dataset.dragged === "1") { b.dataset.dragged = ""; return; } toggleLight(); }));
+  // ink fill: el tema nuevo se abre en círculo desde el interruptor (View Transitions); sin soporte, cambia de una
+  const toggleLight = src => {
+    const on = !html.classList.contains("lamp-on"), go = () => setLight(on, { save: true });
+    if (reduce || !d.startViewTransition) return go();
+    const r = src && src.getBoundingClientRect ? src.getBoundingClientRect() : null;
+    const x = r ? r.left + r.width / 2 : innerWidth / 2, y = r ? r.top + r.height / 2 : 0;
+    const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    html.classList.add("vt-run");
+    const vt = d.startViewTransition(go);
+    vt.ready.then(() => html.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] },
+      { duration: 620, easing: "cubic-bezier(.77,0,.175,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+    vt.finished.finally(() => html.classList.remove("vt-run"));
+  };
+  const bulb = d.querySelector(".lamp .bulb");
+  pullBtns.forEach(b => b.addEventListener("click", () => { if (b.dataset.dragged === "1") { b.dataset.dragged = ""; return; } toggleLight(b.classList.contains("lamp-pull") && bulb ? bulb : b); }));
   // el cordón se estira al arrastrar (con amortiguación) y vuelve con resorte
   const cord = d.querySelector(".lamp-pull");
   if (cord) {
@@ -73,7 +86,7 @@
       if (y0 === null) return; y0 = null; html.classList.remove("is-pulling");
       str.style.transition = bead.style.transition = reduce ? "none" : "transform .55s cubic-bezier(.34,1.56,.64,1)";
       set(0);
-      if (pulled > 16) { cord.dataset.dragged = "1"; toggleLight(); }
+      if (pulled > 16) { cord.dataset.dragged = "1"; toggleLight(bulb || cord); }
     };
     cord.addEventListener("pointerup", end); cord.addEventListener("pointercancel", end);
   }
@@ -109,7 +122,7 @@
       lit.style.setProperty("--lx", lp.lx.toFixed(1) + "%"); lit.style.setProperty("--ly", lp.ly.toFixed(1) + "%");
     }
     if (peek && peek.classList.contains("is-on")) {
-      pp.x = lerp(pp.x, m.x, .15); pp.y = lerp(pp.y, m.y, .15);
+      pp.x = lerp(pp.x, m.x, .2); pp.y = lerp(pp.y, m.y, .2);
       peek.style.transform = `translate3d(${pp.x}px,${pp.y}px,0)`;
     } else if (peek) { pp.x = m.x; pp.y = m.y; }
     updateScroll();

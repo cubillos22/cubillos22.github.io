@@ -28,7 +28,7 @@
     const proj = d3.geoOrthographic().clipAngle(90).precision(0.4);
     const path = d3.geoPath(proj, ctx);
     let rot = [74, -8, 0], W = 0, dpr = 1, col = {};
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = document.documentElement.classList.contains("calm");   // lo fija el script del <head>: sistema + eleccion guardada
 
     function colors() {
       const dark = document.documentElement.dataset.theme === "dark";
