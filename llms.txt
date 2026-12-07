@@ -109,4 +109,5 @@
 
 - Email: cubillosmiguel__@hotmail.com
 - LinkedIn: https://www.linkedin.com/in/miguel-cubillos/
-- Portfolio PDF: https://cubillos22.github.io/Miguel_Cubillos_GIS_Portfolio.pdf
+- Portfolio PDF, two pages (English): https://cubillos22.github.io/Miguel_Cubillos_GIS_Portfolio_EN.pdf
+- Portfolio PDF, two pages (Spanish): https://cubillos22.github.io/Miguel_Cubillos_GIS_Portfolio.pdf
