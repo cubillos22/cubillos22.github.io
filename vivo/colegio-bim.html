@@ -33,6 +33,8 @@
 .card h2{font:italic 800 1.3rem/1.1 var(--serif);margin:2px 34px 8px 0;word-break:break-word}
 .card dl{margin:0;font-size:.82rem}.card dt{color:var(--hint);font-size:.72rem;margin-top:7px}.card dd{margin:0;word-break:break-word}
 .tag{display:inline-block;padding:1px 7px;font:italic 800 .76rem var(--serif);color:#000;margin-right:6px}
+.sw{display:inline-block;width:11px;height:11px;border:1px solid #fff;margin-right:6px;vertical-align:-1px}
+.nota{color:var(--hint);font-size:.72rem;margin:2px 0 0}
 .cerrar{position:absolute;top:10px;right:10px;width:26px;height:26px;padding:0;line-height:1}
 /* en el celular la ficha ocupa el lugar del panel: así el modelo no salta ni queda tapado por los dos */
 @media(max-width:560px){.card{top:auto;bottom:10px;right:10px;left:10px;width:auto;max-height:46%}.panel{max-height:46%}body.ficha .panel{display:none}}
@@ -95,10 +97,11 @@ const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:
   pTodo:"Everything", pEdif:"Building only", pRedes:"Systems only", pIot:"IoT sensors", hNiv:"Levels", hEst:"Where each part comes from",
   hCol:"Colour", m0:"Systems by type", m1:"Existing or proposed", m2:"Materials", ghost:"See through the building", corte:"Cut by height",
   reset:"Start view", ifc:"Download the IFC", solo:"only", buscar:"Search by ID: P1-PTA-011, R0412…", famQ:"Filter families…",
-  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. No real coordinates. Fixtures from two manufacturers are shown as generic volumes because of their licence.",
+  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. No real coordinates. Fixtures from two manufacturers are shown as generic volumes because of their licence. Brand, purchase year, warranty and maintenance are example records, not the school's inventory.",
   load:"Loading the model…", nogl:"This browser cannot show 3D (WebGL 2 is off).", fail:"The model did not load. Try again later.",
   stats:(a,b)=>`${a} of ${b} parts shown`, est:["Existing (in the drawings)","Proposed (design)","Missing (no source)","Sub-part with no record"],
-  f:{fam:"Family",tipo:"Type",cat:"Revit category",sis:"System",red:"Network",niv:"Level",esp:"Room",size:"Size",est:"Status",fuente:"Source",iot:"IoT id",top:"MQTT topic",prot:"Protocol",vars:"Variables",frec:"Reports every"},
+  f:{fam:"Family",tipo:"Type",cat:"Revit category",sis:"System",red:"Network",niv:"Level",esp:"Room",size:"Size",est:"Status",fuente:"Source",iot:"IoT id",top:"MQTT topic",prot:"Protocol",vars:"Variables",frec:"Reports every",mat:"Material",marca:"Brand",ref:"Reference",espec:"Specification",tam:"Size",color:"Identification colour",cant:"Quantity",anio:"Purchase year",gar:"Warranty",vida:"Service life",mant:"Proposed maintenance"},
+  hAct:"Asset record", nAct:"Example record for asset management, filled in by rule. It is not the school's real inventory.", anios:n => n === "1" ? " year" : " years", hasta:" (until ", cada:m=>" · every " + m + (m === "1" ? " month" : " months"),
   sinId:"No identifier", enfocar:"Zoom to it", aFam:"Isolate its family", aRed:"Isolate its network", filtro:{fam:"Family: ",red:"Network: ",iot:"IoT sensors only"},
   gen:"Shown as a generic volume: the manufacturer's geometry is not published (licence).", noHay:"No part has that ID.", s:" s"}
  : {kicker:"De cinco planos CAD a Revit y a IFC · 2026", title:"Un colegio en BIM",
@@ -106,10 +109,11 @@ const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:
   pTodo:"Todo", pEdif:"Solo el edificio", pRedes:"Solo las redes", pIot:"Sensores IoT", hNiv:"Niveles", hEst:"De dónde sale cada pieza",
   hCol:"Color", m0:"Redes por sistema", m1:"Existente o propuesta", m2:"Materiales", ghost:"Ver a través del edificio", corte:"Corte por altura",
   reset:"Vista inicial", ifc:"Descargar el IFC", solo:"solo", buscar:"Buscar por ID: P1-PTA-011, R0412…", famQ:"Filtrar familias…",
-  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. Sin coordenadas reales. Los aparatos de dos fabricantes van como volumen genérico por su licencia.",
+  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. Sin coordenadas reales. Los aparatos de dos fabricantes van como volumen genérico por su licencia. Marca, año de compra, garantía y mantenimiento son fichas de ejemplo, no el inventario del colegio.",
   load:"Cargando el modelo…", nogl:"Este navegador no puede mostrar 3D (WebGL 2 apagado).", fail:"El modelo no cargó. Intenta más tarde.",
   stats:(a,b)=>`Se ven ${a} de ${b} piezas`, est:["Existente (está en los planos)","Propuesta (diseño)","Falta (sin fuente)","Parte sin ficha propia"],
-  f:{fam:"Familia",tipo:"Tipo",cat:"Categoría de Revit",sis:"Sistema",red:"Red",niv:"Nivel",esp:"Recinto",size:"Tamaño",est:"Estado",fuente:"Fuente",iot:"Id IoT",top:"Tópico MQTT",prot:"Protocolo",vars:"Variables",frec:"Reporta cada"},
+  f:{fam:"Familia",tipo:"Tipo",cat:"Categoría de Revit",sis:"Sistema",red:"Red",niv:"Nivel",esp:"Recinto",size:"Tamaño",est:"Estado",fuente:"Fuente",iot:"Id IoT",top:"Tópico MQTT",prot:"Protocolo",vars:"Variables",frec:"Reporta cada",mat:"Material",marca:"Marca",ref:"Referencia",espec:"Especificación",tam:"Tamaño",color:"Color de identificación",cant:"Cantidad",anio:"Año de compra",gar:"Garantía",vida:"Vida útil",mant:"Mantenimiento propuesto"},
+  hAct:"Ficha de activo", nAct:"Ficha de ejemplo para gestión de activos, llenada por regla. No es el inventario real del colegio.", anios:n => n === "1" ? " año" : " años", hasta:" (hasta ", cada:m=>" · cada " + m + (m === "1" ? " mes" : " meses"),
   sinId:"Sin identificador", enfocar:"Acercar", aFam:"Aislar su familia", aRed:"Aislar su red", filtro:{fam:"Familia: ",red:"Red: ",iot:"Solo sensores IoT"},
   gen:"Va como volumen genérico: la geometría del fabricante no se publica (licencia).", noHay:"Ninguna pieza tiene ese ID.", s:" s"};
 if (EN) { document.documentElement.lang = "en"; document.title = "A school in BIM · Miguel Cubillos"; }
@@ -118,6 +122,7 @@ const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString(EN ? "en-US" : "es-CO");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 $("msg").textContent = T.load; $("buscar").placeholder = T.buscar; $("famQ").placeholder = T.famQ;
+$("buscar").setAttribute("aria-label", T.buscar.split(":")[0]); $("famQ").setAttribute("aria-label", T.famQ.replace("…", ""));
 $("fold").onclick = () => { const p = $("panel"); p.classList.toggle("min"); $("fold").textContent = p.classList.contains("min") ? "+" : "–"; };
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -152,7 +157,7 @@ async function getBin(url) {
   return out;
 }
 
-const V = "1";
+const V = "2";
 let M, buf;
 try { [M, buf] = await Promise.all([fetch("data/colegio-bim.json?v=" + V).then(r => r.json()), getBin("data/colegio-bim.bin?v=" + V).then(u => u.buffer)]); }
 catch (e) { $("msg").textContent = T.fail; console.error(e); throw e; }
@@ -368,14 +373,24 @@ function seleccionar(e) {
   if (e < 0) { card.classList.add("hide"); return; }
   const c = capas[E.capa[e]], g = grupos[c.g], iot = M.iot[e], f = T.f, estI = E.est[e];
   const fila = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : "";
+  const A = k => (D[k] && E[k]) ? (D[k][E[k][e]] || "") : "";
+  const col = A("color"), hex = (col.match(/#[0-9A-Fa-f]{6}/) || [""])[0], cant = E.cant ? E.cant[e] : 0;
+  const llano = s => s.replace(/[\s–-]+/g, " ").trim().toLowerCase(), espec = llano(A("espec")) === llano(A("ref")) ? "" : A("espec");
+  const activo = (A("mat") || A("mant") || A("marca")) ? `<p class="h">${T.hAct}</p><p class="nota">${T.nAct}</p><dl>
+   ${fila(f.mat, A("mat"))}${fila(f.marca, A("marca"))}${fila(f.ref, A("ref"))}${fila(f.espec, espec)}${fila(f.tam, A("tam"))}
+   ${col ? `<dt>${f.color}</dt><dd>${hex ? `<i class="sw" style="background:${hex}"></i>` : ""}${esc(col)}</dd>` : ""}
+   ${fila(f.cant, cant ? cant.toLocaleString(EN ? "en-US" : "es-CO") + " " + A("uni") : "")}${fila(f.anio, A("anio"))}
+   ${fila(f.gar, A("gar") ? A("gar") + T.anios(A("gar")) + (A("garh") ? T.hasta + A("garh") + ")" : "") : "")}${fila(f.vida, A("vida") ? A("vida") + T.anios(A("vida")) : "")}
+   ${fila(f.mant, A("mant") ? A("mant") + (A("mantm") ? T.cada(A("mantm")) : "") : "")}</dl>` : "";
   card.innerHTML = `<button class="btn cerrar" id="cX" type="button" aria-label="Cerrar">✕</button>
    <p class="k">${esc(EN ? g.en : g.es)} · ${esc(c.es)}</p><h2>${esc(E.id[e] || T.sinId)}</h2>
    <p style="margin:0 0 4px"><span class="tag" style="background:rgb(${COL_EST[estI]})">${esc(T.est[estI])}</span></p>
    ${M.gen.includes(e) ? `<p class="k">${T.gen}</p>` : ""}
    <dl>${fila(f.fam, D.fam[E.fam[e]])}${fila(f.tipo, D.tipo[E.tipo[e]])}${fila(f.cat, D.cat[E.cat[e]])}${fila(f.sis, D.sis[E.sis[e]] ? c.es : "")}${fila(f.red, D.red[E.red[e]])}
-   ${fila(f.niv, EN ? niveles[E.niv[e]].en : niveles[E.niv[e]].es)}${fila(f.esp, D.esp[E.esp[e]])}${fila(f.size, D.size[E.size[e]])}
+   ${fila(f.niv, EN ? niveles[E.niv[e]].en : niveles[E.niv[e]].es)}${fila(f.esp, D.esp[E.esp[e]])}${fila(f.size, A("tam") ? "" : D.size[E.size[e]])}
    ${iot ? fila(f.iot, iot[0]) + fila(f.top, iot[1]) + fila(f.prot, iot[2]) + fila(f.vars, iot[3]) + fila(f.frec, iot[4] ? iot[4] + T.s : "") : ""}
    ${fila(f.est, D.est_txt[E.est_txt[e]])}${fila(f.fuente, D.fuente[E.fuente[e]])}</dl>
+   ${activo}
    <div class="row"><button class="mini" id="cE" type="button">${T.enfocar}</button><button class="mini" id="cF" type="button">${T.aFam}</button>${D.red[E.red[e]] ? `<button class="mini" id="cR" type="button">${T.aRed}</button>` : ""}</div>`;
   card.classList.remove("hide");
   $("cX").onclick = () => seleccionar(-1);
