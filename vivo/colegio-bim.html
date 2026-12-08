@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colegio en BIM · Miguel Cubillos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..900;1,400..900&family=Archivo:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vivo.css?v=4">
+<style>
+.panel{width:min(360px,calc(100% - 28px))}
+.tabs{display:flex;gap:4px;margin:10px 0 8px}.tabs .btn{flex:1;padding:5px 2px;font-size:.8rem}
+.sec{display:none}.sec.on{display:block}
+.tree{list-style:none;margin:6px 0;padding:0;font-size:.84rem}
+.fila{display:flex;align-items:center;gap:7px;min-height:30px}
+.fila input[type=checkbox]{width:17px;height:17px;accent-color:var(--terra);flex:none;margin:0}
+.fila .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fila label{display:flex;align-items:center;gap:7px;flex:1;min-width:0;cursor:pointer}
+.ct{color:var(--hint);font-size:.74rem;font-variant-numeric:tabular-nums;flex:none}
+.mini{background:none;border:1px solid var(--line);color:var(--hint);font:.72rem var(--sans);padding:2px 7px;cursor:pointer;min-height:24px;flex:none}
+.mini:hover{border-color:var(--ink);color:var(--ink)}
+.exp{background:none;border:0;color:var(--hint);cursor:pointer;width:22px;height:28px;padding:0;font-size:.8rem;flex:none}
+.sub{list-style:none;margin:0 0 6px 29px;padding:0;display:none}.abierto>.sub{display:block}
+.sub .fila{min-height:27px}.sub .nm{color:var(--hint)}
+.chip{display:flex;align-items:center;gap:8px;border:2px solid var(--terra);padding:5px 8px;margin:8px 0;font-size:.8rem}
+.chip span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inp{width:100%;background:#000;border:2px solid var(--line);padding:7px 9px;font-size:.86rem;min-height:36px;border-radius:0}
+.inp:focus{border-color:var(--ink);outline:0}
+.lista{list-style:none;margin:8px 0;padding:0;max-height:36vh;overflow:auto;font-size:.82rem}
+.lista button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 2px;cursor:pointer}
+.lista button:hover{color:var(--terra)}.lista .ct{margin-left:auto}
+.h{font:italic 800 .8rem var(--serif);text-transform:uppercase;color:var(--hint);margin:12px 0 2px}
+.card{position:absolute;top:14px;right:14px;width:min(340px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:rgba(0,0,0,.94);border:2px solid #fff;padding:14px 16px;z-index:510}
+.card h2{font:italic 800 1.3rem/1.1 var(--serif);margin:2px 34px 8px 0;word-break:break-word}
+.card dl{margin:0;font-size:.82rem}.card dt{color:var(--hint);font-size:.72rem;margin-top:7px}.card dd{margin:0;word-break:break-word}
+.tag{display:inline-block;padding:1px 7px;font:italic 800 .76rem var(--serif);color:#000;margin-right:6px}
+.cerrar{position:absolute;top:10px;right:10px;width:26px;height:26px;padding:0;line-height:1}
+/* en el celular la ficha ocupa el lugar del panel: así el modelo no salta ni queda tapado por los dos */
+@media(max-width:560px){.card{top:auto;bottom:10px;right:10px;left:10px;width:auto;max-height:46%}.panel{max-height:46%}body.ficha .panel{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="stage" aria-label="Modelo BIM del colegio en 3D"></div>
+<div class="status" id="status"><div><span id="msg">Cargando el modelo…</span><div class="bar"><i id="prog"></i></div></div></div>
+<aside class="panel" id="panel">
+ <button class="btn fold" id="fold" type="button" aria-label="Plegar panel">–</button>
+ <p class="k" data-t="kicker">De cinco planos CAD a Revit y a IFC · 2026</p>
+ <h1 data-t="title">Un colegio en BIM</h1>
+ <p data-t="lead">Arrastra para girar, rueda o pellizca para acercar. Toca cualquier pieza y verás su ficha.</p>
+ <input class="inp" id="buscar" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar por ID: P1-PTA-011, R0412…" aria-label="Buscar por identificador">
+ <div class="chip hide" id="chip"><span id="chipTxt"></span><button class="mini" id="chipX" type="button">✕</button></div>
+ <div class="tabs" role="tablist">
+  <button class="btn" role="tab" data-tab="capas" aria-pressed="true" data-t="tCapas">Capas</button>
+  <button class="btn" role="tab" data-tab="niveles" aria-pressed="false" data-t="tNiveles">Niveles</button>
+  <button class="btn" role="tab" data-tab="familias" aria-pressed="false" data-t="tFam">Familias</button>
+  <button class="btn" role="tab" data-tab="ver" aria-pressed="false" data-t="tVer">Ver</button>
+ </div>
+ <section class="sec on" id="s-capas">
+  <div class="row">
+   <button class="mini" id="pTodo" type="button" data-t="pTodo">Todo</button>
+   <button class="mini" id="pEdif" type="button" data-t="pEdif">Solo el edificio</button>
+   <button class="mini" id="pRedes" type="button" data-t="pRedes">Solo las redes</button>
+   <button class="mini" id="pIot" type="button" data-t="pIot">Sensores IoT</button>
+  </div>
+  <ul class="tree" id="arbol"></ul>
+ </section>
+ <section class="sec" id="s-niveles">
+  <p class="h" data-t="hNiv">Niveles</p><ul class="tree" id="lNiv"></ul>
+  <p class="h" data-t="hEst">De dónde sale cada pieza</p><ul class="tree" id="lEst"></ul>
+ </section>
+ <section class="sec" id="s-familias">
+  <input class="inp" id="famQ" type="search" autocomplete="off" placeholder="Filtrar familias…" aria-label="Filtrar familias">
+  <ul class="lista" id="lFam"></ul>
+ </section>
+ <section class="sec" id="s-ver">
+  <p class="h" data-t="hCol">Color</p>
+  <div class="row" role="group">
+   <button class="btn" id="m0" type="button" aria-pressed="true" data-t="m0">Redes por sistema</button>
+   <button class="btn" id="m1" type="button" aria-pressed="false" data-t="m1">Existente o propuesta</button>
+   <button class="btn" id="m2" type="button" aria-pressed="false" data-t="m2">Materiales</button>
+  </div>
+  <div class="row"><button class="btn" id="ghost" type="button" aria-pressed="false" data-t="ghost">Ver a través del edificio</button></div>
+  <label class="sl"><span data-t="corte">Corte por altura</span><input id="corte" type="range" min="0" max="100" step="1" value="100"></label>
+  <div class="row"><button class="btn" id="reset" type="button" data-t="reset">Vista inicial</button><a class="btn hide" id="ifc" download data-t="ifc">Descargar el IFC</a></div>
+ </section>
+ <p class="k" id="stats"></p>
+ <p class="lim" data-t="lim">Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. Sin coordenadas reales. Los aparatos de dos fabricantes van como volumen genérico por su licencia.</p>
+</aside>
+<aside class="card hide" id="card" aria-live="polite"></aside>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+const EN = new URLSearchParams(location.search).get("lang") === "en";
+const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:"A school in BIM",
+  lead:"Drag to rotate, scroll or pinch to zoom. Tap any part to see its record.", tCapas:"Layers", tNiveles:"Levels", tFam:"Families", tVer:"View",
+  pTodo:"Everything", pEdif:"Building only", pRedes:"Systems only", pIot:"IoT sensors", hNiv:"Levels", hEst:"Where each part comes from",
+  hCol:"Colour", m0:"Systems by type", m1:"Existing or proposed", m2:"Materials", ghost:"See through the building", corte:"Cut by height",
+  reset:"Start view", ifc:"Download the IFC", solo:"only", buscar:"Search by ID: P1-PTA-011, R0412…", famQ:"Filter families…",
+  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. No real coordinates. Fixtures from two manufacturers are shown as generic volumes because of their licence.",
+  load:"Loading the model…", nogl:"This browser cannot show 3D (WebGL 2 is off).", fail:"The model did not load. Try again later.",
+  stats:(a,b)=>`${a} of ${b} parts shown`, est:["Existing (in the drawings)","Proposed (design)","Missing (no source)","Sub-part with no record"],
+  f:{fam:"Family",tipo:"Type",cat:"Revit category",sis:"System",red:"Network",niv:"Level",esp:"Room",size:"Size",est:"Status",fuente:"Source",iot:"IoT id",top:"MQTT topic",prot:"Protocol",vars:"Variables",frec:"Reports every"},
+  sinId:"No identifier", enfocar:"Zoom to it", aFam:"Isolate its family", aRed:"Isolate its network", filtro:{fam:"Family: ",red:"Network: ",iot:"IoT sensors only"},
+  gen:"Shown as a generic volume: the manufacturer's geometry is not published (licence).", noHay:"No part has that ID.", s:" s"}
+ : {kicker:"De cinco planos CAD a Revit y a IFC · 2026", title:"Un colegio en BIM",
+  lead:"Arrastra para girar, rueda o pellizca para acercar. Toca cualquier pieza y verás su ficha.", tCapas:"Capas", tNiveles:"Niveles", tFam:"Familias", tVer:"Ver",
+  pTodo:"Todo", pEdif:"Solo el edificio", pRedes:"Solo las redes", pIot:"Sensores IoT", hNiv:"Niveles", hEst:"De dónde sale cada pieza",
+  hCol:"Color", m0:"Redes por sistema", m1:"Existente o propuesta", m2:"Materiales", ghost:"Ver a través del edificio", corte:"Corte por altura",
+  reset:"Vista inicial", ifc:"Descargar el IFC", solo:"solo", buscar:"Buscar por ID: P1-PTA-011, R0412…", famQ:"Filtrar familias…",
+  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. Sin coordenadas reales. Los aparatos de dos fabricantes van como volumen genérico por su licencia.",
+  load:"Cargando el modelo…", nogl:"Este navegador no puede mostrar 3D (WebGL 2 apagado).", fail:"El modelo no cargó. Intenta más tarde.",
+  stats:(a,b)=>`Se ven ${a} de ${b} piezas`, est:["Existente (está en los planos)","Propuesta (diseño)","Falta (sin fuente)","Parte sin ficha propia"],
+  f:{fam:"Familia",tipo:"Tipo",cat:"Categoría de Revit",sis:"Sistema",red:"Red",niv:"Nivel",esp:"Recinto",size:"Tamaño",est:"Estado",fuente:"Fuente",iot:"Id IoT",top:"Tópico MQTT",prot:"Protocolo",vars:"Variables",frec:"Reporta cada"},
+  sinId:"Sin identificador", enfocar:"Acercar", aFam:"Aislar su familia", aRed:"Aislar su red", filtro:{fam:"Familia: ",red:"Red: ",iot:"Solo sensores IoT"},
+  gen:"Va como volumen genérico: la geometría del fabricante no se publica (licencia).", noHay:"Ninguna pieza tiene ese ID.", s:" s"};
+if (EN) { document.documentElement.lang = "en"; document.title = "A school in BIM · Miguel Cubillos"; }
+document.querySelectorAll("[data-t]").forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString(EN ? "en-US" : "es-CO");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+$("msg").textContent = T.load; $("buscar").placeholder = T.buscar; $("famQ").placeholder = T.famQ;
+$("fold").onclick = () => { const p = $("panel"); p.classList.toggle("min"); $("fold").textContent = p.classList.contains("min") ? "+" : "–"; };
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", s.id === "s-" + b.dataset.tab));
+});
+
+const stage = $("stage");
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); if (!renderer.capabilities.isWebGL2) throw new Error("webgl1"); }
+catch (e) { $("msg").textContent = T.nogl; $("prog").parentNode.remove(); throw e; }
+const tosco = matchMedia("(pointer:coarse)").matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, tosco ? 1.5 : 2));
+renderer.setClearColor(0x000000);
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.3, 1500);
+scene.add(camera);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2.1));
+const faro = new THREE.DirectionalLight(0xffffff, 1.5); faro.position.set(0.4, 0.7, 1); camera.add(faro);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.1; controls.maxPolarAngle = Math.PI * 0.96; controls.zoomToCursor = true;
+let sucio = true; controls.addEventListener("change", () => sucio = true);
+
+async function getBin(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+  // GitHub Pages lo sirve con gzip: content-length es el tamaño comprimido, solo sirve para estimar el avance
+  const total = +r.headers.get("content-length") || 0;
+  if (!r.body || !total) return new Uint8Array(await r.arrayBuffer());
+  const parts = []; const rd = r.body.getReader(); let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $("prog").style.width = Math.min(100, 100 * got / total) + "%"; }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+const V = "1";
+let M, buf;
+try { [M, buf] = await Promise.all([fetch("data/colegio-bim.json?v=" + V).then(r => r.json()), getBin("data/colegio-bim.bin?v=" + V).then(u => u.buffer)]); }
+catch (e) { $("msg").textContent = T.fail; console.error(e); throw e; }
+
+// ---------- estado por elemento: una textura con color y visibilidad; el dibujo la consulta por el número de cada pieza
+const n = M.n, ANCHO = 256, ALTO = Math.ceil(n / ANCHO);
+const est = new Uint8Array(ANCHO * ALTO * 4);
+const tex = new THREE.DataTexture(est, ANCHO, ALTO, THREE.RGBAFormat, THREE.UnsignedByteType);
+tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false;
+const U = { uEst: { value: tex }, uSel: { value: -1 }, uAncho: { value: ANCHO } };
+const LEE = `float bId = floor(eid.r*255.+.5) + floor(eid.g*255.+.5)*256. + floor(eid.b*255.+.5)*65536.;
+ vec4 bSt = texelFetch(uEst, ivec2(int(mod(bId, uAncho)), int(floor(bId / uAncho))), 0);
+ float bA = floor(bSt.a*255.+.5);`;
+function material(pase) {
+  const m = new THREE.MeshLambertMaterial({ flatShading: true, side: THREE.DoubleSide, transparent: pase === 1, depthWrite: pase === 0 });
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U, { uPase: { value: pase } });
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute vec4 eid; attribute vec4 acol; uniform highp sampler2D uEst; uniform float uSel; uniform float uAncho; varying vec4 vC;")
+      .replace("#include <project_vertex>", `#include <project_vertex>
+ ${LEE}
+ vec3 bCol = mix(acol.rgb, bSt.rgb, 1. - mod(bA, 2.));
+ float bAlfa = (bA >= 254. ? 1. : bA / 255.) * acol.a;
+ if (abs(bId - uSel) < .5) { bCol = vec3(1., .1, .78); bAlfa = 1.; }
+ vC = vec4(pow(bCol, vec3(2.2)), bAlfa);
+ if (bA < .5) gl_Position = vec4(2., 2., 2., 1.);
+ else if (abs(bId - uSel) < .5) gl_Position.z = (gl_Position.z + gl_Position.w) * .01 - gl_Position.w;   // la pieza elegida se dibuja por delante: se ve aunque la tape un muro`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform float uPase; varying vec4 vC;")
+      .replace("vec4 diffuseColor = vec4( diffuse, opacity );",
+        "vec4 diffuseColor = vec4( vC.rgb, vC.a ); if (uPase < .5) { if (vC.a < .99) discard; } else { if (vC.a >= .99) discard; }");
+  };
+  m.customProgramCacheKey = () => "bim" + pase;
+  return m;
+}
+const matO = material(0), matT = material(1);
+const matPick = new THREE.ShaderMaterial({ uniforms: { uEst: U.uEst, uAncho: U.uAncho }, side: THREE.DoubleSide, clipping: true,
+  vertexShader: `attribute vec4 eid; uniform highp sampler2D uEst; uniform float uAncho; varying vec3 vId;
+#include <common>
+#include <clipping_planes_pars_vertex>
+void main(){
+ #include <begin_vertex>
+ #include <project_vertex>
+ #include <clipping_planes_vertex>
+ ${LEE}
+ if (bA < 200.) gl_Position = vec4(2., 2., 2., 1.);
+ vId = eid.rgb;
+}`,
+  fragmentShader: `varying vec3 vId;
+#include <clipping_planes_pars_fragment>
+void main(){
+ #include <clipping_planes_fragment>
+ gl_FragColor = vec4(vId, 1.);
+}` });
+
+// ---------- geometría
+const grpO = new THREE.Group(), grpT = new THREE.Group(); scene.add(grpO, grpT);
+const caja1 = new THREE.Box3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(1, 1, 1)), esf1 = new THREE.Sphere(new THREE.Vector3(.5, .5, .5), .87);
+function geo(d) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Uint16Array(buf, d.pos, d.nv * 3), 3, true));
+  g.setAttribute("acol", new THREE.BufferAttribute(new Uint8Array(buf, d.col, d.nv * 4), 4, true));
+  g.setIndex(new THREE.BufferAttribute(d.i32 ? new Uint32Array(buf, d.idx, d.ni) : new Uint16Array(buf, d.idx, d.ni), 1));
+  g.boundingBox = caja1; g.boundingSphere = esf1;
+  return g;
+}
+const piezas = [];      // {o, t, vid, arq, eids|null}
+for (const d of M.bin.mallas) {
+  const g = geo(d); g.setAttribute("eid", new THREE.BufferAttribute(new Uint8Array(buf, d.eid, d.nv * 4), 4, true));
+  const o = new THREE.Mesh(g, matO), t = new THREE.Mesh(g, matT);
+  for (const x of [o, t]) { x.position.fromArray(d.o); x.scale.fromArray(d.s); x.matrixAutoUpdate = false; x.updateMatrix(); }
+  t.renderOrder = 1; grpO.add(o); grpT.add(t); piezas.push({ o, t, vid: d.vid, arq: d.arq, eids: null });
+}
+const m4 = new THREE.Matrix4();
+for (const d of M.bin.inst) {
+  const g = geo(d), e8 = new Uint8Array(buf, d.eid, d.k * 4);
+  g.setAttribute("eid", new THREE.InstancedBufferAttribute(e8, 4, true));
+  const o = new THREE.InstancedMesh(g, matO, d.k), t = new THREE.InstancedMesh(g, matT, d.k), X = new Float32Array(buf, d.mat, d.k * 12);
+  for (let j = 0, k = 0; j < d.k; j++, k += 12) { m4.set(X[k], X[k + 1], X[k + 2], X[k + 3], X[k + 4], X[k + 5], X[k + 6], X[k + 7], X[k + 8], X[k + 9], X[k + 10], X[k + 11], 0, 0, 0, 1); o.setMatrixAt(j, m4); }
+  t.instanceMatrix = o.instanceMatrix; o.frustumCulled = t.frustumCulled = false; t.renderOrder = 1;
+  const eids = new Uint32Array(d.k); for (let j = 0; j < d.k; j++) eids[j] = e8[4 * j] + e8[4 * j + 1] * 256 + e8[4 * j + 2] * 65536;
+  grpO.add(o); grpT.add(t); piezas.push({ o, t, vid: d.vid, arq: d.arq, eids });
+}
+const cen = new Float32Array(buf, M.bin.cen, n * 4);
+
+// ---------- qué se ve
+const E = M.el, D = M.dic, capas = M.capas, grupos = M.grupos, niveles = M.niveles;
+const capaOn = capas.map(() => true), nivOn = niveles.map(() => true), estOn = M.estados.map(() => true);
+const COL_EST = [[222, 222, 216], [240, 150, 40], [226, 35, 26], [96, 96, 96]];
+let modo = 0, ghost = false, filtro = null, sel = -1;
+function aplicar() {
+  let visibles = 0;
+  for (let e = 0, k = 0; e < n; e++, k += 4) {
+    const c = E.capa[e];
+    if (!(capaOn[c] && nivOn[E.niv[e]] && estOn[E.est[e]] && (!filtro || filtro[e]))) { est[k + 3] = 0; continue; }
+    visibles++;
+    const g = capas[c].g, rgb = modo === 1 ? COL_EST[E.est[e]] : (modo === 0 ? grupos[g].rgb : null);
+    if (rgb) { est[k] = rgb[0]; est[k + 1] = rgb[1]; est[k + 2] = rgb[2]; }
+    est[k + 3] = (ghost && g < 2) ? (rgb ? 50 : 51) : (rgb ? 254 : 255);
+  }
+  tex.needsUpdate = true;
+  for (const p of piezas) {
+    let alguno = true, fantasma = ghost && p.arq;
+    if (p.eids) { alguno = false; for (let j = 0; j < p.eids.length; j++) if (est[4 * p.eids[j] + 3]) { alguno = true; break; } }
+    p.o.visible = alguno; p.t.visible = alguno && (p.vid || fantasma);
+  }
+  $("stats").textContent = T.stats(fmt(visibles), fmt(n));
+  sucio = true;
+}
+
+// ---------- panel: capas
+const arbol = $("arbol"), cajasCapa = [], cajasGrupo = [];
+function pintaGrupo(gi) { const hijos = capas.map((c, i) => c.g === gi ? i : -1).filter(i => i >= 0); const on = hijos.filter(i => capaOn[i]).length; cajasGrupo[gi].checked = on > 0; cajasGrupo[gi].indeterminate = on > 0 && on < hijos.length; }
+function refrescaCapas() { capas.forEach((c, i) => cajasCapa[i].checked = capaOn[i]); grupos.forEach((g, gi) => pintaGrupo(gi)); }
+grupos.forEach((g, gi) => {
+  const li = document.createElement("li"), sw = g.rgb ? `background:rgb(${g.rgb})` : "background:linear-gradient(135deg,#ddd 50%,#777 50%)";
+  li.innerHTML = `<div class="fila"><button class="exp" type="button" aria-expanded="false" aria-label="${esc(EN ? g.en : g.es)}">▸</button><label><input type="checkbox" checked><span class="sw" style="${sw}"></span><span class="nm">${esc(EN ? g.en : g.es)}</span></label><span class="ct">${fmt(g.n)}</span><button class="mini" type="button">${T.solo}</button></div><ul class="sub"></ul>`;
+  const [exp, , solo] = li.querySelectorAll("button, input"), cb = li.querySelector("input"), sub = li.querySelector(".sub");
+  cajasGrupo[gi] = cb;
+  li.querySelector(".exp").onclick = ev => { const a = li.classList.toggle("abierto"); ev.currentTarget.textContent = a ? "▾" : "▸"; ev.currentTarget.setAttribute("aria-expanded", a); };
+  cb.onchange = () => { capas.forEach((c, i) => { if (c.g === gi) capaOn[i] = cb.checked; }); refrescaCapas(); aplicar(); };
+  li.querySelector(".fila > .mini").onclick = () => { capas.forEach((c, i) => capaOn[i] = c.g === gi); refrescaCapas(); aplicar(); };
+  capas.forEach((c, i) => {
+    if (c.g !== gi) return;
+    const s = document.createElement("li");
+    s.innerHTML = `<div class="fila"><label><input type="checkbox" checked><span class="nm" title="${esc(c.es)}">${esc(c.es)}</span></label><span class="ct">${fmt(c.n)}</span><button class="mini" type="button">${T.solo}</button></div>`;
+    const b = s.querySelector("input"); cajasCapa[i] = b;
+    b.onchange = () => { capaOn[i] = b.checked; pintaGrupo(gi); aplicar(); };
+    s.querySelector(".mini").onclick = () => { capas.forEach((_, j) => capaOn[j] = j === i); refrescaCapas(); aplicar(); };
+    sub.appendChild(s);
+  });
+  arbol.appendChild(li);
+});
+function listaSimple(ul, filas, on, color) {
+  const cajas = [];
+  filas.forEach((f, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<div class="fila"><label><input type="checkbox" checked>${color ? `<span class="sw" style="background:rgb(${color[i]})"></span>` : ""}<span class="nm">${esc(f.nombre)}</span></label><span class="ct">${fmt(f.n)}</span><button class="mini" type="button">${T.solo}</button></div>`;
+    const b = li.querySelector("input"); cajas.push(b);
+    b.onchange = () => { on[i] = b.checked; aplicar(); };
+    li.querySelector(".mini").onclick = () => { on.forEach((_, j) => { on[j] = j === i; cajas[j].checked = j === i; }); aplicar(); };
+    ul.appendChild(li);
+  });
+  return cajas;
+}
+const cajasNiv = listaSimple($("lNiv"), niveles.map(v => ({ nombre: EN ? v.en : v.es, n: v.n })), nivOn);
+const cajasEst = listaSimple($("lEst"), M.estados.map((v, i) => ({ nombre: T.est[i], n: v.n })), estOn, COL_EST);
+function todoOn() { capaOn.fill(true); nivOn.fill(true); estOn.fill(true); cajasNiv.forEach(b => b.checked = true); cajasEst.forEach(b => b.checked = true); refrescaCapas(); }
+function ponFiltro(mascara, texto) { filtro = mascara; $("chip").classList.toggle("hide", !mascara); $("chipTxt").textContent = texto || ""; aplicar(); }
+$("chipX").onclick = () => ponFiltro(null);
+$("pTodo").onclick = () => { todoOn(); ponFiltro(null); };
+$("pEdif").onclick = () => { capas.forEach((c, i) => capaOn[i] = c.g < 3); refrescaCapas(); ponFiltro(null); };
+$("pRedes").onclick = () => { capas.forEach((c, i) => capaOn[i] = c.g >= 3); refrescaCapas(); ponFiltro(null); };
+$("pIot").onclick = () => { todoOn(); const m = new Uint8Array(n); for (const k in M.iot) m[+k] = 1; ponFiltro(m, T.filtro.iot + " · " + fmt(Object.keys(M.iot).length)); };
+const mascara = (campo, valor) => { const m = new Uint8Array(n), a = E[campo]; for (let e = 0; e < n; e++) if (a[e] === valor) m[e] = 1; return m; };
+
+// ---------- panel: familias
+const cuentaFam = new Uint32Array(D.fam.length); for (let e = 0; e < n; e++) cuentaFam[E.fam[e]]++;
+const ordenFam = [...D.fam.keys()].sort((a, b) => cuentaFam[b] - cuentaFam[a]);
+function pintaFam() {
+  const q = $("famQ").value.trim().toLowerCase(), ul = $("lFam"); ul.textContent = "";
+  for (const i of ordenFam) {
+    if (q && !D.fam[i].toLowerCase().includes(q)) continue;
+    const li = document.createElement("li"), b = document.createElement("button"); b.type = "button";
+    b.innerHTML = `<span>${esc(D.fam[i] || T.sinId)}</span><span class="ct">${fmt(cuentaFam[i])}</span>`;
+    b.onclick = () => { todoOn(); ponFiltro(mascara("fam", i), T.filtro.fam + D.fam[i]); };
+    li.appendChild(b); ul.appendChild(li);
+  }
+}
+$("famQ").oninput = pintaFam; pintaFam();
+
+// ---------- panel: ver
+[0, 1, 2].forEach(k => $("m" + k).onclick = () => { modo = k; [0, 1, 2].forEach(j => $("m" + j).setAttribute("aria-pressed", j === k)); aplicar(); });
+$("ghost").onclick = () => { ghost = !ghost; $("ghost").setAttribute("aria-pressed", ghost); aplicar(); };
+const [x0, y0, z0, x1, y1, z1] = M.caja;
+const plano = new THREE.Plane(new THREE.Vector3(0, -1, 0), y1 + 1); renderer.clippingPlanes = [plano];
+$("corte").oninput = ev => { const u = +ev.target.value / 100; plano.constant = u >= 1 ? y1 + 1 : y0 + (y1 - y0) * u + 0.02; sucio = true; };
+const centro = new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), diag = Math.hypot(x1 - x0, y1 - y0, z1 - z0);
+const ARRIBA = new THREE.Vector3(0.55, 0.52, 0.66).normalize();
+function vistaInicial() {
+  // la distancia sale del espacio libre que deja el panel: en un celular vertical hay que alejarse más
+  const w = stage.clientWidth, h = stage.clientHeight, r = $("panel").getBoundingClientRect();
+  const libre = w > 560 ? Math.min(w - r.right, h) : Math.min(w, r.top || h);
+  const d = diag * 0.42 * h / (Math.max(libre, 120) * Math.tan(camera.fov * Math.PI / 360));
+  camera.position.copy(centro).addScaledVector(ARRIBA, d); controls.target.copy(centro); controls.update(); sucio = true;
+}
+$("reset").onclick = () => { anim = null; vistaInicial(); };
+if (M.ifc) { const a = $("ifc"); a.href = M.ifc.url; a.textContent = T.ifc + " (" + M.ifc.mb + " MB)"; a.classList.remove("hide"); }
+
+// ---------- selección y ficha
+const rt = new THREE.WebGLRenderTarget(1, 1), px = new Uint8Array(4);
+function tocar(cx, cy) {
+  const r = renderer.domElement.getBoundingClientRect(), d = renderer.getPixelRatio();
+  const w = renderer.domElement.width, h = renderer.domElement.height;
+  camera.setViewOffset(w, h, Math.floor((cx - r.left) * d + off[0]), Math.floor((cy - r.top) * d + off[1]), 1, 1);
+  grpT.visible = false; scene.overrideMaterial = matPick;
+  renderer.setRenderTarget(rt); renderer.setClearColor(0xffffff, 1); renderer.clear(); renderer.render(scene, camera);
+  renderer.readRenderTargetPixels(rt, 0, 0, 1, 1, px);
+  renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 1); scene.overrideMaterial = null; grpT.visible = true; camera.setViewOffset(w, h, off[0], off[1], w, h);
+  const id = px[0] + px[1] * 256 + px[2] * 65536;
+  return id < n ? id : -1;
+}
+let anim = null;
+function enfocar(e, desdeArriba) {
+  const c = new THREE.Vector3(cen[4 * e], cen[4 * e + 1], cen[4 * e + 2]), r = Math.max(cen[4 * e + 3], 0.5);
+  const dir = desdeArriba ? ARRIBA.clone() : camera.position.clone().sub(controls.target).normalize();
+  anim = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: c.clone().add(dir.multiplyScalar(Math.max(r * 4.5, 4.5))), q1: c };
+}
+function seleccionar(e) {
+  sel = e; U.uSel.value = e; sucio = true;
+  const card = $("card");
+  document.body.classList.toggle("ficha", e >= 0);
+  if (e < 0) { card.classList.add("hide"); return; }
+  const c = capas[E.capa[e]], g = grupos[c.g], iot = M.iot[e], f = T.f, estI = E.est[e];
+  const fila = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : "";
+  card.innerHTML = `<button class="btn cerrar" id="cX" type="button" aria-label="Cerrar">✕</button>
+   <p class="k">${esc(EN ? g.en : g.es)} · ${esc(c.es)}</p><h2>${esc(E.id[e] || T.sinId)}</h2>
+   <p style="margin:0 0 4px"><span class="tag" style="background:rgb(${COL_EST[estI]})">${esc(T.est[estI])}</span></p>
+   ${M.gen.includes(e) ? `<p class="k">${T.gen}</p>` : ""}
+   <dl>${fila(f.fam, D.fam[E.fam[e]])}${fila(f.tipo, D.tipo[E.tipo[e]])}${fila(f.cat, D.cat[E.cat[e]])}${fila(f.sis, D.sis[E.sis[e]] ? c.es : "")}${fila(f.red, D.red[E.red[e]])}
+   ${fila(f.niv, EN ? niveles[E.niv[e]].en : niveles[E.niv[e]].es)}${fila(f.esp, D.esp[E.esp[e]])}${fila(f.size, D.size[E.size[e]])}
+   ${iot ? fila(f.iot, iot[0]) + fila(f.top, iot[1]) + fila(f.prot, iot[2]) + fila(f.vars, iot[3]) + fila(f.frec, iot[4] ? iot[4] + T.s : "") : ""}
+   ${fila(f.est, D.est_txt[E.est_txt[e]])}${fila(f.fuente, D.fuente[E.fuente[e]])}</dl>
+   <div class="row"><button class="mini" id="cE" type="button">${T.enfocar}</button><button class="mini" id="cF" type="button">${T.aFam}</button>${D.red[E.red[e]] ? `<button class="mini" id="cR" type="button">${T.aRed}</button>` : ""}</div>`;
+  card.classList.remove("hide");
+  $("cX").onclick = () => seleccionar(-1);
+  $("cE").onclick = () => enfocar(e);
+  $("cF").onclick = () => ponFiltro(mascara("fam", E.fam[e]), T.filtro.fam + D.fam[E.fam[e]]);
+  if ($("cR")) $("cR").onclick = () => ponFiltro(mascara("red", E.red[e]), T.filtro.red + D.red[E.red[e]]);
+}
+let abajo = null;
+renderer.domElement.addEventListener("pointerdown", ev => { abajo = { x: ev.clientX, y: ev.clientY, t: performance.now() }; anim = null; });
+renderer.domElement.addEventListener("pointerup", ev => {
+  if (!abajo || Math.hypot(ev.clientX - abajo.x, ev.clientY - abajo.y) > 6 || performance.now() - abajo.t > 600) return;
+  seleccionar(tocar(ev.clientX, ev.clientY));
+});
+renderer.domElement.addEventListener("dblclick", ev => { const e = tocar(ev.clientX, ev.clientY); if (e >= 0) enfocar(e); });
+$("buscar").addEventListener("keydown", ev => {
+  if (ev.key !== "Enter") return;
+  const q = ev.target.value.trim().toUpperCase(); if (!q) return;
+  let e = E.id.indexOf(q); if (e < 0) e = E.id.findIndex(s => s.startsWith(q));
+  if (e < 0) { ev.target.setCustomValidity(T.noHay); ev.target.reportValidity(); return; }
+  ev.target.setCustomValidity("");
+  capaOn[E.capa[e]] = true; nivOn[E.niv[e]] = true; estOn[E.est[e]] = true; cajasNiv[E.niv[e]].checked = true; cajasEst[E.est[e]].checked = true; refrescaCapas();
+  if (filtro && !filtro[e]) filtro = null, $("chip").classList.add("hide");
+  // una red o un mueble suelen estar dentro del edificio: se vuelve translúcido para que la pieza se vea en su sitio
+  if (capas[E.capa[e]].g >= 2 && !ghost) { ghost = true; $("ghost").setAttribute("aria-pressed", true); }
+  aplicar(); seleccionar(e); enfocar(e, true); ev.target.blur();
+});
+$("buscar").addEventListener("input", ev => ev.target.setCustomValidity(""));
+addEventListener("keydown", ev => {
+  if (ev.key !== "Escape") return;
+  if (sel >= 0) seleccionar(-1); else if (parent !== window) parent.postMessage("vivo:cerrar", location.origin);
+});
+
+// el centro de la vista se corre para que el modelo no quede debajo del panel (a la derecha en pantalla ancha, arriba en el celular)
+let off = [0, 0];
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); camera.aspect = w / h;
+  const p = $("panel"), d = renderer.getPixelRatio(), movil = w <= 560;
+  const r = (movil && document.body.classList.contains("ficha") ? $("card") : p).getBoundingClientRect();
+  off = p.classList.contains("min") ? [0, 0] : (movil ? [0, Math.round((h - r.top) * d / 2)] : [-Math.round(r.right * d / 2), 0]);
+  camera.setViewOffset(renderer.domElement.width, renderer.domElement.height, off[0], off[1], renderer.domElement.width, renderer.domElement.height);
+  sucio = true;
+}
+addEventListener("resize", resize); resize();
+$("fold").addEventListener("click", resize);
+vistaInicial(); aplicar();
+$("status").classList.add("hide");
+window.__bim = { n, tocar, seleccionar, enfocar, cifras: M.cifras, renderer, scene, camera };
+renderer.setAnimationLoop(now => {
+  if (anim) {
+    const u = Math.min(1, (now - anim.t0) / 380), s = u * u * (3 - 2 * u);
+    camera.position.lerpVectors(anim.p0, anim.p1, s); controls.target.lerpVectors(anim.q0, anim.q1, s); sucio = true;
+    if (u >= 1) anim = null;
+  }
+  controls.update();
+  if (sucio) { sucio = false; renderer.render(scene, camera); }
+});
+</script>
+</body></html>
