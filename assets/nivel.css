@@ -285,3 +285,14 @@ html.calm .fx-btn{display:none!important}
  html.js .top nav a::after{display:none}
  html.menu-open .top{transform:none!important;background:var(--bg)}
 }
+
+/* Relieve en vivo del inicio (assets/relieve.js): el lienzo reemplaza a la imagen fija cuando ya está listo */
+.hero-map canvas.live{position:absolute;pointer-events:none;opacity:0;transition:opacity .6s var(--out)}
+.hero-map.live-on canvas.live{opacity:1}
+.hero-map.live-on .layer{opacity:0!important;transition:opacity .01s linear .65s}   /* la imagen fija se va cuando el lienzo ya la tapó: sin palidez a medio camino */
+html.calm .hero-map canvas.live,html.calm .hero-map.live-on .layer{transition:none}
+.hero-map .cap-live{display:none}.hero-map.live-on .cap-live{display:inline}
+@media(min-width:1101px){.hero-map .layer{inset:-30px 0 58px}}
+.hero-map .layer{background-image:url(img/hero-relieve-luz.webp)}   /* la imagen fija trae la misma luz del lienzo: al cargar no salta */
+@media(max-width:640px){.hero-map{min-height:384px}.hero-map .layer{inset:0 0 96px}}   /* el pie ocupa tres renglones en el teléfono */
+@media print{.hero-map canvas.live{display:none}.hero-map.live-on .dim{opacity:1!important}.hero-map.live-on .cap-live{display:none}}
