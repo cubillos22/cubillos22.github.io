@@ -76,11 +76,11 @@
  <section class="sec" id="s-ver">
   <p class="h" data-t="hCol">Color</p>
   <div class="row" role="group">
-   <button class="btn" id="m0" type="button" aria-pressed="true" data-t="m0">Redes por sistema</button>
+   <button class="btn" id="m2" type="button" aria-pressed="true" data-t="m2">Materiales reales</button>
+   <button class="btn" id="m0" type="button" aria-pressed="false" data-t="m0">Colores por red</button>
    <button class="btn" id="m1" type="button" aria-pressed="false" data-t="m1">Existente o propuesta</button>
-   <button class="btn" id="m2" type="button" aria-pressed="false" data-t="m2">Materiales</button>
   </div>
-  <div class="row"><button class="btn" id="ghost" type="button" aria-pressed="false" data-t="ghost">Ver a través del edificio</button></div>
+  <div class="row"><button class="btn" id="ghost" type="button" aria-pressed="false" data-t="ghost">Ver a través del edificio</button><button class="btn" id="bSuelo" type="button" aria-pressed="true" data-t="suelo">Terreno</button></div>
   <label class="sl"><span data-t="corte">Corte por altura</span><input id="corte" type="range" min="0" max="100" step="1" value="100"></label>
   <div class="row"><button class="btn" id="reset" type="button" data-t="reset">Vista inicial</button><a class="btn hide" id="ifc" download data-t="ifc">Descargar el IFC</a></div>
  </section>
@@ -95,9 +95,9 @@ const EN = new URLSearchParams(location.search).get("lang") === "en";
 const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:"A school in BIM",
   lead:"Drag to rotate, scroll or pinch to zoom. Tap any part to see its record.", tCapas:"Layers", tNiveles:"Levels", tFam:"Families", tVer:"View",
   pTodo:"Everything", pEdif:"Building only", pRedes:"Systems only", pIot:"IoT sensors", hNiv:"Levels", hEst:"Where each part comes from",
-  hCol:"Colour", m0:"Systems by type", m1:"Existing or proposed", m2:"Materials", ghost:"See through the building", corte:"Cut by height",
+  hCol:"Colour", m0:"Colours by system", m1:"Existing or proposed", m2:"Real materials", ghost:"See through the building", suelo:"Ground", corte:"Cut by height",
   reset:"Start view", ifc:"Download the IFC", solo:"only", buscar:"Search by ID: P1-PTA-011, R0412…", famQ:"Filter families…",
-  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. No real coordinates. Fixtures from two manufacturers are shown as generic volumes because of their licence. Brand, purchase year, warranty and maintenance are example records, not the school's inventory.",
+  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. No real coordinates. Fixtures from two manufacturers are shown as generic volumes because of their licence. Brand, purchase year, warranty and maintenance are example records, not the school's inventory. Textures: ambientCG (CC0).",
   load:"Loading the model…", nogl:"This browser cannot show 3D (WebGL 2 is off).", fail:"The model did not load. Try again later.",
   stats:(a,b)=>`${a} of ${b} parts shown`, est:["Existing (in the drawings)","Proposed (design)","Missing (no source)","Sub-part with no record"],
   f:{fam:"Family",tipo:"Type",cat:"Revit category",sis:"System",red:"Network",niv:"Level",esp:"Room",size:"Size",est:"Status",fuente:"Source",iot:"IoT id",top:"MQTT topic",prot:"Protocol",vars:"Variables",frec:"Reports every",mat:"Material",marca:"Brand",ref:"Reference",espec:"Specification",tam:"Size",color:"Identification colour",cant:"Quantity",anio:"Purchase year",gar:"Warranty",vida:"Service life",mant:"Proposed maintenance"},
@@ -107,9 +107,9 @@ const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:
  : {kicker:"De cinco planos CAD a Revit y a IFC · 2026", title:"Un colegio en BIM",
   lead:"Arrastra para girar, rueda o pellizca para acercar. Toca cualquier pieza y verás su ficha.", tCapas:"Capas", tNiveles:"Niveles", tFam:"Familias", tVer:"Ver",
   pTodo:"Todo", pEdif:"Solo el edificio", pRedes:"Solo las redes", pIot:"Sensores IoT", hNiv:"Niveles", hEst:"De dónde sale cada pieza",
-  hCol:"Color", m0:"Redes por sistema", m1:"Existente o propuesta", m2:"Materiales", ghost:"Ver a través del edificio", corte:"Corte por altura",
+  hCol:"Color", m0:"Colores por red", m1:"Existente o propuesta", m2:"Materiales reales", ghost:"Ver a través del edificio", suelo:"Terreno", corte:"Corte por altura",
   reset:"Vista inicial", ifc:"Descargar el IFC", solo:"solo", buscar:"Buscar por ID: P1-PTA-011, R0412…", famQ:"Filtrar familias…",
-  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. Sin coordenadas reales. Los aparatos de dos fabricantes van como volumen genérico por su licencia. Marca, año de compra, garantía y mantenimiento son fichas de ejemplo, no el inventario del colegio.",
+  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. Sin coordenadas reales. Los aparatos de dos fabricantes van como volumen genérico por su licencia. Marca, año de compra, garantía y mantenimiento son fichas de ejemplo, no el inventario del colegio. Texturas: ambientCG (CC0).",
   load:"Cargando el modelo…", nogl:"Este navegador no puede mostrar 3D (WebGL 2 apagado).", fail:"El modelo no cargó. Intenta más tarde.",
   stats:(a,b)=>`Se ven ${a} de ${b} piezas`, est:["Existente (está en los planos)","Propuesta (diseño)","Falta (sin fuente)","Parte sin ficha propia"],
   f:{fam:"Familia",tipo:"Tipo",cat:"Categoría de Revit",sis:"Sistema",red:"Red",niv:"Nivel",esp:"Recinto",size:"Tamaño",est:"Estado",fuente:"Fuente",iot:"Id IoT",top:"Tópico MQTT",prot:"Protocolo",vars:"Variables",frec:"Reporta cada",mat:"Material",marca:"Marca",ref:"Referencia",espec:"Especificación",tam:"Tamaño",color:"Color de identificación",cant:"Cantidad",anio:"Año de compra",gar:"Garantía",vida:"Vida útil",mant:"Mantenimiento propuesto"},
@@ -135,16 +135,39 @@ try { renderer = new THREE.WebGLRenderer({ antialias: true }); if (!renderer.cap
 catch (e) { $("msg").textContent = T.nogl; $("prog").parentNode.remove(); throw e; }
 const tosco = matchMedia("(pointer:coarse)").matches;
 renderer.setPixelRatio(Math.min(devicePixelRatio, tosco ? 1.5 : 2));
-renderer.setClearColor(0x000000);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+renderer.localClippingEnabled = true;
+const CIELO = 0xc9dbea;
+renderer.setClearColor(CIELO);
 stage.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, 1, 0.3, 1500);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.3, 4000);
 scene.add(camera);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2.1));
-const faro = new THREE.DirectionalLight(0xffffff, 1.5); faro.position.set(0.4, 0.7, 1); camera.add(faro);
+
+// ---------- cielo, sol y luz ambiente: una cúpula con degradado; de ella salen también la luz de relleno y los reflejos
+const SOL = new THREE.Vector3(0.46, 0.76, 0.46).normalize();
+function cupula(disco, amb) {
+  return new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: { uSol: { value: SOL }, uDisco: { value: disco }, uAmb: { value: amb } },
+    vertexShader: "varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
+    fragmentShader: `uniform vec3 uSol; uniform float uDisco; uniform float uAmb; varying vec3 vD;
+void main(){ vec3 d = normalize(vD); float h = d.y;
+ // uAmb = 1: la versión que ilumina (más neutra, con el suelo oscuro debajo); 0: la que se ve de fondo
+ vec3 zen = mix(vec3(.25,.47,.80), vec3(.60,.66,.74), uAmb), hor = mix(vec3(.80,.87,.93), vec3(.88,.88,.87), uAmb);
+ vec3 sue = mix(vec3(.66,.71,.76), vec3(.40,.41,.38), uAmb);
+ vec3 c = h > 0. ? mix(hor, zen, pow(h, .5)) : mix(hor, sue, smoothstep(0., mix(-.7, -.10, uAmb), h));
+ float s = max(dot(d, uSol), 0.); c += vec3(1.,.94,.82) * (pow(s, 900.) * 2.5 * uDisco + pow(s, 18.) * .16);
+ gl_FragColor = vec4(c, 1.); }` }));
+}
+const cielo = cupula(1, 0); cielo.scale.setScalar(2000); cielo.renderOrder = -10; cielo.frustumCulled = false; scene.add(cielo);
+{ const esc = new THREE.Scene(), c2 = cupula(0, 1); c2.scale.setScalar(50); esc.add(c2);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(esc, 0.03).texture; pm.dispose(); }
+const sol = new THREE.DirectionalLight(0xfff3df, 2.7); sol.castShadow = true; scene.add(sol, sol.target);
+const faro = new THREE.DirectionalLight(0xffffff, 0.32); faro.position.set(0.3, 0.5, 1); camera.add(faro);   // relleno suave desde quien mira
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.1; controls.maxPolarAngle = Math.PI * 0.96; controls.zoomToCursor = true;
-let sucio = true; controls.addEventListener("change", () => sucio = true);
+let sucio = true, somb = true; controls.addEventListener("change", () => sucio = true);
 
 async function getBin(url) {
   const r = await fetch(url); if (!r.ok) throw new Error(r.status);
@@ -157,44 +180,108 @@ async function getBin(url) {
   return out;
 }
 
-const V = "2";
+const V = "3";
 let M, buf;
 try { [M, buf] = await Promise.all([fetch("data/colegio-bim.json?v=" + V).then(r => r.json()), getBin("data/colegio-bim.bin?v=" + V).then(u => u.buffer)]); }
 catch (e) { $("msg").textContent = T.fail; console.error(e); throw e; }
 
 // ---------- estado por elemento: una textura con color y visibilidad; el dibujo la consulta por el número de cada pieza
-const n = M.n, ANCHO = 256, ALTO = Math.ceil(n / ANCHO);
+// (el número n, uno más que la última pieza, es el terreno)
+const n = M.n, ANCHO = 256, ALTO = Math.ceil((n + 1) / ANCHO);
 const est = new Uint8Array(ANCHO * ALTO * 4);
 const tex = new THREE.DataTexture(est, ANCHO, ALTO, THREE.RGBAFormat, THREE.UnsignedByteType);
 tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false;
-const U = { uEst: { value: tex }, uSel: { value: -1 }, uAncho: { value: ANCHO } };
+// materiales reales: cada cara trae su clase (acol.a) y de la clase salen textura, rugosidad, brillo metálico, transparencia y luz propia
+const uCA = [], uCB = [], uMedia = [];
+for (let i = 0; i < 32; i++) {
+  const c = M.clases[i] || [-1, 0, .6, 0, 1, 0], m = c[0] >= 0 ? M.tex.capas[c[0]].m : 1;
+  uCA.push(new THREE.Vector4(c[0], c[1], c[2], c[3])); uCB.push(new THREE.Vector4(c[4], c[5], 1 / m, i === M.cPasto ? .8 : 1));   // .w: ganancia del color de la textura (el pasto, menos chillón)
+}
+for (let i = 0; i < 16; i++) { const t = M.tex.capas[i]; uMedia.push(new THREE.Vector3().fromArray(t ? t.media : [.5, .5, .5])); }
+const U = { uEst: { value: tex }, uSel: { value: -1 }, uAncho: { value: ANCHO }, uCA: { value: uCA }, uCB: { value: uCB }, uMedia: { value: uMedia },
+  uTex: { value: null }, uNrm: { value: null }, uTexOk: { value: 0 } };
 const LEE = `float bId = floor(eid.r*255.+.5) + floor(eid.g*255.+.5)*256. + floor(eid.b*255.+.5)*65536.;
  vec4 bSt = texelFetch(uEst, ivec2(int(mod(bId, uAncho)), int(floor(bId / uAncho))), 0);
  float bA = floor(bSt.a*255.+.5);`;
+const plano = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6);
 function material(pase) {
-  const m = new THREE.MeshLambertMaterial({ flatShading: true, side: THREE.DoubleSide, transparent: pase === 1, depthWrite: pase === 0 });
+  const m = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, transparent: pase === 1, depthWrite: pase === 0, envMapIntensity: 0.95,
+    clippingPlanes: [plano], clipShadows: true });
+  if (!tosco) m.defines.RELIEVE = "";
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U, { uPase: { value: pase } });
     sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute vec4 eid; attribute vec4 acol; uniform highp sampler2D uEst; uniform float uSel; uniform float uAncho; varying vec4 vC;")
+      .replace("#include <common>", `#include <common>
+attribute vec4 eid; attribute vec4 acol; uniform highp sampler2D uEst; uniform float uSel; uniform float uAncho; uniform vec4 uCA[32]; uniform vec4 uCB[32];
+varying vec4 vC; varying vec4 vM; varying vec3 vM2; varying vec3 vWP; varying vec3 vWN;`)
+      .replace("#include <defaultnormal_vertex>", "#include <defaultnormal_vertex>\n vWN = inverseTransformDirection(transformedNormal, viewMatrix);")
       .replace("#include <project_vertex>", `#include <project_vertex>
  ${LEE}
- vec3 bCol = mix(acol.rgb, bSt.rgb, 1. - mod(bA, 2.));
- float bAlfa = (bA >= 254. ? 1. : bA / 255.) * acol.a;
- if (abs(bId - uSel) < .5) { bCol = vec3(1., .1, .78); bAlfa = 1.; }
+ int bK = int(acol.a * 255. + .5);
+ vec4 bCA = uCA[bK], bCB = uCB[bK];
+ float bProp = mod(bA, 2.);                       // 1 = material real de la pieza; 0 = color del modo (red o estado)
+ vec3 bCol = mix(bSt.rgb, acol.rgb, bProp);
+ float bAlfa = (bA >= 254. ? 1. : bA / 255.) * bCB.x, bLuz = bCB.y * bProp;
+ if (abs(bId - uSel) < .5) { bCol = vec3(1., .1, .78); bAlfa = 1.; bProp = 0.; bLuz = .7; }
  vC = vec4(pow(bCol, vec3(2.2)), bAlfa);
+ vM = bProp > .5 ? bCA : vec4(-1., 0., .6, 0.);
+ vM2 = vec3(bLuz, bCB.z, bCB.w);
+ vec4 bW = vec4(transformed, 1.);
+ #ifdef USE_INSTANCING
+  bW = instanceMatrix * bW;
+ #endif
+ vWP = (modelMatrix * bW).xyz;
  if (bA < .5) gl_Position = vec4(2., 2., 2., 1.);
  else if (abs(bId - uSel) < .5) gl_Position.z = (gl_Position.z + gl_Position.w) * .01 - gl_Position.w;   // la pieza elegida se dibuja por delante: se ve aunque la tape un muro`);
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nuniform float uPase; varying vec4 vC;")
-      .replace("vec4 diffuseColor = vec4( diffuse, opacity );",
-        "vec4 diffuseColor = vec4( vC.rgb, vC.a ); if (uPase < .5) { if (vC.a < .99) discard; } else { if (vC.a >= .99) discard; }");
+      .replace("#include <common>", `#include <common>
+uniform float uPase; uniform float uTexOk; uniform highp sampler2DArray uTex; uniform highp sampler2DArray uNrm; uniform vec3 uMedia[16];
+varying vec4 vC; varying vec4 vM; varying vec3 vM2; varying vec3 vWP; varying vec3 vWN;
+vec3 bRel = vec3(0.); float bRug = -1.;`)
+      .replace("vec4 diffuseColor = vec4( diffuse, opacity );", `vec4 diffuseColor = vec4( vC.rgb, vC.a );
+ if (uPase < .5) { if (vC.a < .99) discard; } else { if (vC.a >= .99) discard; }
+ vec3 bN = normalize(vWN);
+ if (vM.x > -.5) {
+  int bL = int(floor(vM.x + .5)); vec3 bMed = uMedia[bL];
+  if (uTexOk > .5) {
+   // textura real proyectada por los tres ejes (el modelo no trae coordenadas de textura)
+   float L = float(bL); vec3 w = pow(abs(bN), vec3(6.)); w /= (w.x + w.y + w.z);
+   vec3 P = vWP * vM2.y;
+   vec3 t = texture(uTex, vec3(P.zy, L)).rgb * w.x + texture(uTex, vec3(P.xz, L)).rgb * w.y + texture(uTex, vec3(P.xy, L)).rgb * w.z;
+   diffuseColor.rgb = vM.y > .5 ? t * vM2.z : vC.rgb * clamp(dot(t, vec3(.3, .59, .11)) / dot(bMed, vec3(.3, .59, .11)), .6, 1.45);   // con color propio la textura solo pone el grano
+   #ifdef RELIEVE
+   vec3 nx = texture(uNrm, vec3(P.zy, L)).xyz, ny = texture(uNrm, vec3(P.xz, L)).xyz, nz = texture(uNrm, vec3(P.xy, L)).xyz;
+   bRug = nx.z * w.x + ny.z * w.y + nz.z * w.z;
+   vec2 ax = nx.xy * 2. - 1., ay = ny.xy * 2. - 1., az = nz.xy * 2. - 1.;
+   bRel = vec3(0., ax.y, ax.x) * w.x + vec3(ay.x, 0., ay.y) * w.y + vec3(az.x, az.y, 0.) * w.z;
+   #endif
+  } else if (vM.y > .5) diffuseColor.rgb = bMed * vM2.z;
+ }`)
+      .replace("#include <roughnessmap_fragment>", "float roughnessFactor = clamp(vM.z * (bRug < 0. ? 1. : (.55 + bRug * .9)), .04, 1.);")
+      .replace("#include <metalnessmap_fragment>", "float metalnessFactor = vM.w;")
+      .replace("#include <normal_fragment_begin>", `float faceDirection = 1.0;
+ vec3 normal = normalize( vNormal );
+ if (dot(normal, vViewPosition) < 0.) normal = -normal;      // caras vistas por detrás y familias en espejo: la normal mira a quien mira
+ if (dot(bRel, bRel) > 0.) { vec3 bWn = dot(bN, cameraPosition - vWP) < 0. ? -bN : bN; normal = normalize((viewMatrix * vec4(normalize(bWn + bRel * .85), 0.)).xyz); }
+ vec3 nonPerturbedNormal = normal;`)
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance = diffuseColor.rgb * vM2.x * 1.4;");
   };
-  m.customProgramCacheKey = () => "bim" + pase;
+  m.customProgramCacheKey = () => "bim3" + pase + (tosco ? "t" : "f");
   return m;
 }
 const matO = material(0), matT = material(1);
-const matPick = new THREE.ShaderMaterial({ uniforms: { uEst: U.uEst, uAncho: U.uAncho }, side: THREE.DoubleSide, clipping: true,
+// sombra: las piezas apagadas, las translúcidas y el vidrio no la proyectan
+const matSombra = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
+matSombra.onBeforeCompile = sh => {
+  Object.assign(sh.uniforms, { uEst: U.uEst, uAncho: U.uAncho, uCB: U.uCB });
+  sh.vertexShader = sh.vertexShader
+    .replace("#include <common>", "#include <common>\nattribute vec4 eid; attribute vec4 acol; uniform highp sampler2D uEst; uniform float uAncho; uniform vec4 uCB[32];")
+    .replace("#include <project_vertex>", `#include <project_vertex>
+ ${LEE}
+ if (bA < 200. || uCB[int(acol.a * 255. + .5)].x < .99) gl_Position = vec4(2., 2., 2., 1.);`);
+};
+matSombra.customProgramCacheKey = () => "bim3s";
+const matPick = new THREE.ShaderMaterial({ uniforms: { uEst: U.uEst, uAncho: U.uAncho }, side: THREE.DoubleSide, clipping: true, clippingPlanes: [plano],
   vertexShader: `attribute vec4 eid; uniform highp sampler2D uEst; uniform float uAncho; varying vec3 vId;
 #include <common>
 #include <clipping_planes_pars_vertex>
@@ -219,17 +306,19 @@ const caja1 = new THREE.Box3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(1, 1,
 function geo(d) {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.BufferAttribute(new Uint16Array(buf, d.pos, d.nv * 3), 3, true));
+  g.setAttribute("normal", new THREE.BufferAttribute(new Int8Array(buf, d.nrm, d.nv * 4), 4, true));
   g.setAttribute("acol", new THREE.BufferAttribute(new Uint8Array(buf, d.col, d.nv * 4), 4, true));
   g.setIndex(new THREE.BufferAttribute(d.i32 ? new Uint32Array(buf, d.idx, d.ni) : new Uint16Array(buf, d.idx, d.ni), 1));
   g.boundingBox = caja1; g.boundingSphere = esf1;
   return g;
 }
+function luces(o, t) { o.castShadow = o.receiveShadow = true; o.customDepthMaterial = matSombra; t.receiveShadow = true; }
 const piezas = [];      // {o, t, vid, arq, eids|null}
 for (const d of M.bin.mallas) {
   const g = geo(d); g.setAttribute("eid", new THREE.BufferAttribute(new Uint8Array(buf, d.eid, d.nv * 4), 4, true));
   const o = new THREE.Mesh(g, matO), t = new THREE.Mesh(g, matT);
   for (const x of [o, t]) { x.position.fromArray(d.o); x.scale.fromArray(d.s); x.matrixAutoUpdate = false; x.updateMatrix(); }
-  t.renderOrder = 1; grpO.add(o); grpT.add(t); piezas.push({ o, t, vid: d.vid, arq: d.arq, eids: null });
+  t.renderOrder = 1; luces(o, t); grpO.add(o); grpT.add(t); piezas.push({ o, t, vid: d.vid, arq: d.arq, eids: null });
 }
 const m4 = new THREE.Matrix4();
 for (const d of M.bin.inst) {
@@ -237,17 +326,49 @@ for (const d of M.bin.inst) {
   g.setAttribute("eid", new THREE.InstancedBufferAttribute(e8, 4, true));
   const o = new THREE.InstancedMesh(g, matO, d.k), t = new THREE.InstancedMesh(g, matT, d.k), X = new Float32Array(buf, d.mat, d.k * 12);
   for (let j = 0, k = 0; j < d.k; j++, k += 12) { m4.set(X[k], X[k + 1], X[k + 2], X[k + 3], X[k + 4], X[k + 5], X[k + 6], X[k + 7], X[k + 8], X[k + 9], X[k + 10], X[k + 11], 0, 0, 0, 1); o.setMatrixAt(j, m4); }
-  t.instanceMatrix = o.instanceMatrix; o.frustumCulled = t.frustumCulled = false; t.renderOrder = 1;
+  t.instanceMatrix = o.instanceMatrix; o.frustumCulled = t.frustumCulled = false; t.renderOrder = 1; luces(o, t);
   const eids = new Uint32Array(d.k); for (let j = 0; j < d.k; j++) eids[j] = e8[4 * j] + e8[4 * j + 1] * 256 + e8[4 * j + 2] * 65536;
   grpO.add(o); grpT.add(t); piezas.push({ o, t, vid: d.vid, arq: d.arq, eids });
 }
 const cen = new Float32Array(buf, M.bin.cen, n * 4);
 
+// ---------- terreno: un plano de pasto a la cota del patio; recibe la sombra del edificio y se apaga cuando se mira por dentro
+const [x0, y0, z0, x1, y1, z1] = M.caja;
+const centro = new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), diag = Math.hypot(x1 - x0, y1 - y0, z1 - z0);
+const suelo = (() => {
+  const g = new THREE.CircleGeometry(diag * 7, 64); g.rotateX(-Math.PI / 2);
+  const k = g.attributes.position.count, c = new Uint8Array(k * 4), e = new Uint8Array(k * 4);
+  for (let i = 0; i < k; i++) { c.set([96, 138, 78, M.cPasto], 4 * i); e.set([n & 255, (n >> 8) & 255, (n >> 16) & 255, 255], 4 * i); }
+  g.setAttribute("acol", new THREE.BufferAttribute(c, 4, true)); g.setAttribute("eid", new THREE.BufferAttribute(e, 4, true));
+  const o = new THREE.Mesh(g, matO); o.position.set(centro.x, M.suelo, centro.z); o.receiveShadow = true; scene.add(o); return o;
+})();
+scene.fog = new THREE.Fog(0xc6d6e2, diag * 3, diag * 10);
+{ const R = diag * 0.56, sc = sol.shadow.camera;
+  sol.position.copy(centro).addScaledVector(SOL, R * 2.2); sol.target.position.copy(centro);
+  sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = R * 0.6; sc.far = R * 3.8; sc.updateProjectionMatrix();
+  sol.shadow.mapSize.set(tosco ? 2048 : 4096, tosco ? 2048 : 4096); sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.05; }
+// texturas reales (ambientCG, CC0): llegan después del modelo; mientras tanto cada material se ve con su color medio
+(async () => {
+  const carga = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+  const hacer = (im, srgb) => {
+    const L = M.tex.lado, c = document.createElement("canvas"); c.width = L; c.height = im.height;
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0);
+    const t = new THREE.DataArrayTexture(new Uint8Array(x.getImageData(0, 0, L, im.height).data.buffer), L, L, Math.round(im.height / L));
+    t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
+  };
+  try {
+    const [a, b] = await Promise.all([carga("data/" + M.tex.color + "?v=" + V), tosco ? null : carga("data/" + M.tex.relieve + "?v=" + V)]);
+    U.uTex.value = hacer(a, true); if (b) U.uNrm.value = hacer(b, false); U.uTexOk.value = 1; sucio = true;
+  } catch (e) { console.warn("texturas", e); }
+})();
+
 // ---------- qué se ve
 const E = M.el, D = M.dic, capas = M.capas, grupos = M.grupos, niveles = M.niveles;
 const capaOn = capas.map(() => true), nivOn = niveles.map(() => true), estOn = M.estados.map(() => true);
 const COL_EST = [[222, 222, 216], [240, 150, 40], [226, 35, 26], [96, 96, 96]];
-let modo = 0, ghost = false, filtro = null, sel = -1;
+let modo = 2, ghost = false, sueloOn = true, filtro = null, sel = -1;
 function aplicar() {
   let visibles = 0;
   for (let e = 0, k = 0; e < n; e++, k += 4) {
@@ -258,6 +379,9 @@ function aplicar() {
     if (rgb) { est[k] = rgb[0]; est[k + 1] = rgb[1]; est[k + 2] = rgb[2]; }
     est[k + 3] = (ghost && g < 2) ? (rgb ? 50 : 51) : (rgb ? 254 : 255);
   }
+  // el terreno acompaña al edificio completo; al mirar por dentro (un nivel, una red, a través) se apaga
+  suelo.visible = sueloOn && !ghost && !filtro && nivOn.every(x => x) && capas.every((c, i) => c.g > 1 || capaOn[i]);
+  est[4 * n + 3] = 255;
   tex.needsUpdate = true;
   for (const p of piezas) {
     let alguno = true, fantasma = ghost && p.arq;
@@ -265,7 +389,7 @@ function aplicar() {
     p.o.visible = alguno; p.t.visible = alguno && (p.vid || fantasma);
   }
   $("stats").textContent = T.stats(fmt(visibles), fmt(n));
-  sucio = true;
+  sucio = somb = true;
 }
 
 // ---------- panel: capas
@@ -332,10 +456,9 @@ $("famQ").oninput = pintaFam; pintaFam();
 // ---------- panel: ver
 [0, 1, 2].forEach(k => $("m" + k).onclick = () => { modo = k; [0, 1, 2].forEach(j => $("m" + j).setAttribute("aria-pressed", j === k)); aplicar(); });
 $("ghost").onclick = () => { ghost = !ghost; $("ghost").setAttribute("aria-pressed", ghost); aplicar(); };
-const [x0, y0, z0, x1, y1, z1] = M.caja;
-const plano = new THREE.Plane(new THREE.Vector3(0, -1, 0), y1 + 1); renderer.clippingPlanes = [plano];
-$("corte").oninput = ev => { const u = +ev.target.value / 100; plano.constant = u >= 1 ? y1 + 1 : y0 + (y1 - y0) * u + 0.02; sucio = true; };
-const centro = new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), diag = Math.hypot(x1 - x0, y1 - y0, z1 - z0);
+plano.constant = y1 + 1;
+$("corte").oninput = ev => { const u = +ev.target.value / 100; plano.constant = u >= 1 ? y1 + 1 : y0 + (y1 - y0) * u + 0.02; sucio = somb = true; };
+$("bSuelo").onclick = () => { sueloOn = !sueloOn; $("bSuelo").setAttribute("aria-pressed", sueloOn); aplicar(); };
 const ARRIBA = new THREE.Vector3(0.55, 0.52, 0.66).normalize();
 function vistaInicial() {
   // la distancia sale del espacio libre que deja el panel: en un celular vertical hay que alejarse más
@@ -353,10 +476,10 @@ function tocar(cx, cy) {
   const r = renderer.domElement.getBoundingClientRect(), d = renderer.getPixelRatio();
   const w = renderer.domElement.width, h = renderer.domElement.height;
   camera.setViewOffset(w, h, Math.floor((cx - r.left) * d + off[0]), Math.floor((cy - r.top) * d + off[1]), 1, 1);
-  grpT.visible = false; scene.overrideMaterial = matPick;
+  const sv = suelo.visible; grpT.visible = cielo.visible = suelo.visible = false; scene.overrideMaterial = matPick;
   renderer.setRenderTarget(rt); renderer.setClearColor(0xffffff, 1); renderer.clear(); renderer.render(scene, camera);
   renderer.readRenderTargetPixels(rt, 0, 0, 1, 1, px);
-  renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 1); scene.overrideMaterial = null; grpT.visible = true; camera.setViewOffset(w, h, off[0], off[1], w, h);
+  renderer.setRenderTarget(null); renderer.setClearColor(CIELO, 1); scene.overrideMaterial = null; grpT.visible = cielo.visible = true; suelo.visible = sv; camera.setViewOffset(w, h, off[0], off[1], w, h);
   const id = px[0] + px[1] * 256 + px[2] * 65536;
   return id < n ? id : -1;
 }
@@ -437,7 +560,7 @@ addEventListener("resize", resize); resize();
 $("fold").addEventListener("click", resize);
 vistaInicial(); aplicar();
 $("status").classList.add("hide");
-window.__bim = { n, tocar, seleccionar, enfocar, cifras: M.cifras, renderer, scene, camera };
+window.__bim = { n, tocar, seleccionar, enfocar, cifras: M.cifras, renderer, scene, camera, controls, sol, suelo, U, pinta: () => { sucio = somb = true; } };
 renderer.setAnimationLoop(now => {
   if (anim) {
     const u = Math.min(1, (now - anim.t0) / 380), s = u * u * (3 - 2 * u);
@@ -445,7 +568,7 @@ renderer.setAnimationLoop(now => {
     if (u >= 1) anim = null;
   }
   controls.update();
-  if (sucio) { sucio = false; renderer.render(scene, camera); }
+  if (sucio) { sucio = false; cielo.position.copy(camera.position); if (somb) { somb = false; renderer.shadowMap.needsUpdate = true; } renderer.render(scene, camera); }
 });
 </script>
 </body></html>
