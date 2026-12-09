@@ -80,24 +80,25 @@
    <button class="btn" id="m0" type="button" aria-pressed="false" data-t="m0">Colores por red</button>
    <button class="btn" id="m1" type="button" aria-pressed="false" data-t="m1">Existente o propuesta</button>
   </div>
-  <div class="row"><button class="btn" id="ghost" type="button" aria-pressed="false" data-t="ghost">Ver a través del edificio</button><button class="btn" id="bSuelo" type="button" aria-pressed="true" data-t="suelo">Terreno</button></div>
+  <div class="row"><button class="btn" id="ghost" type="button" aria-pressed="false" data-t="ghost">Ver a través del edificio</button><button class="btn" id="bSuelo" type="button" aria-pressed="true" data-t="suelo">Sitio</button></div>
   <label class="sl"><span data-t="corte">Corte por altura</span><input id="corte" type="range" min="0" max="100" step="1" value="100"></label>
   <div class="row"><button class="btn" id="reset" type="button" data-t="reset">Vista inicial</button><a class="btn hide" id="ifc" download data-t="ifc">Descargar el IFC</a></div>
  </section>
  <p class="k" id="stats"></p>
- <p class="lim" data-t="lim">Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. Sin coordenadas reales. Los aparatos de dos fabricantes van como volumen genérico por su licencia.</p>
+ <p class="lim" data-t="lim">Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. La ubicación es parte del ejercicio: un predio libre de Suba, Bogotá, donde este colegio no está construido. Los aparatos de dos fabricantes van como volumen genérico por su licencia.</p>
 </aside>
 <aside class="card hide" id="card" aria-live="polite"></aside>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 const EN = new URLSearchParams(location.search).get("lang") === "en";
 const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:"A school in BIM",
   lead:"Drag to rotate, scroll or pinch to zoom. Tap any part to see its record.", tCapas:"Layers", tNiveles:"Levels", tFam:"Families", tVer:"View",
   pTodo:"Everything", pEdif:"Building only", pRedes:"Systems only", pIot:"IoT sensors", hNiv:"Levels", hEst:"Where each part comes from",
-  hCol:"Colour", m0:"Colours by system", m1:"Existing or proposed", m2:"Real materials", ghost:"See through the building", suelo:"Ground", corte:"Cut by height",
+  hCol:"Colour", m0:"Colours by system", m1:"Existing or proposed", m2:"Real materials", ghost:"See through the building", suelo:"Site", corte:"Cut by height",
   reset:"Start view", ifc:"Download the IFC", solo:"only", buscar:"Search by ID: P1-PTA-011, R0412…", famQ:"Filter families…",
-  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. No real coordinates. Fixtures from two manufacturers are shown as generic volumes because of their licence. Brand, purchase year, warranty and maintenance are example records, not the school's inventory. Textures: ambientCG (CC0).",
+  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. The location is part of the exercise: a vacant lot in Suba, Bogotá, where this school is not built. Fixtures from two manufacturers are shown as generic volumes because of their licence. Brand, purchase year, warranty and maintenance are example records, not the school's inventory. Textures: ambientCG (CC0). 2025 orthophoto: SDP / IDECA (CC BY 4.0). Neighbouring buildings: Catastro Bogotá footprints and storeys, height estimated at 2.8 m per storey.",
   load:"Loading the model…", nogl:"This browser cannot show 3D (WebGL 2 is off).", fail:"The model did not load. Try again later.",
   stats:(a,b)=>`${a} of ${b} parts shown`, est:["Existing (in the drawings)","Proposed (design)","Missing (no source)","Sub-part with no record"],
   f:{fam:"Family",tipo:"Type",cat:"Revit category",sis:"System",red:"Network",niv:"Level",esp:"Room",size:"Size",est:"Status",fuente:"Source",iot:"IoT id",top:"MQTT topic",prot:"Protocol",vars:"Variables",frec:"Reports every",mat:"Material",marca:"Brand",ref:"Reference",espec:"Specification",tam:"Size",color:"Identification colour",cant:"Quantity",anio:"Purchase year",gar:"Warranty",vida:"Service life",mant:"Proposed maintenance"},
@@ -107,9 +108,9 @@ const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:
  : {kicker:"De cinco planos CAD a Revit y a IFC · 2026", title:"Un colegio en BIM",
   lead:"Arrastra para girar, rueda o pellizca para acercar. Toca cualquier pieza y verás su ficha.", tCapas:"Capas", tNiveles:"Niveles", tFam:"Familias", tVer:"Ver",
   pTodo:"Todo", pEdif:"Solo el edificio", pRedes:"Solo las redes", pIot:"Sensores IoT", hNiv:"Niveles", hEst:"De dónde sale cada pieza",
-  hCol:"Color", m0:"Colores por red", m1:"Existente o propuesta", m2:"Materiales reales", ghost:"Ver a través del edificio", suelo:"Terreno", corte:"Corte por altura",
+  hCol:"Color", m0:"Colores por red", m1:"Existente o propuesta", m2:"Materiales reales", ghost:"Ver a través del edificio", suelo:"Sitio", corte:"Corte por altura",
   reset:"Vista inicial", ifc:"Descargar el IFC", solo:"solo", buscar:"Buscar por ID: P1-PTA-011, R0412…", famQ:"Filtrar familias…",
-  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. Sin coordenadas reales. Los aparatos de dos fabricantes van como volumen genérico por su licencia. Marca, año de compra, garantía y mantenimiento son fichas de ejemplo, no el inventario del colegio. Texturas: ambientCG (CC0).",
+  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. La ubicación es parte del ejercicio: un predio libre de Suba, Bogotá, donde este colegio no está construido. Los aparatos de dos fabricantes van como volumen genérico por su licencia. Marca, año de compra, garantía y mantenimiento son fichas de ejemplo, no el inventario del colegio. Texturas: ambientCG (CC0). Ortofoto 2025: SDP / IDECA (CC BY 4.0). Construcciones vecinas: huella y pisos de Catastro Bogotá, altura estimada a 2,8 m por piso.",
   load:"Cargando el modelo…", nogl:"Este navegador no puede mostrar 3D (WebGL 2 apagado).", fail:"El modelo no cargó. Intenta más tarde.",
   stats:(a,b)=>`Se ven ${a} de ${b} piezas`, est:["Existente (está en los planos)","Propuesta (diseño)","Falta (sin fuente)","Parte sin ficha propia"],
   f:{fam:"Familia",tipo:"Tipo",cat:"Categoría de Revit",sis:"Sistema",red:"Red",niv:"Nivel",esp:"Recinto",size:"Tamaño",est:"Estado",fuente:"Fuente",iot:"Id IoT",top:"Tópico MQTT",prot:"Protocolo",vars:"Variables",frec:"Reporta cada",mat:"Material",marca:"Marca",ref:"Referencia",espec:"Especificación",tam:"Tamaño",color:"Color de identificación",cant:"Cantidad",anio:"Año de compra",gar:"Garantía",vida:"Vida útil",mant:"Mantenimiento propuesto"},
@@ -146,7 +147,7 @@ const camera = new THREE.PerspectiveCamera(45, 1, 0.3, 4000);
 scene.add(camera);
 
 // ---------- cielo, sol y luz ambiente: una cúpula con degradado; de ella salen también la luz de relleno y los reflejos
-const SOL = new THREE.Vector3(0.46, 0.76, 0.46).normalize();
+const SOL = new THREE.Vector3(0.58, 0.79, 0.16).normalize();   // el de la ortofoto del sitio: sol de la mañana, sombras hacia el occidente
 function cupula(disco, amb) {
   return new THREE.Mesh(new THREE.SphereGeometry(1, 48, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, uniforms: { uSol: { value: SOL }, uDisco: { value: disco }, uAmb: { value: amb } },
@@ -180,7 +181,7 @@ async function getBin(url) {
   return out;
 }
 
-const V = "3";
+const V = "4";
 let M, buf;
 try { [M, buf] = await Promise.all([fetch("data/colegio-bim.json?v=" + V).then(r => r.json()), getBin("data/colegio-bim.bin?v=" + V).then(u => u.buffer)]); }
 catch (e) { $("msg").textContent = T.fail; console.error(e); throw e; }
@@ -336,13 +337,60 @@ const cen = new Float32Array(buf, M.bin.cen, n * 4);
 const [x0, y0, z0, x1, y1, z1] = M.caja;
 const centro = new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), diag = Math.hypot(x1 - x0, y1 - y0, z1 - z0);
 const suelo = (() => {
-  const g = new THREE.CircleGeometry(diag * 7, 64); g.rotateX(-Math.PI / 2);
+  const g = new THREE.CircleGeometry(M.sitio ? diag * 0.8 : diag * 7, 64); g.rotateX(-Math.PI / 2);
   const k = g.attributes.position.count, c = new Uint8Array(k * 4), e = new Uint8Array(k * 4);
   for (let i = 0; i < k; i++) { c.set([96, 138, 78, M.cPasto], 4 * i); e.set([n & 255, (n >> 8) & 255, (n >> 16) & 255, 255], 4 * i); }
   g.setAttribute("acol", new THREE.BufferAttribute(c, 4, true)); g.setAttribute("eid", new THREE.BufferAttribute(e, 4, true));
   const o = new THREE.Mesh(g, matO); o.position.set(centro.x, M.suelo, centro.z); o.receiveShadow = true; scene.add(o); return o;
 })();
 scene.fog = new THREE.Fog(0xc6d6e2, diag * 3, diag * 10);
+// ---------- sitio real: el modelo está georreferenciado en un predio de Suba (Bogotá). El suelo es la ortofoto 2025 de SDP / IDECA,
+// con un hueco donde manda el modelo, y los vecinos son las construcciones de Catastro levantadas a 2,8 m por piso
+let sitio = null;
+if (M.sitio) {
+  const S = M.sitio, tl = new THREE.TextureLoader(), lin = v => Math.pow(v / 255, 2.2);
+  const foto = f => { const t = tl.load("data/" + (tosco ? f.movil : f.f) + "?v=" + V, () => { sucio = true; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; };
+  const af = a => [new THREE.Vector3(a[0], a[1], a[2]), new THREE.Vector3(a[3], a[4], a[5])];
+  const f1 = S.fotos[0], f2 = S.fotos[1] || null, mk = tl.load("data/" + S.mascara.f + "?v=" + V, () => { sucio = true; });
+  const uS = { uF1: { value: foto(f1) }, uA1: { value: af(f1.a) }, uF2: { value: f2 ? foto(f2) : null }, uA2: { value: af((f2 || f1).a) }, uHay2: { value: f2 ? 1 : 0 },
+    uMk: { value: mk }, uAM: { value: af(S.mascara.a) }, uMed: { value: new THREE.Vector3(lin(f1.media[0]), lin(f1.media[1]), lin(f1.media[2])) } };
+  const mat = esSuelo => {
+    const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, envMapIntensity: 0.7 });
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, uS, { uEsSuelo: { value: esSuelo ? 1 : 0 } });
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;")
+        .replace("#include <defaultnormal_vertex>", "#include <defaultnormal_vertex>\n vWN = normalize(mat3(modelMatrix) * objectNormal);")
+        .replace("#include <project_vertex>", "#include <project_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.)).xyz;");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+uniform sampler2D uF1; uniform sampler2D uF2; uniform sampler2D uMk; uniform vec3 uA1[2]; uniform vec3 uA2[2]; uniform vec3 uAM[2];
+uniform float uHay2; uniform float uEsSuelo; uniform vec3 uMed; varying vec3 vWP; varying vec3 vWN;
+vec2 bUV(vec3 a0, vec3 a1) { return vec2(dot(a0.xy, vWP.xz) + a0.z, dot(a1.xy, vWP.xz) + a1.z); }`)
+        .replace("vec4 diffuseColor = vec4( diffuse, opacity );", `
+ vec2 u1 = bUV(uA1[0], uA1[1]); vec2 d1 = min(u1, 1. - u1); float k1 = smoothstep(0., .05, min(d1.x, d1.y));
+ vec3 lejos = uMed;
+ if (uHay2 > .5) { vec2 u2 = bUV(uA2[0], uA2[1]); vec2 d2 = min(u2, 1. - u2); lejos = mix(uMed, texture2D(uF2, clamp(u2, 0., 1.)).rgb, smoothstep(0., .06, min(d2.x, d2.y))); }
+ vec3 c = mix(lejos, texture2D(uF1, clamp(u1, 0., 1.)).rgb, k1);
+ if (uEsSuelo > .5) { vec2 um = bUV(uAM[0], uAM[1]); if (um.x > 0. && um.x < 1. && um.y > 0. && um.y < 1. && texture2D(uMk, um).r > .5) discard; }
+ else if (vWN.y < .5) c = vec3(.72, .70, .67);      // fachadas de los vecinos: volumen neutro (Catastro da huella y pisos, no fachadas)
+ vec4 diffuseColor = vec4( c * 1.3, 1. );`);
+    };
+    m.customProgramCacheKey = () => "sitio" + (esSuelo ? 1 : 0);
+    return m;
+  };
+  sitio = new THREE.Group(); scene.add(sitio);
+  if (!f2) { scene.fog.near = diag * 1.8; scene.fog.far = diag * 5.5; }      // sin foto de lejos, la bruma cierra antes
+  const gs = new THREE.CircleGeometry(3200, 48); gs.rotateX(-Math.PI / 2);
+  const piso = new THREE.Mesh(gs, mat(true)); piso.position.set(centro.x, S.cota - 0.02, centro.z); piso.receiveShadow = true; sitio.add(piso);
+  const gv = [];
+  for (const v of S.vecinos) {
+    try {
+      const sh = new THREE.Shape(v.p[0].map(q => new THREE.Vector2(q[0], q[1])));
+      for (let i = 1; i < v.p.length; i++) sh.holes.push(new THREE.Path(v.p[i].map(q => new THREE.Vector2(q[0], q[1]))));
+      const g = new THREE.ExtrudeGeometry(sh, { depth: v.h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, S.cota, 0); gv.push(g);
+    } catch (e) {}
+  }
+  if (gv.length) { const o = new THREE.Mesh(mergeGeometries(gv, false), mat(false)); o.receiveShadow = true; sitio.add(o); for (const g of gv) g.dispose(); }
+}
 { const R = diag * 0.56, sc = sol.shadow.camera;
   sol.position.copy(centro).addScaledVector(SOL, R * 2.2); sol.target.position.copy(centro);
   sc.left = -R; sc.right = R; sc.top = R; sc.bottom = -R; sc.near = R * 0.6; sc.far = R * 3.8; sc.updateProjectionMatrix();
@@ -381,6 +429,7 @@ function aplicar() {
   }
   // el terreno acompaña al edificio completo; al mirar por dentro (un nivel, una red, a través) se apaga
   suelo.visible = sueloOn && !ghost && !filtro && nivOn.every(x => x) && capas.every((c, i) => c.g > 1 || capaOn[i]);
+  if (sitio) sitio.visible = suelo.visible;
   est[4 * n + 3] = 255;
   tex.needsUpdate = true;
   for (const p of piezas) {
@@ -476,10 +525,10 @@ function tocar(cx, cy) {
   const r = renderer.domElement.getBoundingClientRect(), d = renderer.getPixelRatio();
   const w = renderer.domElement.width, h = renderer.domElement.height;
   camera.setViewOffset(w, h, Math.floor((cx - r.left) * d + off[0]), Math.floor((cy - r.top) * d + off[1]), 1, 1);
-  const sv = suelo.visible; grpT.visible = cielo.visible = suelo.visible = false; scene.overrideMaterial = matPick;
+  const sv = suelo.visible; grpT.visible = cielo.visible = suelo.visible = false; if (sitio) sitio.visible = false; scene.overrideMaterial = matPick;
   renderer.setRenderTarget(rt); renderer.setClearColor(0xffffff, 1); renderer.clear(); renderer.render(scene, camera);
   renderer.readRenderTargetPixels(rt, 0, 0, 1, 1, px);
-  renderer.setRenderTarget(null); renderer.setClearColor(CIELO, 1); scene.overrideMaterial = null; grpT.visible = cielo.visible = true; suelo.visible = sv; camera.setViewOffset(w, h, off[0], off[1], w, h);
+  renderer.setRenderTarget(null); renderer.setClearColor(CIELO, 1); scene.overrideMaterial = null; grpT.visible = cielo.visible = true; suelo.visible = sv; if (sitio) sitio.visible = sv; camera.setViewOffset(w, h, off[0], off[1], w, h);
   const id = px[0] + px[1] * 256 + px[2] * 65536;
   return id < n ? id : -1;
 }
@@ -560,7 +609,7 @@ addEventListener("resize", resize); resize();
 $("fold").addEventListener("click", resize);
 vistaInicial(); aplicar();
 $("status").classList.add("hide");
-window.__bim = { n, tocar, seleccionar, enfocar, cifras: M.cifras, renderer, scene, camera, controls, sol, suelo, U, pinta: () => { sucio = somb = true; } };
+window.__bim = { n, tocar, seleccionar, enfocar, cifras: M.cifras, renderer, scene, camera, controls, sol, suelo, sitio, U, pinta: () => { sucio = somb = true; } };
 renderer.setAnimationLoop(now => {
   if (anim) {
     const u = Math.min(1, (now - anim.t0) / 380), s = u * u * (3 - 2 * u);
