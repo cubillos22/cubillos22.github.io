@@ -91,14 +91,14 @@
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 const EN = new URLSearchParams(location.search).get("lang") === "en";
 const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:"A school in BIM",
   lead:"Drag to rotate, scroll or pinch to zoom. Tap any part to see its record.", tCapas:"Layers", tNiveles:"Levels", tFam:"Families", tVer:"View",
   pTodo:"Everything", pEdif:"Building only", pRedes:"Systems only", pIot:"IoT sensors", hNiv:"Levels", hEst:"Where each part comes from",
   hCol:"Colour", m0:"Colours by system", m1:"Existing or proposed", m2:"Real materials", ghost:"See through the building", suelo:"Site", corte:"Cut by height",
   reset:"Start view", ifc:"Download the IFC", solo:"only", buscar:"Search by ID: P1-PTA-011, R0412…", famQ:"Filter families…",
-  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. The location is part of the exercise: a vacant lot in Suba, Bogotá, where this school is not built. Fixtures from two manufacturers are shown as generic volumes because of their licence. Brand, purchase year, warranty and maintenance are example records, not the school's inventory. Textures: ambientCG (CC0). 2025 orthophoto: SDP / IDECA (CC BY 4.0). Neighbouring buildings: Catastro Bogotá footprints and storeys, height estimated at 2.8 m per storey.",
+  lim:"A training exercise built from CAD drawings. The building systems and sensors are a design proposal, not a survey; each part says whether it is existing or proposed. The location is part of the exercise: a vacant lot in Suba, Bogotá, where this school is not built. Fixtures from two manufacturers are shown as generic volumes because of their licence. Brand, purchase year, warranty and maintenance are example records, not the school's inventory. Textures: ambientCG (CC0). 2025 orthophoto: SDP / IDECA (CC BY 4.0). Neighbouring buildings: Catastro Bogotá footprints and storeys, height estimated at 2.8 m per storey; their brick and plaster façades and windows are illustrative, like the area's buildings on Street View (Jan 2025). Trees: crowns detected in the orthophoto, height estimated from crown size.",
   load:"Loading the model…", nogl:"This browser cannot show 3D (WebGL 2 is off).", fail:"The model did not load. Try again later.",
   stats:(a,b)=>`${a} of ${b} parts shown`, est:["Existing (in the drawings)","Proposed (design)","Missing (no source)","Sub-part with no record"],
   f:{fam:"Family",tipo:"Type",cat:"Revit category",sis:"System",red:"Network",niv:"Level",esp:"Room",size:"Size",est:"Status",fuente:"Source",iot:"IoT id",top:"MQTT topic",prot:"Protocol",vars:"Variables",frec:"Reports every",mat:"Material",marca:"Brand",ref:"Reference",espec:"Specification",tam:"Size",color:"Identification colour",cant:"Quantity",anio:"Purchase year",gar:"Warranty",vida:"Service life",mant:"Proposed maintenance"},
@@ -110,7 +110,7 @@ const T = EN ? {kicker:"From five CAD drawings to Revit and IFC · 2026", title:
   pTodo:"Todo", pEdif:"Solo el edificio", pRedes:"Solo las redes", pIot:"Sensores IoT", hNiv:"Niveles", hEst:"De dónde sale cada pieza",
   hCol:"Color", m0:"Colores por red", m1:"Existente o propuesta", m2:"Materiales reales", ghost:"Ver a través del edificio", suelo:"Sitio", corte:"Corte por altura",
   reset:"Vista inicial", ifc:"Descargar el IFC", solo:"solo", buscar:"Buscar por ID: P1-PTA-011, R0412…", famQ:"Filtrar familias…",
-  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. La ubicación es parte del ejercicio: un predio libre de Suba, Bogotá, donde este colegio no está construido. Los aparatos de dos fabricantes van como volumen genérico por su licencia. Marca, año de compra, garantía y mantenimiento son fichas de ejemplo, no el inventario del colegio. Texturas: ambientCG (CC0). Ortofoto 2025: SDP / IDECA (CC BY 4.0). Construcciones vecinas: huella y pisos de Catastro Bogotá, altura estimada a 2,8 m por piso.",
+  lim:"Es un ejercicio de formación armado desde planos CAD. Las redes y los sensores son una propuesta de diseño, no un levantamiento; cada pieza dice si es existente o propuesta. La ubicación es parte del ejercicio: un predio libre de Suba, Bogotá, donde este colegio no está construido. Los aparatos de dos fabricantes van como volumen genérico por su licencia. Marca, año de compra, garantía y mantenimiento son fichas de ejemplo, no el inventario del colegio. Texturas: ambientCG (CC0). Ortofoto 2025: SDP / IDECA (CC BY 4.0). Construcciones vecinas: huella y pisos de Catastro Bogotá, altura estimada a 2,8 m por piso; sus fachadas de ladrillo y pañete y sus ventanas son ilustrativas, como las del barrio en Street View (ene-2025). Árboles: copas detectadas en la ortofoto, altura estimada por el tamaño de la copa.",
   load:"Cargando el modelo…", nogl:"Este navegador no puede mostrar 3D (WebGL 2 apagado).", fail:"El modelo no cargó. Intenta más tarde.",
   stats:(a,b)=>`Se ven ${a} de ${b} piezas`, est:["Existente (está en los planos)","Propuesta (diseño)","Falta (sin fuente)","Parte sin ficha propia"],
   f:{fam:"Familia",tipo:"Tipo",cat:"Categoría de Revit",sis:"Sistema",red:"Red",niv:"Nivel",esp:"Recinto",size:"Tamaño",est:"Estado",fuente:"Fuente",iot:"Id IoT",top:"Tópico MQTT",prot:"Protocolo",vars:"Variables",frec:"Reporta cada",mat:"Material",marca:"Marca",ref:"Referencia",espec:"Especificación",tam:"Tamaño",color:"Color de identificación",cant:"Cantidad",anio:"Año de compra",gar:"Garantía",vida:"Vida útil",mant:"Mantenimiento propuesto"},
@@ -181,7 +181,7 @@ async function getBin(url) {
   return out;
 }
 
-const V = "4";
+const V = "5";
 let M, buf;
 try { [M, buf] = await Promise.all([fetch("data/colegio-bim.json?v=" + V).then(r => r.json()), getBin("data/colegio-bim.bin?v=" + V).then(u => u.buffer)]); }
 catch (e) { $("msg").textContent = T.fail; console.error(e); throw e; }
@@ -344,6 +344,258 @@ const suelo = (() => {
   const o = new THREE.Mesh(g, matO); o.position.set(centro.x, M.suelo, centro.z); o.receiveShadow = true; scene.add(o); return o;
 })();
 scene.fog = new THREE.Fog(0xc6d6e2, diag * 3, diag * 10);
+// ---------- barrio (9-dic): los vecinos de Catastro con fachadas como las del sector (ladrillo, pañete blanco con ladrillo, concreto),
+// ventanas con marco, vidrio, alféizar, placas entre pisos, rejas y balcones (el método del visor de UNO62), cubierta con la foto aérea
+// real y los árboles que se ven en ella. Catastro da la huella y los pisos; material y ritmo de ventanas son ilustrativos, como los del
+// barrio en Street View (ene-2025): torres de ladrillo rojizo, torres blancas con franjas de ladrillo, casas de pañete.
+function barrio(S, grupo, matTecho) {
+  const cota = S.cota, ARR = new THREE.Vector3(0, 1, 0), ABA = new THREE.Vector3(0, -1, 0);
+  const capa = k => Math.max(0, M.tex.capas.findIndex(c => c.k === k));
+  const mulb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const hash = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
+  const acc = () => ({ p: [], n: [], c: [] });
+  const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _x = new THREE.Vector3(), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  function tri(A, v0, v1, v2, N, col) {
+    _a.subVectors(v1, v0); _b.subVectors(v2, v0); _x.crossVectors(_a, _b);
+    if (_x.dot(N) < 0) [v1, v2] = [v2, v1];
+    for (const v of [v0, v1, v2]) { A.p.push(v.x, v.y, v.z); A.n.push(N.x, N.y, N.z); A.c.push(col.r, col.g, col.b); }
+  }
+  const quad = (A, a, b, c, d, N, col) => { tri(A, a, b, c, N, col); tri(A, a, c, d, N, col); };
+  const areaXZ = r => { let s = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; s += p[0] * q[1] - q[0] * p[1]; } return s / 2; };
+  const dentro = (x, z, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1] + 1e-12) + r[i][0]) c = !c; return c; };
+  const anillo = r => r.map(q => [q[0], -q[1]]);
+
+  // acumuladores por material (la capa del atlas de texturas reales) y piezas repetidas
+  const ACC = { ladrillo: acc(), estuco: acc(), concreto: acc() }, AV = acc(), AP = acc();
+  const INST = { marco: [], alfeizar: [], reja: [], balcon: [], baranda: [] };
+  const BL = new THREE.Color(1, 1, 1), GRIS_PLACA = new THREE.Color("#dcd8d0");
+  const lin = h => new THREE.Color(h);
+  // ladrillo de Bogotá: rojizo-naranja (la foto CC0 es más parda; el tinte la lleva al tono del barrio)
+  const TINTE = {
+    ladrillo: [[1.22, .60, .46], [1.12, .57, .44], [1.28, .68, .52], [1.02, .53, .41], [1.18, .64, .50]],
+    estuco: ["#f3f1ec", "#eeede8", "#ebe6dc", "#e4e3df", "#f1ece2", "#dfe2e3"],
+    concreto: ["#bdb9b2", "#c9c5bd", "#b3b0aa"]
+  };
+  const colDe = (t, k) => { const p = TINTE[t][Math.floor(k * TINTE[t].length) % TINTE[t].length]; return Array.isArray(p) ? new THREE.Color(p[0], p[1], p[2]) : lin(p); };
+
+  // vecinos pegados: retícula de 20 m para saber hasta qué altura una fachada es medianera (sin ventanas)
+  const ED = S.vecinos.map(v => ({ r: anillo(v.p[0]), hs: v.p.slice(1).map(anillo).filter(h => h.length >= 3), h: v.h, p: v.pi || Math.max(1, Math.round(v.h / 2.8)) }));
+  const REJ = new Map(), CEL = 20;
+  ED.forEach((b, i) => {
+    let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of b.r) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); }
+    for (let a = Math.floor(x0 / CEL); a <= Math.floor(x1 / CEL); a++) for (let c = Math.floor(z0 / CEL); c <= Math.floor(z1 / CEL); c++) { const k = a + "," + c; if (!REJ.has(k)) REJ.set(k, []); REJ.get(k).push(i); }
+  });
+  const alturaVecino = (x, z, yo) => { const l = REJ.get(Math.floor(x / CEL) + "," + Math.floor(z / CEL)); if (!l) return 0; let h = 0; for (const j of l) if (j !== yo && ED[j].h > h && dentro(x, z, ED[j].r)) h = ED[j].h; return h; };
+
+  function estilo(b, tipo, hh) {
+    const r = mulb(hh ^ 0x5bd1e995);
+    const e = { bay: 2.8 + r() * 0.6, ww: 1.25 + r() * 0.45, wh: 1.25 + r() * 0.25, sh: 0.85 + r() * 0.15, marco: "#e9e7e2", reja: false, balcon: false, placa: false, prof: 0.13 };
+    if (tipo === "ladrillo") { e.marco = r() < 0.55 ? "#e9e7e2" : r() < 0.6 ? "#1d1d1d" : "#6b5440"; e.balcon = b.p >= 4 && r() < 0.3; e.placa = true; e.reja = b.p <= 3 && r() < 0.4; }
+    else if (tipo === "mixto") { e.marco = r() < 0.6 ? "#2b2d30" : "#e6e4de"; e.placa = true; e.balcon = b.p >= 5 && r() < 0.25; }
+    else if (tipo === "estuco") { e.marco = r() < 0.6 ? "#2b2b2b" : "#e6e4de"; e.reja = b.p <= 3 && r() < 0.75; }
+    else { e.ww = Math.min(e.bay - 0.3, 2.6); e.wh = 1.4; e.marco = "#3b3e41"; e.placa = true; }
+    return e;
+  }
+  // muro de L metros desde p en la dirección d, normal n, de y0 a y1, con huecos [{a, b, ya, yb}]
+  function muroVanos(A, p, d, n, L, y0, y1, vanos, col) {
+    const Sx = [...new Set([0, L, ...vanos.flatMap(v => [v.a, v.b])])].filter(s => s >= 0 && s <= L).sort((x, y) => x - y);
+    const Yy = [...new Set([y0, y1, ...vanos.flatMap(v => [v.ya, v.yb])])].filter(y => y >= y0 && y <= y1).sort((x, y) => x - y);
+    const iS = new Map(Sx.map((s, i) => [s, i])), iY = new Map(Yy.map((y, i) => [y, i])), hueco = new Uint8Array(Sx.length * Yy.length);
+    for (const v of vanos) { const sa = iS.get(v.a), sb = iS.get(v.b), ya = iY.get(v.ya), yb = iY.get(v.yb); if (sa === undefined || sb === undefined || ya === undefined || yb === undefined) continue; for (let i = sa; i < sb; i++) for (let j = ya; j < yb; j++) hueco[i * Yy.length + j] = 1; }
+    const N = V3(n[0], 0, n[1]), P = (s, y) => V3(p[0] + d[0] * s, y, p[1] + d[1] * s);
+    for (let i = 0; i < Sx.length - 1; i++) {
+      const sa = Sx[i], sb = Sx[i + 1]; if (sb - sa < 0.004) continue;
+      let ini = null;
+      for (let j = 0; j < Yy.length - 1; j++) {
+        const h = hueco[i * Yy.length + j]; if (!h && ini === null) ini = Yy[j];
+        const fin = h ? Yy[j] : (j === Yy.length - 2 ? Yy[j + 1] : null);
+        if (fin !== null && ini !== null) { if (fin - ini > 0.004) quad(A, P(sa, ini), P(sb, ini), P(sb, fin), P(sa, fin), N, col); ini = null; }
+      }
+    }
+  }
+  function franja(A, p, d, n, L, ya, yb, sal, col) {
+    const Q = (s, y, k) => V3(p[0] + d[0] * s + n[0] * k, y, p[1] + d[1] * s + n[1] * k);
+    quad(A, Q(0, ya, sal), Q(L, ya, sal), Q(L, yb, sal), Q(0, yb, sal), V3(n[0], 0, n[1]), col);
+    quad(A, Q(0, yb, 0), Q(L, yb, 0), Q(L, yb, sal), Q(0, yb, sal), ARR, col);
+    quad(A, Q(0, ya, 0), Q(L, ya, 0), Q(L, ya, sal), Q(0, ya, sal), ABA, col);
+  }
+  const VIDRIO = [new THREE.Color(.030, .042, .055), new THREE.Color(.040, .050, .058), new THREE.Color(.42, .38, .31), new THREE.Color(.55, .53, .49)];
+  function vano(A, p, d, n, v, col, e, rr) {
+    const D = e.prof, P = (s, y, k) => V3(p[0] + d[0] * s - n[0] * k, y, p[1] + d[1] * s - n[1] * k), Nd = V3(d[0], 0, d[1]);
+    quad(A, P(v.a, v.ya, 0), P(v.a, v.ya, D), P(v.a, v.yb, D), P(v.a, v.yb, 0), Nd, col);
+    quad(A, P(v.b, v.ya, 0), P(v.b, v.ya, D), P(v.b, v.yb, D), P(v.b, v.yb, 0), Nd.clone().negate(), col);
+    quad(A, P(v.a, v.yb, 0), P(v.b, v.yb, 0), P(v.b, v.yb, D), P(v.a, v.yb, D), ABA, col);
+    quad(A, P(v.a, v.ya, 0), P(v.b, v.ya, 0), P(v.b, v.ya, D), P(v.a, v.ya, D), ARR, col);
+    const q = rr();      // vidrio oscuro con reflejo; algunas ventanas con cortina clara
+    quad(AV, P(v.a, v.ya, D), P(v.b, v.ya, D), P(v.b, v.yb, D), P(v.a, v.yb, D), V3(n[0], 0, n[1]), VIDRIO[q < .55 ? 0 : q < .75 ? 1 : q < .9 ? 2 : 3]);
+    const sm = (v.a + v.b) / 2, w = v.b - v.a, h = v.yb - v.ya, c = P(sm, (v.ya + v.yb) / 2, D - 0.035);
+    INST.marco.push([c.x, c.y, c.z, n[0], n[1], w, h, 1, e.marco]);
+    if (!v.balc) { const s = P(sm, v.ya - 0.03, -0.05); INST.alfeizar.push([s.x, s.y, s.z, n[0], n[1], w + 0.14, 0.06, 0.22]); }
+    if (e.reja && !v.balc) { const g = P(sm, (v.ya + v.yb) / 2, -0.045); INST.reja.push([g.x, g.y, g.z, n[0], n[1], w + 0.08, h + 0.08, 1]); }
+    if (v.balc) {
+      const s = P(sm, v.ya - 0.11, -0.55); INST.balcon.push([s.x, s.y, s.z, n[0], n[1], w + 0.9, 0.12, 1.1]);
+      const g = P(sm, v.ya + 0.45, -0.55); INST.baranda.push([g.x, g.y, g.z, n[0], n[1], w + 0.9, 1.0, 1.1]);
+    }
+  }
+  // fachada de un anillo (exterior o patio interior) con sus ventanas; "mixto" = pañete blanco con el primer y el último vano en ladrillo
+  function fachada(i, b, r0, tipo, e, cols, patio) {
+    const sg = (areaXZ(r0) > 0 ? 1 : -1) * (patio ? -1 : 1), top = b.h + (b.p >= 3 ? 0.9 : 0);
+    const rr = mulb(hash("v" + i + (patio ? "p" : "")));
+    for (let k = 0; k < r0.length; k++) {
+      const p = r0[k], q = r0[(k + 1) % r0.length], dx = q[0] - p[0], dz = q[1] - p[1], L = Math.hypot(dx, dz);
+      if (L < 0.05) continue;
+      const d = [dx / L, dz / L], n = [sg * dz / L, -sg * dx / L], vanos = [], nb = Math.floor((L - 0.5) / e.bay), m0 = (L - nb * e.bay) / 2;
+      if (nb >= 1) {
+        let hv = 0; for (const f of [0.2, 0.5, 0.8]) hv = Math.max(hv, alturaVecino(p[0] + dx * f + n[0] * 0.8, p[1] + dz * f + n[1] * 0.8, i));
+        for (let f = 0; f < b.p; f++) {
+          const base = f * 2.8; if (base + e.sh < hv + 0.3) continue;
+          for (let j = 0; j < nb; j++) {
+            const c = m0 + (j + 0.5) * e.bay, balc = e.balcon && f >= 1 && j % 2 === 0;
+            const ya = balc ? base + 0.06 : base + e.sh, yb = balc ? base + 2.3 : base + e.sh + e.wh;
+            if (yb > top - 0.15) continue;
+            vanos.push({ a: c - e.ww / 2, b: c + e.ww / 2, ya: ya + cota, yb: yb + cota, balc });
+          }
+        }
+      }
+      const tramos = tipo === "mixto" && nb >= 3 ? [[0, m0 + e.bay, "ladrillo"], [m0 + e.bay, L - m0 - e.bay, "estuco"], [L - m0 - e.bay, L, "ladrillo"]]
+                                                 : [[0, L, tipo === "mixto" ? "estuco" : tipo]];
+      for (const [s0, s1, t] of tramos) {
+        if (s1 - s0 < 0.01) continue;
+        const pp = [p[0] + d[0] * s0, p[1] + d[1] * s0], sub = vanos.filter(v => v.a >= s0 - 1e-6 && v.b <= s1 + 1e-6).map(v => Object.assign({}, v, { a: v.a - s0, b: v.b - s0 }));
+        muroVanos(ACC[t], pp, d, n, s1 - s0, cota, cota + top, sub, cols[t]);
+        for (const v of sub) vano(ACC[t], pp, d, n, v, cols[t], e, rr);
+      }
+      if (e.placa) for (let f = 1; f < b.p; f++) franja(AP, p, d, n, L, cota + f * 2.8 - 0.09, cota + f * 2.8 + 0.09, 0.03, GRIS_PLACA);
+      if (b.p >= 3) {
+        franja(AP, p, d, n, L, cota + top - 0.06, cota + top + 0.05, 0.04, GRIS_PLACA);
+        // cara interior del antepecho de la cubierta
+        const t0 = tipo === "mixto" ? "estuco" : tipo, Ni = V3(-n[0], 0, -n[1]);
+        quad(ACC[t0], V3(p[0], cota + b.h, p[1]), V3(q[0], cota + b.h, q[1]), V3(q[0], cota + top, q[1]), V3(p[0], cota + top, p[1]), Ni, cols[t0]);
+      }
+    }
+  }
+  // tipo de cada vecino: reparto ilustrativo según lo que se ve en el barrio (Street View, ene-2025)
+  const techos = [];
+  ED.forEach((b, i) => {
+    if (b.r.length < 3) return;
+    const hh = hash(b.r[0].join(",") + "|" + b.h), k = hh % 1000 / 1000, k2 = hash("c" + hh) % 1000 / 1000, k3 = hash("t" + hh) % 1000 / 1000;
+    const tipo = b.p >= 5 ? (k < .50 ? "ladrillo" : k < .85 ? "mixto" : "estuco")
+               : b.p >= 3 ? (k < .55 ? "ladrillo" : k < .75 ? "mixto" : k < .92 ? "estuco" : "concreto")
+               : (k < .40 ? "ladrillo" : k < .90 ? "estuco" : "concreto");
+    const cols = { ladrillo: colDe("ladrillo", k2), estuco: colDe("estuco", k3), concreto: colDe("concreto", k2) };
+    const e = estilo(b, tipo, hh);
+    fachada(i, b, b.r, tipo, e, cols, false);
+    for (const h of b.hs) fachada(i, b, h, tipo, e, cols, true);
+    try {
+      const sh = new THREE.Shape(b.r.map(q => new THREE.Vector2(q[0], -q[1])));
+      for (const h of b.hs) sh.holes.push(new THREE.Path(h.map(q => new THREE.Vector2(q[0], -q[1]))));
+      const g = new THREE.ShapeGeometry(sh); g.rotateX(-Math.PI / 2); g.translate(0, cota + b.h, 0); techos.push(g);
+    } catch (er) {}
+  });
+  // material del barrio: textura real del atlas (proyectada por los tres ejes, como el modelo) con tinte por edificio y algo de mugre
+  const matB = (k, grano) => {
+    const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, envMapIntensity: 0.4 });
+    if (!tosco) m.defines.RELIEVE = "";
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, { uTex: U.uTex, uNrm: U.uNrm, uTexOk: U.uTexOk, uMedia: U.uMedia, uCapa: { value: k }, uEsc: { value: 1 / M.tex.capas[k].m }, uGrano: { value: grano } });
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vBP; varying vec3 vBN;")
+        .replace("#include <defaultnormal_vertex>", "#include <defaultnormal_vertex>\n vBN = normalize(mat3(modelMatrix) * objectNormal);")
+        .replace("#include <project_vertex>", "#include <project_vertex>\n vBP = (modelMatrix * vec4(transformed, 1.)).xyz;");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
+uniform highp sampler2DArray uTex; uniform highp sampler2DArray uNrm; uniform float uTexOk; uniform vec3 uMedia[16]; uniform float uCapa; uniform float uEsc; uniform float uGrano;
+varying vec3 vBP; varying vec3 vBN; vec3 bRel = vec3(0.); float bRug = -1.;
+float bH(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+float bR(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+ return mix(mix(mix(bH(i), bH(i + vec3(1,0,0)), f.x), mix(bH(i + vec3(0,1,0)), bH(i + vec3(1,1,0)), f.x), f.y),
+            mix(mix(bH(i + vec3(0,0,1)), bH(i + vec3(1,0,1)), f.x), mix(bH(i + vec3(0,1,1)), bH(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+        .replace("vec4 diffuseColor = vec4( diffuse, opacity );", `vec4 diffuseColor = vec4(1.);
+ { int bL = int(uCapa + .5); vec3 bMed = uMedia[bL]; vec3 bN = normalize(vBN); vec3 t = bMed;
+   vec3 w = pow(abs(bN), vec3(6.)); w /= (w.x + w.y + w.z); vec3 P = vBP * uEsc;
+   if (uTexOk > .5) {
+     t = texture(uTex, vec3(P.zy, uCapa)).rgb * w.x + texture(uTex, vec3(P.xz, uCapa)).rgb * w.y + texture(uTex, vec3(P.xy, uCapa)).rgb * w.z;
+     #ifdef RELIEVE
+     vec3 nx = texture(uNrm, vec3(P.zy, uCapa)).xyz, ny = texture(uNrm, vec3(P.xz, uCapa)).xyz, nz = texture(uNrm, vec3(P.xy, uCapa)).xyz;
+     bRug = nx.z * w.x + ny.z * w.y + nz.z * w.z;
+     vec2 ax = nx.xy * 2. - 1., ay = ny.xy * 2. - 1., az = nz.xy * 2. - 1.;
+     bRel = vec3(0., ax.y, ax.x) * w.x + vec3(ay.x, 0., ay.y) * w.y + vec3(az.x, az.y, 0.) * w.z;
+     #endif
+   }
+   float lu = dot(t, vec3(.3, .59, .11)) / dot(bMed, vec3(.3, .59, .11));
+   diffuseColor.rgb = mix(t, vec3(clamp(lu, .6, 1.45)), uGrano);
+   // mugre: chorreo bajo las ventanas y el remate, salpicado cerca del suelo
+   vec3 q = vBP; float ch = bR(vec3(q.x * 2.6, q.y * .11, q.z * 2.6)) * bR(vec3(q.x * .7, q.y * .04, q.z * .7));
+   float su = 1. - smoothstep(0., 1.3, q.y - ${cota.toFixed(2)}); float pa = bR(q * .33);
+   diffuseColor.rgb *= 1. - clamp(ch + su * .5 + (pa - .5) * .3, 0., 1.) * .3; }`)
+        .replace("#include <roughnessmap_fragment>", "float roughnessFactor = clamp(roughness * (bRug < 0. ? 1. : (.6 + bRug * .7)), .3, 1.);")
+        .replace("#include <normal_fragment_begin>", `#include <normal_fragment_begin>
+ if (dot(bRel, bRel) > 0.) normal = normalize((viewMatrix * vec4(normalize(normalize(vBN) + bRel * .85), 0.)).xyz);`);
+    };
+    m.customProgramCacheKey = () => "barrio" + k + "_" + grano + (tosco ? "t" : "f");
+    return m;
+  };
+  const malla = (A, m, sombra = true) => {
+    if (!A.p.length) return null;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(A.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(A.n, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(A.c, 3));
+    const o = new THREE.Mesh(g, m); o.castShadow = sombra; o.receiveShadow = true; grupo.add(o); return o;
+  };
+  malla(ACC.ladrillo, matB(capa("ladrillo"), 0)); malla(ACC.estuco, matB(capa("estuco"), 1)); malla(ACC.concreto, matB(capa("concreto"), 1));
+  malla(AP, matB(capa("concreto"), 1));
+  malla(AV, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.06, metalness: 0.35, envMapIntensity: 2.4 }), false);
+  if (techos.length) { const o = new THREE.Mesh(mergeGeometries(techos, false), matTecho); o.receiveShadow = true; o.castShadow = true; grupo.add(o); for (const g of techos) g.dispose(); }
+  // piezas repetidas (instancias): marco de aluminio con parteluz, alféizar, reja, placa de balcón y baranda
+  const caja = (w, h, dd, x, y, z) => new THREE.BoxGeometry(w, h, dd).translate(x, y, z), cB = new THREE.Color();
+  const GEO = {
+    marco: mergeGeometries([caja(0.045, 1, 0.06, -0.4775, 0, 0), caja(0.045, 1, 0.06, 0.4775, 0, 0), caja(1, 0.05, 0.06, 0, 0.475, 0), caja(1, 0.05, 0.06, 0, -0.475, 0), caja(0.03, 1, 0.05, 0, 0, 0), caja(1, 0.03, 0.05, 0, 0.2, 0)]),
+    caja: new THREE.BoxGeometry(1, 1, 1),
+    reja: mergeGeometries([...Array.from({ length: 9 }, (_, k) => caja(0.016, 1, 0.016, -0.44 + k * 0.11, 0, 0)), caja(1, 0.02, 0.02, 0, 0.36, 0), caja(1, 0.02, 0.02, 0, -0.36, 0), caja(1, 0.025, 0.025, 0, 0.49, 0), caja(1, 0.025, 0.025, 0, -0.49, 0)]),
+    baranda: mergeGeometries([caja(1, 0.04, 0.04, 0, 0.5, 0.48), ...Array.from({ length: 15 }, (_, k) => caja(0.02, 1, 0.02, -0.47 + k * 0.067, 0, 0.48)), caja(0.04, 0.04, 1, -0.49, 0.5, 0), caja(0.04, 0.04, 1, 0.49, 0.5, 0)])
+  };
+  function piezas(lista, geo, mat, conColor) {
+    if (!lista.length) return;
+    const m = new THREE.InstancedMesh(geo, mat, lista.length), M4 = new THREE.Matrix4(), R = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(), Sc = new THREE.Vector3(), Pp = new THREE.Vector3(), Qq = new THREE.Quaternion();
+    lista.forEach((it, i) => {
+      Z.set(it[3], 0, it[4]).normalize(); X.crossVectors(Y, Z); R.makeBasis(X, Y, Z); Qq.setFromRotationMatrix(R);
+      m.setMatrixAt(i, M4.compose(Pp.set(it[0], it[1], it[2]), Qq, Sc.set(it[5], it[6], it[7])));
+      if (conColor) m.setColorAt(i, cB.set(it[8]));
+    });
+    m.castShadow = false; m.receiveShadow = true; grupo.add(m);
+  }
+  piezas(INST.marco, GEO.marco, new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.45, envMapIntensity: 0.9 }), true);
+  piezas(INST.alfeizar, GEO.caja, new THREE.MeshStandardMaterial({ color: 0xd8d2c7, roughness: 0.8 }));
+  piezas(INST.reja, GEO.reja, new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.45, metalness: 0.6 }));
+  piezas(INST.balcon, GEO.caja, new THREE.MeshStandardMaterial({ color: 0xd3cdc3, roughness: 0.85 }));
+  piezas(INST.baranda, GEO.baranda, new THREE.MeshStandardMaterial({ color: 0x2a2c2f, roughness: 0.4, metalness: 0.7 }));
+
+  // árboles de la ortofoto: copa de varias masas con relieve y tronco; la copa mide lo que mide la mancha en la foto
+  const A = S.arboles || [];
+  if (A.length) {
+    const rr = mulb(77), partes = [];
+    for (const [x, y, z, s] of [[0, 0, 0, 1], [0.55, 0.22, 0.2, 0.72], [-0.45, 0.3, -0.3, 0.68], [0.1, 0.55, -0.1, 0.6], [-0.2, -0.1, 0.5, 0.62]]) {
+      // masa lisa (vértices soldados) con abolladuras suaves: ramilletes de follaje, no facetas
+      const g0 = new THREE.IcosahedronGeometry(1, 3); g0.deleteAttribute("normal"); g0.deleteAttribute("uv");
+      const g = mergeVertices(g0), pz = g.attributes.position, f = rr() * 6.28;
+      for (let i = 0; i < pz.count; i++) {
+        const a = pz.getX(i), b = pz.getY(i), cz = pz.getZ(i);
+        const k = 0.9 + 0.07 * Math.sin(a * 5.1 + f) * Math.sin(b * 4.3 + f * 1.7) * Math.sin(cz * 4.7 - f) + 0.05 * Math.sin(a * 11 + b * 9 - cz * 7 + f);
+        pz.setXYZ(i, a * s * k + x, b * s * k * 0.82 + y, cz * s * k + z);
+      }
+      g.computeVertexNormals(); partes.push(g);
+    }
+    const gC = mergeGeometries(partes); gC.computeBoundingSphere();
+    const copa = new THREE.InstancedMesh(gC, new THREE.MeshStandardMaterial({ roughness: 0.95, envMapIntensity: 0.5 }), A.length);
+    const tronco = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.18, 1, 7).translate(0, 0.5, 0), new THREE.MeshStandardMaterial({ color: 0x4d3b2d, roughness: 1 }), A.length);
+    const ra = mulb(62), m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3(), cc = new THREE.Color();
+    A.forEach(([x, y, R, H], i) => {
+      const X = x, Z = -y, rv = Math.min(R * 0.95, H * 0.42), yc = cota + H - rv * 0.95, tr = 0.6 + R * 0.08;
+      m4.compose(pv.set(X, yc, Z), qq.setFromAxisAngle(ARR, ra() * 6.28), sv.set(R * 0.9, rv, R * 0.9)); copa.setMatrixAt(i, m4);
+      m4.compose(pv.set(X, cota, Z), qq.identity(), sv.set(tr, yc - cota, tr)); tronco.setMatrixAt(i, m4);
+      copa.setColorAt(i, cc.setHSL(0.22 + ra() * 0.07, 0.30 + ra() * 0.18, 0.10 + ra() * 0.06));
+    });
+    copa.castShadow = tronco.castShadow = true; copa.receiveShadow = true; grupo.add(copa, tronco);
+  }
+  console.info("barrio:", ED.length, "vecinos,", INST.marco.length, "ventanas,", INST.balcon.length, "balcones,", INST.reja.length, "rejas,", A.length, "árboles");
+}
 // ---------- sitio real: el modelo está georreferenciado en un predio de Suba (Bogotá). El suelo es la ortofoto 2025 de SDP / IDECA,
 // con un hueco donde manda el modelo, y los vecinos son las construcciones de Catastro levantadas a 2,8 m por piso
 let sitio = null;
@@ -381,15 +633,7 @@ vec2 bUV(vec3 a0, vec3 a1) { return vec2(dot(a0.xy, vWP.xz) + a0.z, dot(a1.xy, v
   if (!f2) { scene.fog.near = diag * 1.8; scene.fog.far = diag * 5.5; }      // sin foto de lejos, la bruma cierra antes
   const gs = new THREE.CircleGeometry(3200, 48); gs.rotateX(-Math.PI / 2);
   const piso = new THREE.Mesh(gs, mat(true)); piso.position.set(centro.x, S.cota - 0.02, centro.z); piso.receiveShadow = true; sitio.add(piso);
-  const gv = [];
-  for (const v of S.vecinos) {
-    try {
-      const sh = new THREE.Shape(v.p[0].map(q => new THREE.Vector2(q[0], q[1])));
-      for (let i = 1; i < v.p.length; i++) sh.holes.push(new THREE.Path(v.p[i].map(q => new THREE.Vector2(q[0], q[1]))));
-      const g = new THREE.ExtrudeGeometry(sh, { depth: v.h, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, S.cota, 0); gv.push(g);
-    } catch (e) {}
-  }
-  if (gv.length) { const o = new THREE.Mesh(mergeGeometries(gv, false), mat(false)); o.receiveShadow = true; sitio.add(o); for (const g of gv) g.dispose(); }
+  barrio(S, sitio, mat(false));
 }
 { const R = diag * 0.56, sc = sol.shadow.camera;
   sol.position.copy(centro).addScaledVector(SOL, R * 2.2); sol.target.position.copy(centro);
