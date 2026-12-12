@@ -1,0 +1,29 @@
+/* La bajada del satélite al interior: escenario siempre oscuro, como una sala */
+.descenso{position:relative;background:#0b0b0b;color:#fff;margin:clamp(40px,7vh,80px) 0 0}
+.descenso.is-scroll{height:520vh}
+.d-stage{position:relative;height:min(78vh,760px);overflow:hidden}
+.is-scroll .d-stage{position:sticky;top:0;height:100vh;height:100svh}
+.d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.d-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 26%,transparent 50%)}
+.d-text{position:absolute;z-index:1;left:0;right:0;bottom:clamp(74px,11vh,110px)}
+.d-text ol{list-style:none;margin-block:0;padding:0;display:grid}
+.d-text li{grid-area:1/1;align-self:end;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;max-width:34rem}
+.d-text li.is-on{opacity:1;transform:none}
+.d-text h3{margin:0;font:700 clamp(30px,4.6vw,60px)/1.02 var(--display);letter-spacing:-.035em;color:#fff}
+.d-text p{margin:10px 0 0;font:400 clamp(15px,1.2vw,17px)/1.5 var(--text);color:#e6e6e6}
+.d-hud{position:absolute;z-index:1;left:0;right:0;bottom:22px}
+.d-hud>div{display:flex;align-items:center;gap:20px;font:400 13px/1.4 var(--text);color:#d0d0d0}
+.d-esc{min-width:11.5em;transition:opacity .3s}.d-esc.is-off{opacity:0}
+.d-esc b{font:600 15px var(--text);color:#fff;font-variant-numeric:tabular-nums}
+.d-hud input{flex:1;min-width:0;height:44px;accent-color:#E2231A;cursor:pointer}
+.is-scroll .d-hud input{display:none}
+.d-credit{margin-left:auto;text-align:right;font-size:12px}
+.d-credit a{color:inherit}
+.d-skip{position:absolute;z-index:2;right:max(20px,calc((100vw - 1280px)/2));top:86px;color:#fff;background:rgba(0,0,0,.5);font:500 14px var(--text);padding:12px 14px;text-decoration:none;border:1px solid rgba(255,255,255,.4)}
+.d-skip:hover{border-color:#E2231A}
+.is-manual .d-skip{display:none}
+.calm .d-text li{transition:none;transform:none}
+@media(max-width:640px){.descenso.is-scroll{height:420vh}.d-text{bottom:92px}.d-hud{bottom:14px}.d-hud>div{flex-wrap:wrap;gap:2px 14px;padding-right:64px}.d-credit{margin-left:0;text-align:left;font-size:11px;flex-basis:100%}.is-manual .d-hud input{flex-basis:100%}}
+.is-manual .d-text{bottom:96px}
+@media(max-width:640px){.d-text,.is-manual .d-text{bottom:84px}.is-manual .d-text{bottom:132px}}
+@media print{.descenso{display:none}}
