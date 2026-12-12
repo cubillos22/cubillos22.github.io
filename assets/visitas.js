@@ -5,7 +5,7 @@
    - Cada navegador suma una sola vez (marca en localStorage). No suman los robots, quien pide no ser rastreado (GPC)
      ni Miguel: abrir el sitio con ?soyyo deja ese navegador fuera del conteo.
    - Solo suma en el sitio publicado; en pruebas locales usa otro espacio de nombres.
-   Si la API falla, el bloque no aparece y la página sigue igual. */
+   El país de quien mira se muestra siempre (sale de su propio navegador); los totales se suman cuando la API responde. */
 (function (d, w) {
   "use strict";
   var box = d.querySelector("[data-visits]");
@@ -79,9 +79,10 @@
     });
   }
 
-  var datos = null;
+  var datos = { total: 0, n: 0, l: [] };
   function pintar() {
-    if (!datos) return;
+    if (!datos.total && !aqui) return;                               // ni totales ni zona horaria conocida: no hay nada que decir
+    box.classList.toggle("is-empty", !datos.total);
     var en = d.documentElement.dataset.lang === "en", loc = en ? "en" : "es-CO", nombre, num = new Intl.NumberFormat(loc);
     try { var dn = new Intl.DisplayNames([en ? "en" : "es"], { type: "region" }); nombre = function (c) { return dn.of(c); }; } catch (e) { nombre = function (c) { return c; }; }
     var una = datos.total === 1, uno = datos.n === 1;
@@ -90,14 +91,14 @@
     box.querySelector("[data-v-txt-total]").textContent = en ? (una ? "person" : "people") : (una ? "persona" : "personas");
     box.querySelector("[data-v-txt-paises]").textContent = en ? (uno ? "country" : "countries") : (uno ? "país" : "países");
     var barra = box.querySelector("[data-v-bar]"), lista = box.querySelector("[data-v-list]"), top = datos.l.slice(0, TOP);
-    if (aqui && !top.some(function (p) { return p[0] === aqui; })) datos.l.forEach(function (p) { if (p[0] === aqui) top.push(p); });
+    if (aqui && !top.some(function (p) { return p[0] === aqui; })) top.push(datos.l.filter(function (p) { return p[0] === aqui; })[0] || [aqui, 0]);
     var suma = top.reduce(function (s, p) { return s + p[1]; }, 0), resto = Math.max(0, datos.total - suma);
     barra.textContent = ""; lista.textContent = "";
     top.concat(resto ? [["", resto]] : []).forEach(function (p) {
       var s = d.createElement("i"), li = d.createElement("li"), b = d.createElement("b"), tuyo = p[0] && p[0] === aqui;
-      s.style.flexGrow = p[1]; barra.appendChild(s);
+      s.style.flexGrow = p[1] || 1; if (p[1] || !datos.total) barra.appendChild(s);
       li.textContent = p[0] ? nombre(p[0]) : (en ? "Other places" : "Otros lugares");
-      b.textContent = num.format(p[1]); li.appendChild(b);
+      if (p[1]) { b.textContent = num.format(p[1]); li.appendChild(b); }
       if (tuyo) { s.className = li.className = "is-you"; var u = d.createElement("span"); u.textContent = en ? "you are here" : "aquí estás tú"; li.appendChild(u); }
       lista.appendChild(li);
     });
@@ -112,8 +113,8 @@
   esperar();
   var ancla = box.parentElement, io = new IntersectionObserver(function (es) {
     if (!es.some(function (e) { return e.isIntersecting; })) return;
-    io.disconnect();
-    empezar().then(function () { return consultar(nuevo); }).then(function (r) { datos = r; pintar(); }).catch(function () { /* el bloque queda oculto */ });
+    io.disconnect(); pintar();
+    empezar().then(function () { return consultar(nuevo); }).then(function (r) { if (r) { datos = r; pintar(); } }).catch(function () { /* queda solo el país de quien mira */ });
   }, { rootMargin: "400px" });
   io.observe(ancla);
 })(document, window);
