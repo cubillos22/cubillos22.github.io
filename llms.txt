@@ -17,6 +17,15 @@
 - [Bringing climate data to local scale](https://cubillos22.github.io/#downscaling): 585 stations in Colombia and 50 in Ecuador, 1991–2020, in a workflow anyone can run again. Limit: Ecuador has only 50 stations, and the islands were left out.
 - [A 230 kV corridor read from public LiDAR](https://cubillos22.github.io/#energia-demo): 14.8 M points: 5 structures detected and 4 spans with adjustable sag and clearance. Limit: The conductor is modelled: the cloud barely records the wires.
 
+## For real estate developers and builders
+
+- Before construction: Show the project on its real site. The plot, the neighbours with their cadastre height, the streets, the parks and the sun on each facade, in a viewer that opens in the browser and on a phone in the sales room. Deliverables: Web 3D viewer with the city around it, Furnished 3D interior, by style, Sun and shadows by date and time.
+- During construction: From BIM or CAD to data you can query. Every wall, door, device and network run with its own unique ID, placed by floor. It helps you count, search and coordinate without opening Revit, and document the site with a drone. Deliverables: Model with a unique ID per part, Clean, checked IFC, Floor layers for ArcGIS, Drone orthophoto at centimetre level.
+- After handover: A building the facility manager can query. Rooms with their name and use, walking and wheelchair routes from the entrance, an inventory of furniture and equipment, occupancy by hour and sensors ready for real-time data. Deliverables: Indoor map with accessible routes, Inventory dashboard, Occupancy dashboard, Sensors (IoT) with their ID.
+- Try it: public app of a school taken from BIM to GIS (https://arcgis.esri.co/portal/apps/instant/portfolio/index.html?appid=dbd90ea902e34a318dfe1a590b117faf). Training exercise: occupancy is simulated; networks and sensors are a design proposal.
+
+Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy or republish the content of this site without written permission.
+
 ## Services
 
 - BIM to indoor maps with routes: Revit or CAD models to floor-aware maps, walking and accessible network, 2D/3D viewer. Deliverable: services, viewer and documented network.
@@ -42,6 +51,9 @@
 - [Universidad Nacional: from floor plan to a route between floors](https://cubillos22.github.io/#unal): Indoor pilot I presented at the CUE 2026 plenary. The pilot is private to the client, so it is shown here as video.
 - [A second campus from two Revit models that did not match](https://cubillos22.github.io/#revit-unidades): When I put the two models together, one block was in feet and the other in metres. I found it from the door sizes and the floor heights, before migrating anything.
 - [A whole school: from five CAD drawings to a BIM with building systems and sensors](https://cubillos22.github.io/#colegio): I took the five CAD drawings of a four-level school, from a training exercise, and built the model in Revit by reading the drawings with Python: walls, doors, columns and rooms. Then I added the building systems as native MEP and 589 sensor devices, each with its ID, ready for an indoor map and for real-time data.
+- [The school on its site, with the real city around it](https://cubillos22.github.io/#colegio-ciudad): The same BIM model placed at 1:1 scale on a free plot in Suba (Bogotá), with the neighbours from the cadastre, the orthophoto, streets, parks and trees out to 800 m. It is the view a sales room needs: the project where it will stand.
+- [A school on the portal: one public app with 3D, floors, inventory and occupancy](https://cubillos22.github.io/#colegio-portal): I took the school BIM to the ArcGIS portal: 3D scenes, floor maps, routes from the entrance on foot and by wheelchair, and two dashboards, all behind one entry app that opens with no login.
+- [A studio flat designed in 3D, from the builder's handover to the last piece of furniture](https://cubillos22.github.io/#apto-interior): Interior design of a studio flat with a mezzanine, done as a project: four styles compared, real furniture from manufacturers, clash checks, a budget and a 3D viewer that opens doors and drawers.
 
 ### Risk management
 - [M7.4 earthquake: a damage database you can check, in 24 hours](https://cubillos22.github.io/#sismo): The map reads the public service I built, live: every point has at least three sources and its precision level.

@@ -1,10 +1,16 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-K69OMdzMUY2RQzB580Z4OI3Iu7/jvD3SmeA5CL/Juec='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
+<script src="../assets/guardia.js?v=0bdac4d5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Colegio en BIM · Miguel Cubillos</title>
+<link rel="canonical" href="https://cubillos22.github.io/vivo/colegio-bim.html">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400..900;1,400..900&family=Archivo:wght@400..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/fuentes/fuentes.css?v=dcebae45">
 <link rel="stylesheet" href="vivo.css?v=4">
 <style>
 .panel{width:min(360px,calc(100% - 28px))}
@@ -39,7 +45,7 @@
 /* en el celular la ficha ocupa el lugar del panel: así el modelo no salta ni queda tapado por los dos */
 @media(max-width:560px){.card{top:auto;bottom:10px;right:10px;left:10px;width:auto;max-height:46%}.panel{max-height:46%}body.ficha .panel{display:none}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js":"sha384-qlO/ZugKPxAQUAvTlQoo0QECzxJIJySZmCF/DHdb2Xn/hHndFwX/vfUAC9Hbk6LP","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-jHGXS4+FuVOBnZkNme2ury3Ccg5DWDLYK22xX/WGdZCZsjRM4J+3n6Qc4CXx1Hjf"}}</script>
 </head><body>
 <div id="stage" aria-label="Modelo BIM del colegio en 3D"></div>
 <div class="status" id="status"><div><span id="msg">Cargando el modelo…</span><div class="bar"><i id="prog"></i></div></div></div>

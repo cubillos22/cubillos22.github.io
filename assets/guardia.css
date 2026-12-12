@@ -1,0 +1,7 @@
+/* Guardia contra marcos ajenos: ver guardia.js. Los visores (html[data-guardia=estricta]) no se muestran
+   hasta que el script confirma que no están dentro de un sitio ajeno, ni siquiera en un marco que bloquee scripts. */
+html[data-guardia=estricta]:not(.en-casa) body{visibility:hidden!important}
+html.ajena body{visibility:visible!important}
+html.ajena body>:not(.guardia){display:none!important}
+.guardia{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;background:#fff;color:#000;font:600 18px/1.4 Arial,sans-serif}
+.guardia a{justify-self:center;padding:10px 18px;border:2px solid #000;background:#E2231A;color:#fff;text-decoration:none;font-weight:800}

@@ -296,3 +296,42 @@ html.calm .hero-map canvas.live,html.calm .hero-map.live-on .layer{transition:no
 .hero-map .layer{background-image:url(img/hero-relieve-luz.webp)}   /* la imagen fija trae la misma luz del lienzo: al cargar no salta */
 @media(max-width:640px){.hero-map{min-height:384px}.hero-map .layer{inset:0 0 96px}}   /* el pie ocupa tres renglones en el teléfono */
 @media print{.hero-map canvas.live{display:none}.hero-map.live-on .dim{opacity:1!important}.hero-map.live-on .cap-live{display:none}}
+
+/* ---------- inmobiliarias y constructoras: antes, durante y después de la obra ---------- */
+.sector{padding-top:96px}
+.sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--line)}
+.etapa{display:flex;flex-direction:column;min-width:0;padding:24px 22px 22px;border-left:2px solid var(--line)}
+.etapa:first-child{border-left:0}
+.etapa-k{display:flex;align-items:center;gap:10px;font:italic 800 15px/1.2 var(--display);letter-spacing:-.01em}
+.etapa-k b{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;background:var(--red);color:#fff;font:italic 900 16px var(--display)}
+.vivo-k b{width:14px;height:14px}
+.etapa h3{margin-top:18px;font:600 clamp(22px,2vw,28px)/1.15 var(--display);letter-spacing:-.025em}
+.etapa>p{margin-top:12px;font-size:16px}
+.etapa-out{margin-top:18px;border-top:1px solid var(--soft)}
+.etapa-out li{position:relative;padding:9px 0 9px 20px;border-bottom:1px solid var(--soft);font-size:15px}
+.etapa-out li::before{content:"";position:absolute;left:0;top:16px;width:8px;height:8px;background:var(--red)}
+.etapa-prueba{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:20px}
+.etapa-prueba>span{width:100%;font-size:13px;color:var(--muted)}
+.etapa-prueba a{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border:2px solid var(--ink);font:italic 800 14px var(--display)}
+@media(hover:hover){.etapa-prueba a:hover{background:var(--ink);color:var(--bg)}}
+.sector-live{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:56px}
+.sector-shot .media{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border:2px solid var(--line);background:#2b2b2b}
+.sector-shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--out)}
+@media(hover:hover) and (pointer:fine){.sector-shot .media:hover img{transform:scale(1.03)}}
+.sector-txt h3{margin-top:14px;font:600 clamp(28px,3vw,42px)/1.05 var(--display);letter-spacing:-.03em}
+.sector-txt>p{margin-top:14px}
+.sector-txt .note{padding-left:12px;border-left:4px solid var(--red);font-size:14px;color:var(--muted)}
+.sector-txt .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sector .thought{margin-top:56px}
+.sector-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:40px;padding-top:28px;border-top:2px solid var(--line)}
+.sector-cta>p{width:100%;font-size:14px;color:var(--muted)}
+@media(max-width:900px){
+ .sector-grid{grid-template-columns:minmax(0,1fr)}
+ .etapa{border-left:0;border-top:2px solid var(--line)}.etapa:first-child{border-top:0}
+ .sector-live{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){.sector{padding-top:64px}.etapa{padding:20px 16px 18px}.sector-cta .cta-big{font-size:20px}}
+
+/* ---------- derechos de autor bajo el pie ---------- */
+.rights{margin-top:18px;max-width:80ch;font-size:13px;line-height:1.5;color:var(--muted)}
+.rights a{text-decoration:underline;text-underline-offset:3px}

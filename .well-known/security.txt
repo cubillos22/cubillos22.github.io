@@ -1,0 +1,8 @@
+# Sitio estático en GitHub Pages: no tiene cuentas, formularios ni contraseñas.
+# Static site on GitHub Pages: no accounts, forms or passwords.
+# Si encuentras algo vulnerable, una copia no autorizada o un contenido alterado, escribe aquí.
+# If you find a vulnerability, an unauthorised copy or altered content, write here.
+Contact: mailto:cubillosmiguel__@hotmail.com
+Expires: 2027-12-11T05:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://cubillos22.github.io/.well-known/security.txt

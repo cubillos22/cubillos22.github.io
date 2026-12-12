@@ -1,0 +1,56 @@
+Copyright (c) 2026 Miguel Ángel Cubillos Cohecha
+Todos los derechos reservados. / All rights reserved.
+
+ESPAÑOL
+
+Este repositorio contiene el portafolio publicado en https://cubillos22.github.io:
+textos, mapas, imágenes, videos, visores, datos derivados, diseño y código. Todo es
+obra de Miguel Ángel Cubillos Cohecha, salvo lo que se indica abajo como de terceros.
+
+No se concede ninguna licencia. Sin permiso previo y por escrito no se permite
+copiar, reproducir, modificar, republicar, distribuir, alojar en otro dominio,
+incrustar en otro sitio ni usar con fines comerciales todo o parte de este contenido.
+
+Que el repositorio sea público solo permite verlo en GitHub y en el sitio, y
+bifurcarlo dentro de GitHub según sus Términos de servicio. Eso no da derecho a
+publicar una copia del sitio ni de sus partes.
+
+Se puede citar una parte breve, con el nombre del autor y un enlace al original.
+Permisos y consultas: cubillosmiguel__@hotmail.com
+
+Lo que es de terceros conserva su licencia y su crédito:
+- Fuentes Jost y Archivo: SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt).
+- three.js (MIT), Leaflet (BSD-2-Clause), d3-array, d3-geo, topojson-client y
+  world-atlas (ISC; datos de Natural Earth, dominio público): se cargan desde su
+  CDN con Subresource Integrity y no se redistribuyen aquí.
+- Datos abiertos y teselas, con su atribución en cada visor: Catastro Bogotá (UAECD),
+  IDECA, OpenStreetMap (ODbL), Esri, USGS y las demás fuentes citadas.
+- Las marcas y los nombres de terceros (Esri, ArcGIS, Autodesk, Revit y otros)
+  pertenecen a sus dueños.
+
+ENGLISH
+
+This repository holds the portfolio published at https://cubillos22.github.io:
+texts, maps, images, videos, viewers, derived data, design and code. All of it is
+the work of Miguel Ángel Cubillos Cohecha, except what is listed below as third-party.
+
+No licence is granted. Without prior written permission you may not copy,
+reproduce, modify, republish, distribute, host on another domain, embed in another
+site or use for commercial purposes all or part of this content.
+
+The repository being public only allows you to view it on GitHub and on the site,
+and to fork it inside GitHub under its Terms of Service. That gives no right to
+publish a copy of the site or of any part of it.
+
+You may quote a short part, with the author's name and a link to the original.
+Permissions and questions: cubillosmiguel__@hotmail.com
+
+Third-party material keeps its own licence and credit:
+- Jost and Archivo fonts: SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt).
+- three.js (MIT), Leaflet (BSD-2-Clause), d3-array, d3-geo, topojson-client and
+  world-atlas (ISC; Natural Earth data, public domain): loaded from their CDN with
+  Subresource Integrity, not redistributed here.
+- Open data and map tiles, credited in each viewer: Bogotá cadastre (UAECD), IDECA,
+  OpenStreetMap (ODbL), Esri, USGS and the other sources cited.
+- Third-party trademarks and names (Esri, ArcGIS, Autodesk, Revit and others)
+  belong to their owners.
