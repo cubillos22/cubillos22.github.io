@@ -20,7 +20,7 @@ async function binario(u) {
   for (;;) { const { done, value } = await rd.read(); if (done) break; partes.push(value); n += value.length; $("barra").style.width = Math.min(96, 96 * n / PESO) + "%"; }
   const o = new Uint8Array(n); let k = 0; for (const p of partes) { o.set(p, k); k += p.length; } return o.buffer;
 }
-const [M, buf, D] = await Promise.all([fetch(P + "colegio-bim.json").then(r => r.json()), binario(P + "colegio-bim.bin"), fetch(P + "linterna.json").then(r => r.json())]);
+const [M, buf, D] = await Promise.all([fetch(P + "colegio-bim.json").then(r => r.json()), binario(P + "colegio-bim.bin"), fetch(P + "linterna.json?v=2").then(r => r.json())]);
 
 /* ---------- 3D ---------- */
 let R; try { R = new THREE.WebGLRenderer({ canvas: $("gl"), antialias: true, alpha: true, powerPreference: "high-performance" }); } catch (e) { falla(t("Este navegador no tiene 3D activo.", "This browser has no 3D support turned on.")); }
@@ -148,8 +148,8 @@ const H = [
   (() => {                                                                             // 4 · la ruta accesible
     const T = D.rutas.map(r => { const a = tubo(suave(r.pie.p.map(p => [p[0], p[1] + .55, p[2]])), .3, basico("#ffffff")), b = tubo(suave(r.silla.p.map(p => [p[0], p[1] + .55, p[2]])), .42, basico(RED)); a.renderOrder = 21; b.renderOrder = 20; a.visible = b.visible = false; scene.add(a, b); return [a, b]; });
     let k = 0, t0 = 0;
-    const o = { pre: "", palabra: "", uni: "", pie: t("Rutas medidas en la red del modelo, desde la entrada. Más lejos en silla, pero se llega.", "Routes measured on the model network, from the entrance. Longer in a wheelchair, but you get there."), cam: [32, 36, 178, 4, 3, 4], yL: 7, rL: 19, libre: 1,
-      elegir(j) { k = j; t0 = reloj; const r = D.rutas[k], f = Math.round(r.silla.m - r.pie.m); o.pre = t(`Entrada → ${r.es}.\nA pie son ${Math.round(r.pie.m)} metros. ¿En silla de ruedas?`, `Entrance → ${r.en}.\n${Math.round(r.pie.m)} metres on foot. By wheelchair?`); o.palabra = Math.round(r.silla.m) + " M"; o.uni = t(`${f} metros más para llegar al mismo lugar`, `${f} metres more to get to the same place`); T.forEach((x, i) => x.forEach(y => y.visible = i === k)); textos(); [...$("destinos").children].forEach((b, i) => b.setAttribute("aria-pressed", i === k)); },
+    const o = { pre: "", palabra: "", uni: "", pie: t("Medido en el modelo, desde el andén. Puertas abiertas y sin muebles.", "Measured in the model, from the street. Doors open and no furniture."), cam: [32, 36, 178, 4, 3, 4], yL: 7, rL: 19, libre: 1,
+      elegir(j) { k = j; t0 = reloj; const r = D.rutas[k]; o.pre = t(`Andén → ${r.es}.\nA pie son ${Math.round(r.pie.m)} metros. ¿En silla de ruedas?`, `Street → ${r.en}.\n${Math.round(r.pie.m)} metres on foot. By wheelchair?`); o.palabra = Math.round(r.silla.m) + " M"; o.uni = t(r.uni.es, r.uni.en); o.por = t(r.por.es, r.por.en); T.forEach((x, i) => x.forEach(y => y.visible = i === k)); textos(); [...$("destinos").children].forEach((b, i) => b.setAttribute("aria-pressed", i === k)); },
       armar() { for (const i of todos) { const c = nom[capa[i]]; gru(i) > 1 || /cubierta|losa|acabado/i.test(c) ? nada(i) : gris(i, /rampa|escalera|baranda|descanso/i.test(c) ? 70 : 18); }
         $("destinos").replaceChildren(...D.rutas.map((r, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t(r.es, r.en); b.onclick = () => o.elegir(i); return b; })); $("destinos").hidden = false; document.body.classList.add("elige"); o.elegir(k); },
       salir() { T.flat().forEach(y => y.visible = false); $("destinos").hidden = true; document.body.classList.remove("elige"); },
@@ -260,7 +260,7 @@ function cuadro(ahora) {
   const num = $("num"), uni = $("uni"), K = $("contador");
   if (w > .5) { num.textContent = ""; uni.textContent = hist.uni; K.classList.remove("listo"); }
   else if (hist.juego) { num.textContent = encontrado ? t("Esto.", "This.") : mil(c) + " m"; uni.textContent = encontrado ? t("al lado, una tarjeta de crédito", "next to it, a credit card") : hist.que; K.classList.toggle("listo", !!encontrado || c < 6); if (encontrado && reloj - hist.t1 > 2.6) noche && luzB.classList.add("llama"); }
-  else if (hist.libre) { num.textContent = mil(c) + " m"; uni.textContent = t("en silla de ruedas, por la rampa", "by wheelchair, using the ramp"); K.classList.add("listo"); if (hist.fin && noche) luzB.classList.add("llama"); }
+  else if (hist.libre) { num.textContent = mil(c) + " m"; uni.textContent = hist.por; K.classList.add("listo"); if (hist.fin && noche) luzB.classList.add("llama"); }
   else { num.textContent = mil(c); uni.textContent = `${t("de", "of")} ${mil(hist.de)} ${hist.que}`; const f = c / hist.de; K.classList.toggle("listo", f > .985); if (f > .6 && noche) luzB.classList.add("llama"); }
   if (aviT && reloj > aviT) aviso("");
   R.render(scene, cam); if (!window.__parar) requestAnimationFrame(cuadro);
