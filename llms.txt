@@ -15,7 +15,24 @@
 - [M7.4 earthquake: a damage database you can check, in 24 hours](https://cubillos22.github.io/#sismo): 83 checked sources: every point enters the map with three or more. Limit: It does not replace the official damage assessment.
 - [Live buses from the city open feed](https://cubillos22.github.io/#buses): 30 s between updates, with heading and speed calculated because the feed sends them empty. Limit: Positions arrive 75 to 100 seconds late, and the task has been paused since 13 November.
 - [Bringing climate data to local scale](https://cubillos22.github.io/#downscaling): 585 stations in Colombia and 50 in Ecuador, 1991–2020, in a workflow anyone can run again. Limit: Ecuador has only 50 stations, and the islands were left out.
-- [A 230 kV corridor read from public LiDAR](https://cubillos22.github.io/#energia-demo): 14.8 M points: 5 structures detected and 4 spans with adjustable sag and clearance. Limit: The conductor is modelled: the cloud barely records the wires.
+- [A 230 kV corridor read from public LiDAR](https://cubillos22.github.io/#energia-demo): 14.8 M points: 5 structures detected and 4 spans with adjustable sag and clearance. Limit: Only 10 points hit the wires; the curve was fitted to them.
+
+## Laboratory: demos that run in the browser
+
+- [The flashlight](https://cubillos22.github.io/vivo/linterna.html?lang=en): A school in the dark and five questions that only light can answer. Move the lamp and come in.
+- [Who loses the sun?](https://cubillos22.github.io/vivo/sol.html?lang=en): Add floors to the school and see which neighbour loses the morning.
+- [A tenth of a degree](https://cubillos22.github.io/vivo/giro.html?lang=en): Turn the building and see when it steps on the neighbour.
+- [How many palm trees do you see?](https://cubillos22.github.io/vivo/palmas.html?lang=en): Count them yourself, then see what the AI counted.
+- [A school in BIM, with its city](https://cubillos22.github.io/vivo/colegio-bim.html?lang=en): 18,949 parts. Tap any of them to open its record.
+- [A studio flat you can walk through](https://cubillos22.github.io/vivo/apartaestudio.html?lang=en): Open doors, change walls and floors.
+- [Take the trees away](https://cubillos22.github.io/vivo/lidar.html?lang=en): A LiDAR cloud: keep only the ground.
+- [The university campus in 3D](https://cubillos22.github.io/vivo/campus3d.html?lang=en): 700,000 points from open data.
+- [From a drone video to a 3D cloud](https://cubillos22.github.io/vivo/lingbot.html?lang=en): Follow the flight over the cloud it produced.
+- [Radar that measures how the ground moves](https://cubillos22.github.io/vivo/insar-sior.html?lang=en): Seven maps, from the Morocco earthquake to Samoa.
+- [A park at 1.7 cm per pixel](https://cubillos22.github.io/vivo/melbourne.html?lang=en): Slide the curtain between the photo and the relief.
+- [M7.4 earthquake, point by point](https://cubillos22.github.io/vivo/sismo.html?lang=en): Every point with three or more sources, read live.
+- [El Niño at local scale](https://cubillos22.github.io/vivo/nino.html?lang=en): Four maps from the same analysis.
+- [A 230 kV line and the nearest tree](https://cubillos22.github.io/vivo/energia.html?lang=en): Of 14.8 million points, only 10 hit the cable. Lower the cable and see what gets too close.
 
 ## For real estate developers and builders
 
@@ -92,7 +109,8 @@ Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy o
 - [Notebooks that do not fail silently](https://cubillos22.github.io/#notebooks): In the climate notebooks, elevation came in empty with no warning in 14.6% of Colombia rows and 44.6% of Ecuador rows. I switched the reading to pandas and it came in complete.
 
 ### Vibe coding, with checks
-- [This site and its live viewers](https://cubillos22.github.io/#este-sitio): I built it with an AI agent: three own viewers (the drone 3D cloud, the El Niño layer map and the earthquake map read live) and the link to the public apps. I tested every link with no session before publishing it.
+- [This site and its live viewers](https://cubillos22.github.io/#este-sitio): I built it with an AI agent: fourteen own demos that run in the browser (3D clouds, BIM models, maps and games with real data) and the link to the public apps. I tested every link with no session before publishing it.
+- [Counting palm trees with AI: it said 14 and it was still wrong](https://cubillos22.github.io/#palmas): On one of my drone photos from Melbourne, an open detector counted the palm trees in less than half a second. At some thresholds it said 14, the right number, but one of its boxes took the whole group and one palm tree was missing. At a threshold of 0.35 it marked 13 of 14 with no extra boxes.
 - [One agent writes, another audits](https://cubillos22.github.io/#dos-agentes): On the Metro twin one agent writes and publishes, and another reviews in read-only mode. The check script passed 119 tests with no failures on 17 November.
 - [An AI assistant connected to GIS, Revit and Blender](https://cubillos22.github.io/#asistente-mcp): I connected an AI assistant to an ArcGIS Enterprise portal, to Revit and to Blender with the MCP protocol. On the portal it finds layers, describes them and queries data with my own permissions; in Revit it counts the elements of a model and cannot change it.
 

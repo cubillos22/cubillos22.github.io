@@ -1,0 +1,36 @@
+<!doctype html>
+<html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
+<script src="../assets/guardia.js?v=0bdac4d5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una décima de grado · Miguel Cubillos</title>
+<link rel="canonical" href="https://cubillos22.github.io/vivo/giro.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="lab.css?v=1">
+<style>
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.arriba{position:fixed;left:var(--m);top:calc(var(--m)*.8);pointer-events:none;max-width:min(92vw,46em)}.arriba a{pointer-events:auto}
+.num{font-size:clamp(4.4rem,13vw,15rem)}
+.txt{text-shadow:0 0 12px #0b0b0b,0 0 4px #0b0b0b;max-width:25em}
+.abajo{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.8);display:grid;gap:0}
+.fila{margin-top:6px}.regla{display:flex;justify-content:space-between;font-size:.8rem;color:#a8a8a8;font-variant-numeric:tabular-nums}
+#lupaT{position:fixed;margin:0;font-size:.82rem;font-weight:600;text-align:center;width:12em;transform:translateX(-50%);pointer-events:none}
+.lim{max-width:none}
+body.rojo .num,body.rojo h1{color:var(--red)}body.rojo .num i{color:#fff}
+@media(max-width:700px){.b{min-height:44px;font-size:.94rem;padding:.35em .7em}.lim{font-size:.74rem}.num{font-size:4.6rem}.fila{gap:6px}.txt{font-size:.92rem;max-width:88vw}}
+</style>
+</head><body>
+<canvas id="c" aria-label="Plano del colegio dentro de su lote"></canvas>
+<div class="arriba"><a class="caja" href="../index.html#laboratorio" target="_top">Cubillos</a><h1 id="h"></h1><b class="num" id="n"></b><p class="txt" id="t" role="status"></p></div>
+<p id="lupaT"></p>
+<div class="abajo">
+ <div id="ctrl"><label class="txt" for="g" id="gl"></label><input id="g" type="range" min="-300" max="300" step="1" value="0"><p class="regla"><span>−3°</span><span id="gv"></span><span>+3°</span></p></div>
+ <div class="fila" id="fila"></div>
+ <p class="lim" id="lim"></p>
+</div>
+<script type="module" src="giro.js?v=1"></script>
+</body></html>

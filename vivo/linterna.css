@@ -1,0 +1,51 @@
+/* La linterna: de noche la luz es el cursor; al encender, amanece desde donde estaba la lámpara. */
+:root{--red:#E2231A;--tinta:#fff;--m:clamp(18px,2.6vw,44px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--tinta);font:500 16px/1.4 "Archivo",Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body.claro{--tinta:#000}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#resplandor{position:fixed;inset:0;background:radial-gradient(circle closest-side,rgba(64,64,68,.62),rgba(0,0,0,0));width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;will-change:transform}
+#dia{position:fixed;inset:0;background:#fff;clip-path:circle(0px at 50% 50%)}
+#palabra{position:absolute;left:var(--m);top:0;font:900 20vw/.8 "Jost",Arial,sans-serif;letter-spacing:-.035em;color:#000;white-space:nowrap}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}
+body.claro #gl{cursor:grab}body.girando #gl{cursor:grabbing}
+#punto{position:fixed;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,var(--red) 19% 100%);box-shadow:0 0 0 42px rgba(226,35,26,.26);pointer-events:none;will-change:transform}
+body.claro #punto{background:var(--red);box-shadow:none}
+header{position:fixed;left:var(--m);top:calc(var(--m)*.8);pointer-events:none}
+.caja{display:inline-block;pointer-events:auto;background:var(--red);color:#fff;font:italic 900 1.2rem/1 "Jost",Arial,sans-serif;letter-spacing:-.03em;padding:.34em .55em .38em;text-decoration:none}
+#pre{margin:.7em 0 0;font:italic 700 clamp(1.25rem,2.2vw,2.3rem)/1.12 "Jost",Arial,sans-serif;white-space:pre-line;transition:color .35s;max-width:min(92vw,24em)}
+#pista{position:fixed;left:50%;bottom:24%;transform:translateX(-50%);margin:0;background:rgba(0,0,0,.72);color:#fff;padding:.5em 1em;font-weight:600;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none;width:max-content;max-width:88vw}
+#pista.ver{opacity:1}
+#contador{position:fixed;right:var(--m);bottom:calc(var(--m)*.8 + 4.9rem);margin:0;text-align:right;pointer-events:none;transition:color .35s,opacity .4s}
+#contador b{display:block;font:900 clamp(2.8rem,7.4vw,7rem)/.86 "Jost",Arial,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#contador span{display:block;margin-top:.5em;opacity:.85}
+#contador.listo b{color:var(--red)}
+body.claro #contador span{font:italic 700 clamp(1.1rem,1.7vw,1.7rem)/1.15 "Jost",Arial,sans-serif;opacity:1;max-width:16em;margin-left:auto}
+#destinos{position:fixed;left:var(--m);bottom:calc(var(--m)*.8 + 5.2rem);display:flex;flex-wrap:wrap;gap:8px}
+#destinos[hidden]{display:none}
+#destinos button{border:2px solid currentColor;padding:.4em .8em;font:italic 800 1rem "Jost",Arial,sans-serif;min-height:40px}
+#destinos button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+footer{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.8);display:grid;grid-template-columns:auto 1fr auto;gap:6px 24px;align-items:end}
+#preguntas{display:flex;gap:6px;align-self:center}
+#preguntas button{width:44px;height:44px;border:2px solid currentColor;font:900 1.1rem/1 "Jost",Arial,sans-serif;opacity:.55;transition:opacity .2s}
+#preguntas button:hover{opacity:1}
+#preguntas button[aria-pressed=true]{opacity:1;background:var(--tinta);color:#fff;mix-blend-mode:normal}
+body:not(.claro) #preguntas button[aria-pressed=true]{color:#000}
+#preguntas button.hecha{border-color:var(--red);opacity:1}
+.acc{grid-column:3;grid-row:1;display:flex;gap:8px}
+.acc button{min-height:52px;padding:.5em 1.15em;font:italic 800 1.15rem/1.1 "Jost",Arial,sans-serif;background:#fff;color:#000;border:2px solid #fff;transition:background .2s,color .2s,border-color .2s}
+body.claro .acc button{background:#000;color:#fff;border-color:#000}
+.acc button:hover,.acc button.llama{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.acc button[hidden]{display:none}
+#pie{grid-column:1/-1;margin:0;font-size:.82rem;opacity:.72;pointer-events:none}
+#carga{position:fixed;inset:0;display:grid;place-content:center;gap:14px;background:#000;color:#fff;text-align:center;transition:opacity .7s,visibility 0s .7s}
+body:not(.cargando) #carga{opacity:0;visibility:hidden}
+#carga p{margin:0;font:italic 700 1.5rem/1.2 "Jost",Arial,sans-serif;max-width:88vw}
+#carga i{display:block;width:min(260px,70vw);height:6px;background:#2a2a2a;margin:auto}#barra{display:block;height:100%;width:0;background:var(--red)}
+@media(max-width:700px){
+ #contador{bottom:calc(var(--m)*.8 + 10.6rem)}#destinos{bottom:calc(var(--m)*.8 + 10rem);right:var(--m);gap:6px}#destinos button{flex:1 1 auto;font-size:.86rem;padding:.4em .5em}body.elige #contador{bottom:calc(var(--m)*.8 + 13.6rem)}
+ footer{grid-template-columns:1fr}.acc{grid-column:1;grid-row:2}.acc button{flex:1}#pista{bottom:40%}
+ #preguntas button{flex:1}.acc button{font-size:1rem;white-space:nowrap}
+}
+@media(max-height:480px){#pie{display:none}#contador{bottom:5rem}#destinos{bottom:5rem}}

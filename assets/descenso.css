@@ -1,6 +1,6 @@
 /* La bajada del satélite al interior: escenario siempre oscuro, como una sala */
 .descenso{position:relative;background:#0b0b0b;color:#fff;margin:clamp(40px,7vh,80px) 0 0}
-.descenso.is-scroll{height:520vh}
+.descenso.is-scroll{height:440vh}
 .d-stage{position:relative;height:min(78vh,760px);overflow:hidden}
 .is-scroll .d-stage{position:sticky;top:0;height:100vh;height:100svh}
 .d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}

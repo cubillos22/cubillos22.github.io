@@ -1,0 +1,36 @@
+<!doctype html>
+<html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-2o4BD+//EdVdaqYr9vYbSPqcHIWa4C5n12ZMX+77amA='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
+<script src="../assets/guardia.js?v=0bdac4d5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Quién pierde el sol? · Miguel Cubillos</title>
+<link rel="canonical" href="https://cubillos22.github.io/vivo/sol.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="lab.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ"}}</script>
+<style>
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas#c:active{cursor:grabbing}
+.arriba{position:fixed;left:var(--m);top:calc(var(--m)*.8);pointer-events:none;max-width:min(92vw,40em)}.arriba a{pointer-events:auto}
+.num{font-size:clamp(4.2rem,12vw,14rem)}
+.txt{text-shadow:0 0 12px #0b0b0b,0 0 4px #0b0b0b;max-width:25em}
+.abajo{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.8)}
+.abajo::before{content:"";position:absolute;inset:-50px -100vw -80px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(11,11,11,.9) 45%)}
+.regla{display:flex;justify-content:space-between;font-size:.8rem;color:#a8a8a8;margin:0;font-variant-numeric:tabular-nums}.regla b{color:#fff;font:800 1.25rem/1 var(--f)}
+.fila{margin-top:8px;align-items:center}.pisos{display:flex;align-items:center;border:2px solid #fff;min-height:50px}.pisos button{width:48px;min-height:46px;font:900 1.6rem/1 var(--f)}.pisos button:hover{background:var(--red)}.pisos button:disabled{opacity:.3}.pisos span{min-width:5.2em;text-align:center;font:italic 800 1.12rem/1 var(--f)}
+.lim{max-width:none}
+@media(max-width:700px){.b{min-height:44px;font-size:.94rem;padding:.35em .7em}.pisos{min-height:44px}.pisos button{min-height:40px;width:40px}.pisos span{font-size:.94rem;min-width:4.6em}.lim{font-size:.72rem}.num{font-size:4.4rem}.fila{gap:6px}.txt{font-size:.92rem;max-width:88vw}}
+</style>
+</head><body>
+<canvas id="c" aria-label="El colegio y sus vecinos en 3D, con la sombra de cada hora"></canvas>
+<div class="arriba"><a class="caja" href="../index.html#laboratorio" target="_top">Cubillos</a><h1 id="h"></h1><b class="num" id="n"></b><p class="txt" id="t" role="status"></p></div>
+<div class="abajo">
+ <input id="hora" type="range" min="360" max="1080" step="5" value="430"><p class="regla"><span>6:00</span><b id="hv"></b><span>18:00</span></p>
+ <div class="fila" id="fila"></div>
+ <p class="lim" id="lim"></p>
+</div>
+<script type="module" src="sol.js?v=2"></script>
+</body></html>

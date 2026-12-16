@@ -335,3 +335,10 @@ html.calm .hero-map canvas.live,html.calm .hero-map.live-on .layer{transition:no
 /* ---------- derechos de autor bajo el pie ---------- */
 .rights{margin-top:18px;max-width:80ch;font-size:13px;line-height:1.5;color:var(--muted)}
 .rights a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- pantallas anchas: la columna crece y la letra la acompaña ---------- */
+@media(min-width:1700px){
+ .wrap{width:min(1640px,100% - 2*var(--g))}.hero{max-width:1768px;min-height:840px}.hero .lead{font-size:18px;max-width:38rem}.hero-word{font-size:clamp(178px,10.6vw,216px)}
+ .head h2,.offer h2,.contact h2{font-size:clamp(64px,4.1vw,84px)}.head p{font-size:18px}
+ .case-grid{gap:64px 36px}.case h3{font-size:27px}.case-n>span,.case-l{font-size:15px}.hero-proof li>span{font-size:15px}
+}

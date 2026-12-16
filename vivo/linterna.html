@@ -1,0 +1,35 @@
+<!doctype html>
+<html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-2o4BD+//EdVdaqYr9vYbSPqcHIWa4C5n12ZMX+77amA='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
+<script src="../assets/guardia.js?v=0bdac4d5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La linterna · Miguel Cubillos</title>
+<link rel="canonical" href="https://cubillos22.github.io/vivo/linterna.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="linterna.css?v=1">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ"}}</script>
+</head><body class="cargando">
+<div id="resplandor" aria-hidden="true"></div>
+<div id="dia" aria-hidden="true"><b id="palabra"></b></div>
+<canvas id="gl" aria-label="Colegio en 3D, a oscuras. La luz sigue el cursor."></canvas>
+<i id="punto" aria-hidden="true"></i>
+
+<header>
+ <a class="caja" href="../index.html#laboratorio" target="_top">Cubillos</a>
+ <p id="pre"></p>
+</header>
+<p id="pista" role="status"></p>
+<p id="contador"><b id="num"></b><span id="uni"></span></p>
+<div id="destinos" hidden></div>
+<footer>
+ <nav id="preguntas" aria-label="Preguntas"></nav>
+ <div class="acc"><button id="luz" type="button"></button><button id="sig" type="button" hidden></button></div>
+ <p id="pie"></p>
+</footer>
+<div id="carga"><p id="cargaT"></p><i><b id="barra"></b></i></div>
+<script type="module" src="linterna.js?v=1"></script>
+</body></html>
