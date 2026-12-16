@@ -9,6 +9,7 @@
   var LON = -74.06169, LAT = 4.66055, R = 6378137;
   var CX = R * LON * Math.PI / 180, CY = R * Math.log(Math.tan(Math.PI / 4 + LAT * Math.PI / 360));
   var REL = [-9026299, -7438658, -562076, 1400020];                                                  // encuadre del relieve en metros: x0, x1, y0, y1
+  var RELIEVES = [1e6, 5e5, 2.5e5, 1.25e5, 6.25e4];                      // el mismo relieve con más detalle, centrado en el punto (im[8] a im[12])
   var ANCHOS = [27000, 9000, 3000, 1000, 330], FIN = .70, VFIN = 170;  // metros que mide cada ortofoto; hasta dónde llega el zoom
   var lim = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var suave = function (a, b, v) { v = lim((v - a) / (b - a)); return v * v * (3 - 2 * v); };
@@ -28,6 +29,11 @@
     c.globalAlpha = 1; c.fillStyle = "#0b0b0b"; c.fillRect(0, 0, W, H); c.imageSmoothingQuality = "high";
     var a = (1 - .7 * suave(60000, 16000, V)) * (1 - suave(6000, 2500, V));
     if (im[0] && a > 0) { c.globalAlpha = a; c.drawImage(im[0], W / 2 + (REL[0] - CX - ox) * k, H / 2 - (REL[3] - CY - oy) * k, (REL[1] - REL[0]) * k, (REL[3] - REL[2]) * k); }
+    for (var j = 0; a > 0 && j < RELIEVES.length; j++) {
+      var rt = RELIEVES[j] * k, rg = im[8 + j], ra = suave(1.15, 1.5, rt / M);
+      if (!rg || !ra || (im[9 + j] && RELIEVES[j + 1] * k > M * 1.5)) continue;
+      c.globalAlpha = a * ra; c.drawImage(rg, W / 2 - rt / 2 - ox * k, H / 2 - rt / 2 + oy * k, rt, rt);
+    }
     for (var i = 0; i < ANCHOS.length; i++) {
       var t = ANCHOS[i] * k, g = im[i + 1];
       if (!g || t < M * .05) continue;
@@ -57,7 +63,7 @@
   var cv = sec.querySelector("canvas"), c = cv.getContext("2d"), rango = sec.querySelector("input"), medida = sec.querySelector("[data-d-ancho]"), textos = sec.querySelectorAll("[data-d-paso]");
   var quieto = d.documentElement.classList.contains("calm"), im = [], W = 0, H = 0, dpr = 1, p = 0, meta = 0, activo = false, ultimo = -1, net = navigator.connection;
   var chico = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 1300 || (net && net.saveData) ? "-m" : "";
-  var rutas = ["assets/img/hero-relieve.webp"].concat([1, 2, 3, 4, 5, 6, 7].map(function (n) { return "assets/img/descenso/" + n + chico + ".webp"; }));
+  var rutas = ["assets/img/hero-relieve.webp"].concat([1, 2, 3, 4, 5, 6, 7].map(function (n) { return "assets/img/descenso/" + n + chico + ".webp"; }), [1, 2, 3, 4, 5].map(function (n) { return "assets/img/descenso/r" + n + chico + ".webp"; }));
   sec.classList.add(quieto ? "is-manual" : "is-scroll");
 
   function medir() {
