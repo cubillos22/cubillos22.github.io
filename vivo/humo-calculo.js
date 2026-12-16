@@ -33,7 +33,7 @@ export class Aire {
     this.pP = p(`uniform float om; float pr(ivec3 c){ return c.y<0||c.y>=NY?0.:texelFetch(P,A(lim(c)),0).x; }
     void main(){ ivec3 c=celda(); vec2 d=texelFetch(D,A(c),0).xy; if(d.y<=0.){ o=vec4(0.); return; } vec4 f=fc(c); float s=f.x*pr(c-E[0])+f.y*pr(c-E[1])+f.z*pr(c-E[2])+fc(c+E[0]).x*pr(c+E[0])+fc(c+E[1]).y*pr(c+E[1])+fc(c+E[2]).z*pr(c+E[2]); vec2 q=texelFetch(P,A(c),0).xy; o=vec4(mix(om<1.?q.x:q.y,(s-d.x)/d.y,om),q.x,0.,0.); }`);
     // 4) velocidad final
-    this.pV = p(`float pr(ivec3 c){ return c.y<0||c.y>=NY?0.:texelFetch(P,A(lim(c)),0).x; } void main(){ ivec3 c=celda(); vec4 f=fc(c), v=ve(c); float a=pr(c); o=vec4(v.xyz-f.xyz*(a-vec3(pr(c-E[0]),pr(c-E[1]),pr(c-E[2]))),0.); if(f.x<=0.) o.x=0.; if(f.y<=0.) o.y=0.; if(f.z<=0.) o.z=0.; }`);
+    this.pV = p(`float pr(ivec3 c){ return c.y<0||c.y>=NY?0.:texelFetch(P,A(lim(c)),0).x; } void main(){ ivec3 c=celda(); vec4 f=fc(c), v=ve(c); float a=pr(c); o=vec4(v.xyz-f.xyz*(a-vec3(pr(c-E[0]),pr(c-E[1]),pr(c-E[2]))),0.); o.xyz=clamp(o.xyz,-15.,15.); if(f.x<=0.) o.x=0.; if(f.y<=0.) o.y=0.; if(f.z<=0.) o.z=0.; }`);
     // 5) humo (x: cuánta luz tapa por metro) y calor (y: grados sobre el ambiente); z: segundo en que llegó; en las celdas de afuera z y w suman lo que salió
     this.pS = p(`uniform vec4 fu; uniform vec3 fr; uniform float ti,hp,kl;
     vec2 cara(vec4 a2,vec4 a1,vec4 b1,vec4 b2,float q){ vec2 u,d,e; if(q==0.) return vec2(0.); if(q>0.){ u=a1.xy; d=b1.x<0.?vec2(0.):b1.xy-u; e=a2.x<-.5?vec2(0.):u-a2.xy; } else { u=b1.xy; d=a1.x<-.5?vec2(0.):a1.xy-u; e=b2.x<-.5?vec2(0.):u-b2.xy; } float c=.5*(1.-abs(q)*dt/DX); return q*(u+c*vec2(vl(d.x,e.x),vl(d.y,e.y))); }
