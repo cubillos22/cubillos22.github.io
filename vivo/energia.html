@@ -1,6 +1,6 @@
 <!doctype html>
 <html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-kNxeVm3LCIxw1EFwVlU83aN+RwuU5NQkyxG59NBqcp0=' 'sha256-C7x1dMR1uLi533JksGNrmDk5YFCqYdnqxyXAizB8qkg=' 'sha256-XPreOdGGHsEAg2jU/y7YwFwGz+N1NNhCnM0x86Coec8='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-MP/ulowzjum3xpP73TMMrFQoXUkz57ZTH5kRcxWJZ4g=' 'sha256-fJopGpF7ONdvhOqJuDqFrnaS9yhlGZ9BwUbMCe+/FtY=' 'sha256-XPreOdGGHsEAg2jU/y7YwFwGz+N1NNhCnM0x86Coec8='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
 <script src="../assets/guardia.js?v=0bdac4d5"></script>
@@ -211,7 +211,7 @@ footer p{max-width:90ch}
 <section class="blk" id="corredor"><div class="wrap">
  <p class="num">02 / Activos en obra</p>
  <h2>Un corredor de 230 kV, medido desde el aire</h2>
- <p class="sub">Nube LiDAR pública de 14,8 millones de puntos sobre una línea real de 230 kV en las montañas de Colorado (EE. UU.). La nube no traía clasificados ni la vegetación ni los cables: las <b>estructuras se detectaron por su geometría</b> y el <b>conductor se modela</b> entre ellas. Mueva la flecha, el umbral de seguridad y el crecimiento de los árboles para ver qué tramos entran en alerta.</p>
+ <p class="sub">Nube LiDAR pública de 14,8 millones de puntos sobre una línea real de 230 kV en las montañas de Colorado (EE. UU.). La nube no traía clasificados ni la vegetación ni los cables: las <b>estructuras se detectaron por su geometría</b> y la <b>curva del cable se calculó</b> con los 10 únicos puntos que cayeron en él. Mueva la flecha, el umbral de seguridad y el crecimiento de los árboles para ver qué tramos entran en alerta.</p>
  <div class="tb" id="tablero" aria-label="Tablero del corredor">
   <div class="tb-f"><span class="tb-l">Tramo</span><div class="chips" id="tbVano" role="group" aria-label="Filtrar por vano"></div>
    <span class="tb-l">Distancia exigida</span><div class="chips" id="tbUm" role="group" aria-label="Distancia exigida"></div></div>
@@ -221,14 +221,14 @@ footer p{max-width:90ch}
  <div class="app">
   <div class="map" id="m2" aria-label="Mapa del corredor eléctrico"></div>
   <div class="side">
-   <div class="ctl"><label>Flecha del conductor (% del vano) <output id="o_f"></output></label><input type="range" id="flecha" min="1" max="6" step="0.5" value="3"></div>
+   <div class="ctl"><label>Flecha del cable (100 % = la del día del vuelo) <output id="o_f"></output></label><input type="range" id="flecha" min="70" max="150" step="5" value="100"></div>
    <div class="ctl"><label>Distancia mínima exigida <output id="o_u"></output></label><input type="range" id="umbral" min="1" max="15" step="0.5" value="5"></div>
    <div class="ctl"><label>Crecimiento de la vegetación <output id="o_g"></output></label><input type="range" id="crec" min="0" max="1.5" step="0.1" value="0.5"></div>
    <div class="ctl"><label>Horizonte <output id="o_y"></output></label><input type="range" id="anos" min="0" max="10" step="1" value="0"></div>
    <div class="kpis" id="k2"></div>
    <h3>Vanos</h3>
    <table id="tv"></table>
-   <p class="note">Umbrales de ejemplo: los reales los fija la norma del proyecto (RETIE en Colombia; NERC FAC-003 / NESC en EE. UU.) según la tensión. El navegador usa un modelo simplificado del conductor (±1 m frente al cálculo completo en Python). No es un dictamen de cumplimiento.</p>
+   <p class="note">Umbrales de ejemplo: los reales los fija la norma del proyecto (RETIE en Colombia; NERC FAC-003 / NESC en EE. UU.) según la tensión. El navegador usa un modelo simplificado del conductor (con la flecha del vuelo da lo mismo que el cálculo completo en Python: 6,63 m). No es un dictamen de cumplimiento.</p>
   </div>
  </div>
  <div class="under">
@@ -261,7 +261,7 @@ footer p{max-width:90ch}
   <div class="pick" id="v3pick" hidden></div>
   <p class="hint">Arrastre para girar · rueda o pellizco para acercar · clic derecho o dos dedos para mover</p>
  </div>
- <p class="note">Nube decimada a 350.000 de los 2.050.960 puntos de la franja (y 14,8 millones de la tesela); se conservan todos los puntos de estructuras, los retornos de cable y la vegetación a menos de 15 m del conductor. El conductor es <b>modelado</b>: la nube solo registró 3 retornos sobre los cables, que se ven como puntos cian. Fuente: USGS 3DEP (dominio público).</p>
+ <p class="note">Nube decimada a 350.000 de los 2.050.960 puntos de la franja (y 14,8 millones de la tesela); se conservan todos los puntos de estructuras, los retornos de cable y la vegetación a menos de 15 m del conductor. La curva de los tres conductores es <b>calculada</b>: pasa a menos de 20 cm de los 10 únicos retornos que cayeron en ellos, que se ven como puntos cian. Los dos cables de guarda no tienen retornos y su flecha es supuesta. Fuente: USGS 3DEP (dominio público).</p>
 </div></section>
 
 <!-- 3 · INSPECCIÓN -->
@@ -347,7 +347,7 @@ const nf = (x, d = 1) => Number(x).toLocaleString("es-CO", {minimumFractionDigit
 const USGS = "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}";
 const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
-fetch("data/energia.json").then(r => r.json()).then(D => { suministro(D); corredor(D); inspeccion(D); textos(D); })
+fetch("data/energia.json?v=2").then(r => r.json()).then(D => { suministro(D); corredor(D); inspeccion(D); textos(D); })
  .catch(e => { document.querySelector(".hero .lead").insertAdjacentHTML("afterend", '<p style="color:#ff5a4e">No se pudieron cargar los datos. Recargue la página.</p>'); console.error(e); });
 
 /* ---------------------------------------------------------------- 1 · suministro */
@@ -431,8 +431,13 @@ function corredor(D) {
   const CAB = [[-.4, "h_fases"], [0, "h_fases"], [.4, "h_fases"], [-.3, "altura"], [.3, "altura"]];
   const cab = (a, b, k, f, u) => {          // posición del cable k del vano a-b en la fracción u
     const [fr, h] = CAB[k], Ls = b.s - a.s;
+    if (k < 3) {                             // fases: pasan por los amarres medidos y los 10 retornos (D.cable); f = 1 es la flecha del vuelo
+      const i = E.indexOf(a), p = D.cable.f[i][k], q = D.cable.f[i + 1][k], c = f * D.cable.C[i][k] * Ls;
+      return {t: p[0] + u * (q[0] - p[0]), z: p[1] + u * (q[1] - p[1]) - c * Ls * u * (1 - u), s: a.s + u * Ls, m: (q[1] - p[1]) / Ls - c * (1 - 2 * u)};
+    }
+    f *= .03;                                // guardas: sin retornos, flecha supuesta de 3 %
     return {t: a.t + fr * a.ancho + u * ((b.t + fr * b.ancho) - (a.t + fr * a.ancho)),
-            z: a.zg + a[h] - .5 + u * ((b.zg + b[h]) - (a.zg + a[h])) - 4 * f * Ls * u * (1 - u), s: a.s + u * Ls};
+            z: a.zg + a[h] - .5 + u * ((b.zg + b[h]) - (a.zg + a[h])) - 4 * f * Ls * u * (1 - u), s: a.s + u * Ls, m: 0};
   };
   const cv = $("perf"), ctx = cv.getContext("2d");
   function calc() {
@@ -443,7 +448,7 @@ function corredor(D) {
       let i = -1; for (let k = 0; k < E.length - 1; k++) if (s >= E[k].s && s <= E[k + 1].s) { i = k; break; }
       if (i < 0) continue;
       const a = E[i], b = E[i + 1], u = (s - a.s) / (b.s - a.s), zz = z + g; let d = Infinity;
-      for (let k = 0; k < 5; k++) { const c = cab(a, b, k, f, u); d = Math.min(d, Math.hypot(t - c.t, zz - c.z)); }
+      for (let k = 0; k < 5; k++) { const c = cab(a, b, k, f, u); d = Math.min(d, Math.hypot(t - c.t, (zz - c.z) / Math.hypot(1, c.m))); }
       if (d < vano[i].min) vano[i].min = d;
       if (d < um) { vano[i].n++; out.push([s, t, zz, d, i]); }
     }
@@ -623,7 +628,7 @@ const CLc = CL.map(c => hex(c[1]));
 async function init() {
   try {
     $("v3msg").textContent = "Cargando la nube…";
-    const [M, bin] = await Promise.all([fetch("data/nube3d.json").then(r => r.json()), getBin("data/nube3d.bin")]);
+    const [M, bin] = await Promise.all([fetch("data/nube3d.json?v=2").then(r => r.json()), getBin("data/nube3d.bin?v=2")]);
     const n = M.n, q = new Uint16Array(bin.buffer, 0, n * 3), o = n * 6;
     const lab = bin.subarray(o, o + n), inten = bin.subarray(o + n, o + 2 * n), hag = bin.subarray(o + 2 * n, o + 3 * n), dv = bin.subarray(o + 3 * n, o + 4 * n);
     const sc = M.escala, X = new Float32Array(n), Y = new Float32Array(n), Z = new Float32Array(n);
