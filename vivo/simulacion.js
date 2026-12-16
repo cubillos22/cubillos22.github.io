@@ -11,7 +11,16 @@ export const CALMA = matchMedia("(prefers-reduced-motion: reduce)").matches && !
 
 /* ---------- datos: enteros de 16 bits con la diferencia entre vecinos, por filas de norte a sur ---------- */
 export async function bajar(url, avisa) {
-  const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status);
+  for (let k = 0; ; k++) {                                                                                         // si el servidor falla un momento (5xx) o se corta la red, vuelve a pedirlo
+    try { return await pedir(url, avisa); } catch (e) { if (k < 3 && !(e.estado >= 400 && e.estado < 500)) { await new Promise(r => setTimeout(r, [600, 1800, 4000][k])); continue; } sinDatos(); throw e; }
+  }
+}
+function sinDatos() {
+  const c = $("cargaT"); if (!c || $("otravez")) return; c.textContent = t("No se pudieron bajar los datos. Revisa la conexión y prueba otra vez.", "The data could not be downloaded. Check your connection and try again.");
+  const b = document.createElement("button"); b.id = "otravez"; b.type = "button"; b.className = "b r"; b.style.cssText = "justify-self:center;min-height:56px"; b.textContent = t("Intentar de nuevo", "Try again"); b.onclick = () => location.reload(); $("carga").append(b); b.focus();
+}
+async function pedir(url, avisa) {
+  const r = await fetch(url); if (!r.ok) throw Object.assign(new Error(url + " " + r.status), { estado: r.status });
   if (!r.body) return (await r.arrayBuffer());
   const tot = +r.headers.get("content-length") || 0, l = r.body.getReader(), tr = []; let n = 0;                  // con gzip, la longitud no sirve para reservar memoria
   for (;;) { const { done, value } = await l.read(); if (done) break; tr.push(value); n += value.length; avisa && avisa(n, tot); }

@@ -1,6 +1,6 @@
 /* ¿Hasta dónde baja la ladera? Remoción en masa sobre el relieve real de los Cerros Orientales de Bogotá (MDT 2025, SDP / UAECD / IDECA, CC BY 4.0).
    El cálculo está en remocion-calculo.js (flujo promediado en la profundidad con fricción de Voellmy). Nada está grabado: cada cifra sale del cálculo en marcha. */
-import { THREE, $, EN, t, num, clamp, mix, suave, CHICO, CALMA, bajar, alturas, capa, GPU, ruido, CIELO_GLSL, hacerCielo, domo, Salida, Camara, Ritmo } from "./simulacion.js?v=1";
+import { THREE, $, EN, t, num, clamp, mix, suave, CHICO, CALMA, bajar, alturas, capa, GPU, ruido, CIELO_GLSL, hacerCielo, domo, Salida, Camara, Ritmo } from "./simulacion.js?v=2";
 import { Masa } from "./remocion-calculo.js?v=1";
 
 const PRM = new URLSearchParams(location.search), L = 2048, NF = 1024, Z0 = 2900, Y0 = 3200 - Z0, MURO = 8, COHESION = .28, XI = 500;
@@ -18,7 +18,7 @@ const gpu = new GPU(renderer), gl = gpu.gl, TARJ = (e => e ? gl.getParameter(e.U
 const N = +PRM.get("malla") || (CHICO || FLOJO ? 512 : 1024), DX = L / N;
 const avance = {}, avisa = k => n => { avance[k] = n; $("barra").style.width = Math.min(100, Object.values(avance).reduce((a, b) => a + b, 0) / (CHICO ? 4.4e6 : 5.6e6) * 100) + "%"; };
 const textura = (u, k) => bajar(u, avisa(k)).then(b => createImageBitmap(new Blob([b]), { imageOrientation: "flipY", colorSpaceConversion: "none" })).then(im => { const x = new THREE.Texture(im); x.flipY = false; x.generateMipmaps = true; x.minFilter = THREE.LinearMipmapLinearFilter; x.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); x.needsUpdate = true; return x; });
-const [bc, bl, ba, D, tOrto, tOrtoL] = await Promise.all([bajar("data/remocion-cerca.bin?v=1", avisa("c")), bajar("data/remocion-lejos.bin?v=1", avisa("l")), bajar("data/remocion-arboles.bin?v=1", avisa("a")), fetch("data/remocion.json?v=1").then(r => r.json()), textura(`data/remocion-orto${CHICO ? "-m" : ""}.webp?v=1`, "o"), textura("data/remocion-lejos.webp?v=1", "ol")]);
+const [bc, bl, ba, D, tOrto, tOrtoL] = await Promise.all([bajar("data/remocion-cerca.bin?v=1", avisa("c")), bajar("data/remocion-lejos.bin?v=1", avisa("l")), bajar("data/remocion-arboles.bin?v=1", avisa("a")), bajar("data/remocion.json?v=1").then(b => JSON.parse(new TextDecoder().decode(b))), textura(`data/remocion-orto${CHICO ? "-m" : ""}.webp?v=1`, "o"), textura("data/remocion-lejos.webp?v=1", "ol")]);
 
 /* ---------- terreno ---------- */
 const zb = alturas(bc, NF, 0, D.k), zc = zb.slice(), zl = alturas(bl, 512, D.lejos.z0 - Z0, D.lejos.k), fbl = capa(bl, 512, 512 * 512 * 2);       // zb: terreno original; zc: con las cicatrices
@@ -208,7 +208,7 @@ let dicho = ""; function letrero() {
   if (herr === "muro") x = E.dk.length >= 64 ? t("Se acabó el material para muros. Empieza de nuevo si quieres otro.", "No more material for walls. Start again if you want another one.") : t("Arrastra sobre la ladera para levantar un muro de 8 m. Con dos dedos, o con el botón derecho, mueves la vista.", "Drag on the hillside to build an 8 m wall. Use two fingers, or the right button, to move the view."); else if (E.lleno) x += t(" Ya soltaste cinco: empieza de nuevo.", " You released five already: start again.");
   if (dicho !== n) { $("n").innerHTML = n; dicho = n; } if ($("t").textContent !== x) $("t").textContent = x; bS.disabled = E.ce.length >= 5;
   const c = $("cifras"); c.hidden = !hay; if (hay) { const f = [E.quieta ? [`${num(E.vmax * 3.6)} km/h`, t("fue su mayor velocidad", "was its top speed")] : [`${num(E.vAhora * 3.6)} km/h`, t("en su parte más rápida", "in its fastest part")], [`${num(E.hmax, 1)} m`, t("en lo más grueso", "at its thickest")], [`${num(E.area, 1)} ha`, t("por donde ha pasado", "of ground it has crossed")]]; c.innerHTML = f.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(""); }
-  rV.querySelector("b").textContent = `${num(E.v)} m³`; rF.querySelector("b").textContent = innerWidth < 620 ? seco(E.mu) : `${num(E.mu, 2)} · ${seco(E.mu)}`; bV.textContent = E.vel === 1 ? t("Tiempo real", "Real time") : E.vel < 1 ? t("4 veces más lento", "4 times slower") : t(`${E.vel} veces más rápido`, `${E.vel} times faster`); bV.title = t("Cambiar la velocidad", "Change speed");
+  rV.querySelector("b").textContent = `${num(E.v)} m³`; rF.querySelector("b").textContent = rF.offsetWidth < 205 ? seco(E.mu) : `${num(E.mu, 2)} · ${seco(E.mu)}`; bV.textContent = E.vel === 1 ? t("Tiempo real", "Real time") : E.vel < 1 ? t("4 veces más lento", "4 times slower") : t(`${E.vel} veces más rápido`, `${E.vel} times faster`); bV.title = t("Cambiar la velocidad", "Change speed");
 }
 
 /* ---------- animación ---------- */

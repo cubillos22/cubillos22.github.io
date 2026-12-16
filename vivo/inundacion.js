@@ -1,7 +1,7 @@
 /* ¿Y si se rompe el jarillón? Inundación sobre el terreno LiDAR 2025 de Bogotá (SDP / IDECA, CC BY 4.0).
    El agua se calcula en la tarjeta gráfica con la forma «inercial local» de las aguas someras (Bates et al. 2010; de Almeida y Bates 2013),
    con fricción de Manning y descarga crítica como tope en cada cara. Nada está grabado: cada cifra sale del cálculo en marcha. */
-import { THREE, $, EN, t, num, clamp, mix, suave, CHICO, CALMA, bajar, alturas, capa, GPU, ruido, CIELO_GLSL, hacerCielo, domo, Salida, Camara, Ritmo } from "./simulacion.js?v=1";
+import { THREE, $, EN, t, num, clamp, mix, suave, CHICO, CALMA, bajar, alturas, capa, GPU, ruido, CIELO_GLSL, hacerCielo, domo, Salida, Camara, Ritmo } from "./simulacion.js?v=2";
 
 const PRM = new URLSearchParams(location.search), L = 2048, NF = 1024, Z0 = 2538, Y0 = 2543.9 - Z0, N = +PRM.get("malla") || (CHICO ? 256 : 512), DX = L / N, MAN = .045, DT = .7 * DX / Math.sqrt(9.81 * 8.2);
 const CRESTA = 2547.5 - Z0, POTRERO = 2543.9 - Z0, DIQUE = 2.5, RED = new THREE.Color(0xE2231A);
@@ -18,7 +18,7 @@ const gpu = new GPU(renderer), gl = gpu.gl, TARJ = (e => e ? gl.getParameter(e.U
 function fallo() { $("cargaT").textContent = t("Este navegador no puede calcular el agua: necesita WebGL2 con punto flotante. Ábrelo en un computador o en un celular más reciente.", "This browser cannot compute the water: it needs WebGL2 with floating point. Open it on a computer or a newer phone."); document.querySelector("#carga i").hidden = true; }
 const avance = {}, avisa = k => (n) => { avance[k] = n; $("barra").style.width = Math.min(100, Object.values(avance).reduce((a, b) => a + b, 0) / (CHICO ? 5.1e6 : 6.3e6) * 100) + "%"; };
 const textura = (u, k) => bajar(u, avisa(k)).then(b => createImageBitmap(new Blob([b]), { imageOrientation: "flipY", colorSpaceConversion: "none" })).then(im => { const x = new THREE.Texture(im); x.flipY = false; x.generateMipmaps = true; x.minFilter = THREE.LinearMipmapLinearFilter; x.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); x.needsUpdate = true; return x; });
-const [bc, bl, D, tOrto, tOrtoL] = await Promise.all([bajar("data/inundacion-cerca.bin?v=1", avisa("c")), bajar("data/inundacion-lejos.bin?v=1", avisa("l")), fetch("data/inundacion.json?v=1").then(r => r.json()), textura(`data/inundacion-orto${CHICO ? "-m" : ""}.webp?v=1`, "o"), textura("data/inundacion-lejos.webp?v=1", "ol")]);
+const [bc, bl, D, tOrto, tOrtoL] = await Promise.all([bajar("data/inundacion-cerca.bin?v=1", avisa("c")), bajar("data/inundacion-lejos.bin?v=1", avisa("l")), bajar("data/inundacion.json?v=1").then(b => JSON.parse(new TextDecoder().decode(b))), textura(`data/inundacion-orto${CHICO ? "-m" : ""}.webp?v=1`, "o"), textura("data/inundacion-lejos.webp?v=1", "ol")]);
 
 /* ---------- terreno ---------- */
 const zf = alturas(bc, NF, 0, .01), fl = capa(bc, NF, NF * NF * 2), zl = alturas(bl, 512, 2500 - Z0, .05), fbl = capa(bl, 512, 512 * 512 * 2);
