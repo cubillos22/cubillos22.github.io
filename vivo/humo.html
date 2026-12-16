@@ -1,0 +1,39 @@
+<!doctype html>
+<html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-2o4BD+//EdVdaqYr9vYbSPqcHIWa4C5n12ZMX+77amA='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
+<script src="../assets/guardia.js?v=0bdac4d5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¿Cuánto tarda el humo en tapar la salida? · Miguel Cubillos</title>
+<meta name="description" content="Simulación de humo en el navegador: un incendio en un salón de un colegio en BIM. Cierra puertas, mueve el fuego y mira cuánto tarda el humo en tapar tu salida.">
+<link rel="canonical" href="https://cubillos22.github.io/vivo/humo.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="lab.css?v=1">
+<link rel="stylesheet" href="simulacion.css?v=1">
+<style>@media(min-width:1101px){.abajo{grid-template-columns:auto minmax(370px,1fr) auto}.reg{flex-basis:165px}}.et{position:fixed;left:0;top:0;z-index:2;pointer-events:none;font:800 .92rem/1 var(--f);font-style:normal;background:#000;color:#fff;padding:.4em .55em .45em;white-space:nowrap;will-change:transform}.et.r{background:var(--red)}.et.bl{background:#fff;color:#000}body.limpio .et,body.cargando .et{display:none}@media(max-width:620px){.et{font-size:.74rem}}.num i{color:inherit}.lim button{all:unset;cursor:pointer;font-weight:700;color:#fff;text-decoration:underline;padding:.35em 0}.lim button:focus-visible{outline:2px solid #fff}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ"}}</script>
+</head><body class="cargando">
+<canvas id="gl" tabindex="0"></canvas>
+<div class="velo" aria-hidden="true"></div>
+<section class="arriba">
+ <a class="caja" href="../index.html#laboratorio" target="_top">Cubillos</a>
+ <h1 id="h"></h1>
+ <b class="num" id="n"></b>
+ <p class="txt" id="t" role="status"></p>
+ <dl id="cifras" hidden></dl>
+</section>
+<i id="sonda" hidden></i><i id="marca" hidden></i>
+<div id="ley" hidden><span></span><i></i></div>
+<section class="abajo">
+ <div class="grupo" id="herr" role="group"></div>
+ <div class="grupo crece" id="reg"></div>
+ <div class="grupo crece" id="tiempo"></div>
+ <p class="lim" id="lim"></p>
+</section>
+<button class="b r" id="animar" type="button" hidden></button>
+<div id="carga"><p id="cargaT"></p><i><b id="barra"></b></i></div>
+<script type="module" src="humo.js?v=1"></script>
+</body></html>
