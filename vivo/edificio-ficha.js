@@ -1,0 +1,56 @@
+// edificio-ficha.js — textos, ficha de la unidad, plano esquemático y nota de qué es real.
+import { TIPOS, B, nivel } from './edificio-torre.js?v=1';
+import { RAD } from './edificio-sol.js?v=1';
+export const EN = new URLSearchParams(location.search).get('lang') === 'en', I = EN ? 1 : 0, tt = (a, b) => EN ? b : a;
+export const MES = EN ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] : ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MESL = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+export const EST = { libre: ['#00A35C', ['Libre', 'Free']], separada: ['#FFAE00', ['Separada', 'On hold']], vendida: ['#4A4A4D', ['Vendida', 'Sold']] };
+export const hhmm = h => { const m = Math.round(h * 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+export const hym = h => { const m = Math.round(h * 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+export const coma = (x, n = 1) => x.toFixed(n).replace('.', EN ? '.' : ',');
+const RUM = EN ? ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'] : ['norte', 'nororiente', 'oriente', 'suroriente', 'sur', 'suroccidente', 'occidente', 'noroccidente'], rumbo = a => RUM[Math.round(a / 45) % 8];
+
+// plano esquemático propio, a escala: 1 m = 30 unidades, con la ventana arriba
+function plano(u) {
+  const K = 30, W = u.n * B * K, H = 8 * K, b = 1.6 * K, A = [];
+  const r = (x, y, w, h, c = '#fff') => A.push(`<rect x="${x * K}" y="${y * K}" width="${w * K}" height="${h * K}" fill="${c}" stroke="#000"/>`), l = (x0, y0, x1, y1, s = 3, d = '') => A.push(`<path d="M${x0 * K} ${y0 * K}L${x1 * K} ${y1 * K}" stroke="#000" stroke-width="${s}" ${d} fill="none"/>`);
+  const tx = (x, y, t, s = 10) => A.push(`<text x="${x * K}" y="${y * K}" font-size="${s}" text-anchor="middle" font-family="Jost" font-weight="700">${t}</text>`);
+  A.push(`<rect x="0" y="${-b}" width="${W}" height="${b}" fill="#ededed" stroke="#999"/><rect width="${W}" height="${H}" fill="#fff"/>`); tx(u.n * B / 2, -.62, tt('Balcón', 'Balcony'));
+  for (let i = 0; i < u.n; i++) {
+    const x = i * B, prim = i === (u.extremo < 0 ? u.n - 1 : 0);
+    if (prim) {
+      r(x + .15, 6.1, 1.15, 1.75, '#f3f3f3'); r(x + .25, 6.45, .5, .4); A.push(`<ellipse cx="${(x + .5) * K}" cy="${7.4 * K}" rx="6" ry="8" fill="#fff" stroke="#000"/>`); tx(x + .72, 6.02, tt('Baño', 'Bath'), 8.5);
+      r(x + .15, 4.1, .6, 1.5, '#ddd'); r(x + 1.1, 3.9, .95, .5, '#ddd'); tx(x + 1.62, 5.35, tt('Cocina', 'Kitchen'), 9); r(x + .15, 1.1, .85, 1.9, '#f3f3f3'); r(x + 1.4, 1.75, .65, .65); tx(x + 1.75, .75, tt('Salón', 'Living'), 10);
+      for (let k = 0; k < 9; k++) l(x + 2.4, 2.9 + k * .27, x + 3.1, 2.9 + k * .27, 1); l(x + 2.4, 2.9, x + 2.4, 5.06, 1); r(x + 2.95, 1.2, .15, 1.2, '#000');
+      A.push(`<rect x="${(x + 1.75) * K}" y="${H - 3}" width="27" height="6" fill="#fff"/><path d="M${(x + 1.75) * K} ${H}v-27a27 27 0 0 1 27 27" fill="none" stroke="#000"/>`);
+    } else {
+      r(x + .55, 1.2, 2.1, 2, '#f3f3f3'); r(x + .7, 2.7, .8, .4); r(x + 1.7, 2.7, .8, .4); tx(x + 1.6, 2.1, tt('Alcoba', 'Bedroom')); r(x + .2, 3.9, 2.8, .6, '#ddd'); tx(x + 1.6, 5.1, tt('Clóset', 'Wardrobe'), 9); r(x + .3, 6, 1.3, 1.8, '#f3f3f3'); tx(x + .95, 6.95, tt('Baño', 'Bath'), 8.5);
+    }
+    if (i) l(x, 0, x, 8, 3); l(x + .1, 4.8, x + B - .1, 4.8, 1.4, 'stroke-dasharray="5 4"');
+  }
+  A.push(`<path d="M0 0V${H}H${W}V0" fill="none" stroke="#000" stroke-width="5"/><path d="M0 0H${W}" stroke="#000" stroke-width="5"/><path d="M0 0H${W}" stroke="#fff" stroke-width="2"/>`);
+  A.push(`<g transform="translate(${W + 36} 6) rotate(${-u.az})"><path d="M0 -20L6 8L0 3L-6 8Z" fill="#000"/><text y="-23" font-size="11" text-anchor="middle" font-family="Jost" font-weight="800">N</text></g><g id="rayo"></g>`);
+  return `<svg viewBox="-60 ${-b - 34} ${W + 132} ${H + b + 42}" style="max-height:${u.n === 1 ? 300 : 250}px" role="img" aria-label="${tt('Plano esquemático', 'Schematic plan')}">${A.join('')}</svg>`;
+}
+export function rayoPlano(u, pos) {                                              // por dónde entra el sol a la hora elegida
+  const g = document.getElementById('rayo'); if (!g) return; if (!u.ahora) { g.innerHTML = ''; return; }
+  const W = u.n * B * 30, a = (pos.az - u.az) * RAD, s = Math.sin(a), c = Math.cos(a), x = Math.max(-46, Math.min(W + 46, W / 2 + s * 72)), y = -14 - c * 46, ox = W / 2 - s * 40, oy = 10 + c * 46;
+  const L = Math.hypot(ox - x, oy - y), ux = (ox - x) / L, uy = (oy - y) / L; g.innerHTML = `<path d="M${x} ${y}L${ox} ${oy}" stroke="#E2231A" stroke-width="3"/><path d="M${ox + ux * 9} ${oy + uy * 9}L${ox - uy * 7} ${oy + ux * 7}L${ox + uy * 7} ${oy - ux * 7}Z" fill="#E2231A"/><circle cx="${x}" cy="${y}" r="8" fill="#E2231A"/>`;
+}
+export function htmlFicha(u, { h, anio, est }) {
+  const [c, n] = EST[u.estado], v = u.vista, mx = Math.max(6, ...anio), hi = anio.indexOf(Math.max(...anio)), lo = anio.indexOf(Math.min(...anio));
+  const bar = `<svg viewBox="0 0 324 92" role="img" aria-label="${tt('Horas de sol el día 21 de cada mes', 'Hours of sun on the 21st of each month')}">${anio.map((x, m) => `<rect x="${m * 27 + 2}" y="${74 - x / mx * 56}" width="22" height="${x / mx * 56}" fill="${m === est.mes ? '#E2231A' : '#000'}"/><text x="${m * 27 + 13}" y="${70 - x / mx * 56}" font-size="9.5" text-anchor="middle" font-family="Jost" font-weight="700">${coma(x)}</text><text x="${m * 27 + 13}" y="88" font-size="10" text-anchor="middle" font-family="Archivo">${MES[m]}</text>`).join('')}</svg>`;
+  const rosa = v.ros.filter((_, i) => i % 4 === 0).map(([g, d]) => { const a0 = (g - 1.05) * RAD, a1 = (g + 1.05) * RAD, R = d == null ? 60 : 10 + 50 * Math.min(1, Math.sqrt(d / 600)), p = a => `${(Math.sin(a) * R).toFixed(1)} ${(-Math.cos(a) * R).toFixed(1)}`; return `<path d="M0 0L${p(a0)}L${p(a1)}Z" fill="${d == null ? '#E2231A' : '#000'}"/>`; }).join('');
+  const tapa = v.tapan.map(e => `<li>${tt(`Un edificio de ${e.n} ${e.n === 1 ? 'piso' : 'pisos'}, a ${e.d} m, tapa ${e.ancho}°`, `A ${e.n}-floor building, ${e.d} m away, blocks ${e.ancho}°`)}</li>`).join('');
+  const cer = v.cerros == null ? tt('No mira hacia los cerros', 'It does not face the hills') : v.cerros > 15 ? tt(`Se ve el ${v.cerros} % de los cerros que quedan al frente`, `${v.cerros}% of the hills in front can be seen`) : tt('Los cerros quedan tapados', 'The hills are hidden');
+  return `<button class="b x" type="button" aria-label="${tt('Cerrar', 'Close')}">✕</button><div class="cuerpo"><h2>${u.id}<small style="background:${c}${u.estado === 'separada' ? ';color:#000' : ''}">${n[I]}</small></h2><p class="tipo">${TIPOS[u.tipo].n[I]}, ${tt('piso', 'floor')} ${u.piso}</p>
+<p class="pre">$ ${u.precio.toLocaleString(EN ? 'en' : 'es-CO')} ${tt('millones', 'million COP')} <small>${tt('precio ficticio', 'fictional price')}</small></p>
+<div class="datos"><div><b>${u.area} m²</b><span>${tt(`${u.planta} + ${u.mz} de mezzanine`, `${u.planta} + ${u.mz} mezzanine`)}</span></div><div><b>${coma(u.balcon)} m²</b><span>${tt('de balcón', 'of balcony')}</span></div><div><b>${Math.round(nivel(u.k))} m</b><span>${tt('sobre la calle', 'above street')}</span></div></div>
+<p>${tt('Mira al', 'Faces')} ${rumbo(u.az)} (${Math.round(u.az)}°)${u.extremo ? tt(`, con otra ventana al ${u.extremo < 0 ? 'sur' : 'norte'}`, `, with another window to the ${u.extremo < 0 ? 'south' : 'north'}`) : ''}.</p>${plano(u)}
+<h3>${tt(`Sol el ${est.dm} de ${MESL[est.mes]}`, `Sun on ${est.dm} ${MESL[est.mes]}`)}</h3><p><span class="gr">${h.h ? hym(h.h) : tt('Sin sol directo', 'No direct sun')}</span>${h.h ? tt(`<br>de sol directo, entre las ${hhmm(h.a)} y las ${hhmm(h.b)}`, `<br>of direct sun, between ${hhmm(h.a)} and ${hhmm(h.b)}`) : ''}</p>
+<p class="nota">${tt('Horas por día, el 21 de cada mes', 'Hours per day, on the 21st of each month')}</p>${bar}<p class="nota">${tt(`${MESL[hi][0].toUpperCase() + MESL[hi].slice(1)} es el mes con más sol y ${MESL[lo]} el de menos. Se cuenta el tiempo en que el sol alcanza al menos la mitad del ventanal con cielo despejado. Ya están descontados los edificios vecinos, los cerros y los balcones propios. Faltan los árboles y las nubes.`, `${MESL[hi]} gets the most sun and ${MESL[lo]} the least. This is the time when the sun reaches at least half of the window under a clear sky. Neighbouring buildings, the hills and the building's own balconies are already taken into account. Trees and clouds are not.`)}</p>
+<h3>${tt('Vista', 'View')}</h3><div class="ro"><svg viewBox="-62 -62 124 66" role="img" aria-label="${tt('Rosa de vista', 'View rose')}">${rosa}</svg><p><span class="gr">${v.lib} %</span><br>${tt('del frente está libre: ningún edificio sube más de 3° sobre la altura de los ojos', 'of the front is open: no building rises more than 3° above eye level')}</p></div><ul>${tapa}<li>${cer}</li></ul><p class="nota">${tt('En rojo, por donde se ve lejos. En negro, hasta dónde llega el edificio que tapa.', 'Red is open view. Black ends at the building in the way.')}</p></div>
+<div class="pie"><button class="b" id="aBal" type="button">${tt('Ver el balcón', 'See the balcony')}</button><button class="b rojo" id="aEnt" type="button">${u.tipo === 'A' ? tt('Entrar', 'Walk in') : tt('Interior de muestra', 'Sample interior')}</button></div>`;
+}
+export const htmlSobre = () => EN ? `<h2>What is real</h2><p>The block, the footprints and floors of the buildings around, the 2025 aerial photo, the terrain, the hills and the position of the sun. Sun and view are calculated here for each unit.</p><h2>What is invented</h2><p>The building, its units, status and prices. There is no such project on this site. The fronts of the neighbours are drawn by rules and their height is estimated at 2.8 m per floor. Tree heights are estimated from the width of the crown.</p><h2>Sources</h2><p>Footprints, floors and aerial photo: Cadastre, SDP and IDECA, Bogotá, CC BY 4.0. Terrain: IDECA and Terrain Tiles (AWS). Interior: my own design, with furniture from Amazon Berkeley Objects and Sketchfab authors (boitaloran, Glowbox 3D, eyes360vr, Jonefv, Kaktus), CC BY 4.0, and from Poly Haven, CC0.</p>`
+  : `<h2>Qué es real</h2><p>La manzana, la huella y los pisos de los edificios de alrededor, la foto aérea de 2025, el terreno, los cerros y la posición del sol. El sol y la vista se calculan aquí para cada unidad.</p><h2>Qué es inventado</h2><p>El edificio, sus unidades, los estados y los precios. En ese lote no existe este proyecto. Las fachadas de los vecinos se dibujan con reglas y su altura se estima en 2,8 m por piso. La altura de los árboles se estima con el ancho de la copa.</p><h2>Fuentes</h2><p>Huellas, pisos y foto aérea: Catastro, SDP e IDECA, Bogotá, CC BY 4.0. Terreno: IDECA y Terrain Tiles (AWS). Interior: diseño propio, con muebles de Amazon Berkeley Objects y de autores de Sketchfab (boitaloran, Glowbox 3D, eyes360vr, Jonefv, Kaktus), CC BY 4.0, y de Poly Haven, CC0.</p>`;
