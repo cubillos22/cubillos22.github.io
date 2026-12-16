@@ -21,6 +21,7 @@
 
 - [The flashlight](https://cubillos22.github.io/vivo/linterna.html?lang=en): A school in the dark and five questions that only light can answer. Move the lamp and come in.
 - [What if the levee breaks?](https://cubillos22.github.io/vivo/inundacion.html?lang=en): Break the levee of a real river and see how many hectares end up under water.
+- [How far does the hillside run?](https://cubillos22.github.io/vivo/remocion.html?lang=en): Landslide: let the slope go, change the friction and see which road it covers.
 - [Who loses the sun?](https://cubillos22.github.io/vivo/sol.html?lang=en): Add floors to the school and see which neighbour loses the morning.
 - [A tenth of a degree](https://cubillos22.github.io/vivo/giro.html?lang=en): Turn the building and see when it steps on the neighbour.
 - [How many palm trees do you see?](https://cubillos22.github.io/vivo/palmas.html?lang=en): Count them yourself, then see what the AI counted.
@@ -110,7 +111,7 @@ Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy o
 - [Notebooks that do not fail silently](https://cubillos22.github.io/#notebooks): In the climate notebooks, elevation came in empty with no warning in 14.6% of Colombia rows and 44.6% of Ecuador rows. I switched the reading to pandas and it came in complete.
 
 ### Vibe coding, with checks
-- [This site and its live viewers](https://cubillos22.github.io/#este-sitio): I built it with an AI agent: fifteen own demos that run in the browser (3D clouds, BIM models, maps and games with real data) and the link to the public apps. I tested every link with no session before publishing it.
+- [This site and its live viewers](https://cubillos22.github.io/#este-sitio): I built it with an AI agent: sixteen own demos that run in the browser (3D clouds, BIM models, maps and games with real data) and the link to the public apps. I tested every link with no session before publishing it.
 - [Counting palm trees with AI: it said 14 and it was still wrong](https://cubillos22.github.io/#palmas): On one of my drone photos from Melbourne, an open detector counted the palm trees in less than half a second. At some thresholds it said 14, the right number, but one of its boxes took the whole group and one palm tree was missing. At a threshold of 0.35 it marked 13 of 14 with no extra boxes.
 - [One agent writes, another audits](https://cubillos22.github.io/#dos-agentes): On the Metro twin one agent writes and publishes, and another reviews in read-only mode. The check script passed 119 tests with no failures on 17 November.
 - [An AI assistant connected to GIS, Revit and Blender](https://cubillos22.github.io/#asistente-mcp): I connected an AI assistant to an ArcGIS Enterprise portal, to Revit and to Blender with the MCP protocol. On the portal it finds layers, describes them and queries data with my own permissions; in Revit it counts the elements of a model and cannot change it.
