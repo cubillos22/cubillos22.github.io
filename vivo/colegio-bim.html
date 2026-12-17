@@ -1,6 +1,6 @@
 <!doctype html>
 <html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-K69OMdzMUY2RQzB580Z4OI3Iu7/jvD3SmeA5CL/Juec='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-nRV/BegSm6p1GHhLhkCD1WXDu9RUhZ0BFh+W8WaOmkw='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
 <script src="../assets/guardia.js?v=0bdac4d5"></script>
@@ -187,7 +187,7 @@ async function getBin(url) {
   return out;
 }
 
-const V = "9";
+const V = "10";
 let M, buf;
 try { [M, buf] = await Promise.all([fetch("data/colegio-bim.json?v=" + V).then(r => r.json()), getBin("data/colegio-bim.bin?v=" + V).then(u => u.buffer)]); }
 catch (e) { $("msg").textContent = T.fail; console.error(e); throw e; }

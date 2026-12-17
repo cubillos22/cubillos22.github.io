@@ -25,7 +25,7 @@
 - [Who loses the sun?](https://cubillos22.github.io/vivo/sol.html?lang=en): Add floors to the school and see which neighbour loses the morning.
 - [A tenth of a degree](https://cubillos22.github.io/vivo/giro.html?lang=en): Turn the building and see when it steps on the neighbour.
 - [How many palm trees do you see?](https://cubillos22.github.io/vivo/palmas.html?lang=en): Count them yourself, then see what the AI counted.
-- [A school in BIM, with its city](https://cubillos22.github.io/vivo/colegio-bim.html?lang=en): 18,949 parts. Tap any of them to open its record.
+- [A school in BIM, with its city](https://cubillos22.github.io/vivo/colegio-bim.html?lang=en): 18,958 parts. Tap any of them to open its record.
 - [How long before smoke blocks the way out?](https://cubillos22.github.io/vivo/humo.html?lang=en): Start a fire in a BIM school, close doors and see if you can get out in time.
 - [How much sun does each flat get?](https://cubillos22.github.io/vivo/edificio.html?lang=en): Pick a flat in a sample building, see its sun and its view by floor, and step inside.
 - [A studio flat you can walk through](https://cubillos22.github.io/vivo/apartaestudio.html?lang=en): Open doors, change walls and floors.
