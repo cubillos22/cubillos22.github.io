@@ -10,7 +10,7 @@
 
   function medir() {
     cw = cs[0].offsetWidth; if (!cw) return;
-    R = Math.round(cw / 2 / Math.tan(Math.PI / N) * 1.07); inclina = innerWidth <= 640 ? -10 : -8;
+    R = Math.round(cw / 2 / Math.tan(Math.PI / N) * 1.07); inclina = innerWidth <= 640 ? -6 : -8;
     cs.forEach((c, i) => { c.style.transform = "rotateY(" + (i * PASO).toFixed(3) + "deg) translateZ(" + R + "px)"; });
     // el escenario mide lo que mide el aro: la tarjeta del frente abajo y el fondo del aro arriba, con el punto de fuga en el eje
     const ch = cs[0].offsetHeight, p = innerWidth <= 640 ? 1000 : 1400, s = Math.sin(-inclina * Math.PI / 180), k = Math.cos(inclina * Math.PI / 180);
