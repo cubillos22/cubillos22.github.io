@@ -60,7 +60,7 @@
 
   var sec = d.querySelector("[data-descenso]");
   if (!sec) return;
-  var cv = sec.querySelector("canvas"), c = cv.getContext("2d"), rango = sec.querySelector("input"), medida = sec.querySelector("[data-d-ancho]"), textos = sec.querySelectorAll("[data-d-paso]");
+  var cv = sec.querySelector("canvas"), c = cv.getContext("2d"), rango = sec.querySelector("input"), medida = sec.querySelector("[data-d-ancho]"), uncm = sec.querySelector("[data-d-cm]"), textos = sec.querySelectorAll("[data-d-paso]");
   var quieto = d.documentElement.classList.contains("calm"), im = [], W = 0, H = 0, dpr = 1, p = 0, meta = 0, activo = false, ultimo = -1, net = navigator.connection;
   var chico = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 1300 || (net && net.saveData) ? "-m" : "";
   var rutas = ["assets/img/hero-relieve.webp"].concat([1, 2, 3, 4, 5, 6, 7].map(function (n) { return "assets/img/descenso/" + n + chico + ".webp"; }), [1, 2, 3, 4, 5].map(function (n) { return "assets/img/descenso/r" + n + chico + ".webp"; }));
@@ -81,6 +81,10 @@
     if (n !== ultimo) { textos.forEach(function (x, i) { x.classList.toggle("is-on", i === n); }); ultimo = n; }
     medida.textContent = p < FIN ? metros(V * W / Math.max(W, H)) : "";
     medida.parentElement.classList.toggle("is-off", p >= FIN);
+    if (uncm) {                                                                              // la lección de la escala: un centímetro de esta pantalla, en el terreno
+      var pxcm = 96 / 2.54; try { pxcm = +localStorage.getItem("escala.pxcm") || pxcm; } catch (e) {}   // si ya calibraste la pantalla en la demo «Escala», se usa esa medida
+      uncm.textContent = p < FIN ? "\u2248 " + metros(V / Math.max(W, H) * pxcm) : ""; uncm.parentElement.classList.toggle("is-off", p >= FIN);
+    }
     if (rango && !quieto) rango.value = Math.round(p * 1000);
   }
   function avance() { var r = sec.getBoundingClientRect(), alto = r.height - innerHeight; return alto > 0 ? lim(-r.top / alto) : 0; }

@@ -342,3 +342,5 @@ html.calm .hero-map canvas.live,html.calm .hero-map.live-on .layer{transition:no
  .head h2,.offer h2,.contact h2{font-size:clamp(64px,4.1vw,84px)}.head p{font-size:18px}
  .case-grid{gap:64px 36px}.case h3{font-size:27px}.case-n>span,.case-l{font-size:15px}.hero-proof li>span{font-size:15px}
 }
+/* Portada en teléfono (20-dic): un teléfono no es un escritorio encogido. Primera pantalla = título + relieve en vivo + botones; la presentación baja. */
+@media(max-width:640px){.hero{gap:10px;padding-top:82px}.hero .hero-copy{display:contents}.hero .edition-line{order:0}.hero .hero-kicker{order:1;margin:6px 0 2px}.hero h1{order:2}.hero .hero-map{order:3;min-height:0;height:min(88vw,40svh);margin:0 -12px}.hero .hero-map figcaption>span[lang]{display:none}.hero .hero-map figcaption>.cap-live{display:inline}.hero .hero-map .layer{inset:0 0 62px}.hero .ctas{order:4;margin-top:2px;flex-direction:row;flex-wrap:wrap;gap:8px}.hero .ctas .btn{flex:1 1 auto;justify-content:center;text-align:center}.hero .ctas .btn.solid{flex-basis:100%}.hero .lead{order:5;margin-top:14px}.hero .hero-proof{order:6}.hero .hero-word{font-size:21vw}}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
+<script src="../assets/guardia.js?v=0bdac4d5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cuánto mide un centímetro? · Miguel Cubillos</title>
+<link rel="canonical" href="https://cubillos22.github.io/vivo/escala.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="lab.css?v=1">
+<style>
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas#c.mueve{cursor:grabbing}
+.arriba{position:fixed;left:var(--m);top:calc(var(--m)*.8);pointer-events:none;max-width:min(92vw,40em)}.arriba a{pointer-events:auto}
+.arriba::before,.abajo::before{content:"";position:absolute;z-index:-1;pointer-events:none}
+.arriba::before{inset:-60px -100vw -40px;background:linear-gradient(rgba(11,11,11,.88) 55%,transparent)}
+.abajo{position:fixed;left:var(--m);right:var(--m);bottom:calc(var(--m)*.8)}
+.abajo::before{inset:-50px -100vw -80px;background:linear-gradient(transparent,rgba(11,11,11,.92) 40%)}
+.num{font-size:clamp(4.2rem,11vw,12rem)}
+.txt{text-shadow:0 0 12px #0b0b0b,0 0 4px #0b0b0b;max-width:27em}.txt b{font-weight:700}
+.escalas{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:8px;margin-top:0}
+.escalas .b{font-variant-numeric:tabular-nums;padding:.45em .8em}
+.lim{max-width:none}
+#cal{position:fixed;inset:0;z-index:5;background:#0b0b0b;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(var(--m)*.8) var(--m)}
+#cal h2{margin:.5em 0 .2em;font:italic 700 clamp(1.3rem,2.3vw,2.2rem)/1.1 var(--f)}
+#cal .zona{position:relative}
+#tarjeta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:3px solid var(--red);background:rgba(226,35,26,.1);display:grid;place-items:center;font:italic 800 1.1rem/1 var(--f);touch-action:none}
+#tarjeta::before,#tarjeta::after{content:"";position:absolute;background:var(--red)}
+#calv{margin:0;font-variant-numeric:tabular-nums;font-size:.9rem;color:#a8a8a8}
+.paso{display:flex;gap:8px;align-items:center}.paso input{flex:1}.paso .b{min-width:50px;padding:0;font-size:1.6rem}
+@media(max-width:700px){.b{min-height:44px;font-size:.94rem;padding:.35em .7em}.escalas{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.escalas .b{padding:.3em .1em;font-size:.88rem}#fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#fila .b{padding:.3em .2em}.lim{font-size:.72rem}.num{font-size:4.2rem}.fila{gap:6px}.txt{font-size:.9rem;max-width:88vw}h1{font-size:1.25rem}.paso .b{min-width:44px}}
+</style>
+</head><body>
+<canvas id="c" aria-label="Ortofoto de Bogotá alrededor de la estación Calle 72 del Metro, con una regla roja"></canvas>
+<div class="arriba"><a class="caja" id="caja" href="../index.html#laboratorio" target="_top">Cubillos</a><h1 id="h"></h1><b class="num" id="n"></b><p class="txt" id="t" role="status"></p></div>
+<div class="abajo" id="abajo">
+ <div class="escalas" id="esc"></div>
+ <div class="fila" id="fila"></div>
+ <p class="lim" id="lim"></p>
+</div>
+<div id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="calh">
+ <div><h2 id="calh"></h2><p class="txt" id="calt"></p></div>
+ <div class="zona" id="calz"><div id="tarjeta"><span id="tarjl"></span></div></div>
+ <div><div class="paso"><button class="b s" type="button" id="menos">−</button><input id="calr" type="range" min="15" max="120" step=".05" value="37.8"><button class="b s" type="button" id="mas">+</button></div><p id="calv"></p><div class="fila" id="calf"></div></div>
+</div>
+<script type="module" src="escala.js?v=1"></script>
+</body></html>

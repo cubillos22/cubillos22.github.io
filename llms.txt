@@ -25,6 +25,8 @@
 - [Who loses the sun?](https://cubillos22.github.io/vivo/sol.html?lang=en): Add floors to the school and see which neighbour loses the morning.
 - [A tenth of a degree](https://cubillos22.github.io/vivo/giro.html?lang=en): Turn the building and see when it steps on the neighbour.
 - [How many palm trees do you see?](https://cubillos22.github.io/vivo/palmas.html?lang=en): Count them yourself, then see what the AI counted.
+- [Hover over any lot](https://cubillos22.github.io/vivo/lotes.html?lang=en): The camera comes down like a drone over 127 cadastre lots. Pick one: real area, floors and distance to the project.
+- [How long is one centimetre?](https://cubillos22.github.io/vivo/escala.html?lang=en): Bogotá at true scale on your screen, with a ruler. Zoom in and see why 1:25,000 stops being true.
 - [A school in BIM, with its city](https://cubillos22.github.io/vivo/colegio-bim.html?lang=en): 18,958 parts. Tap any of them to open its record.
 - [How long before smoke blocks the way out?](https://cubillos22.github.io/vivo/humo.html?lang=en): Start a fire in a BIM school, close doors and see if you can get out in time.
 - [How much sun does each flat get?](https://cubillos22.github.io/vivo/edificio.html?lang=en): Pick a flat in a sample building, see its sun and its view by floor, and step inside.
@@ -40,7 +42,7 @@
 
 ## For real estate developers and builders
 
-- Before construction: Show the project on its real site. The plot, the neighbours with their cadastre height, the streets, the parks and the sun on each facade, in a viewer that opens in the browser and on a phone in the sales room. Deliverables: Web 3D viewer with the city around it, Furnished 3D interior, by style, Sun and shadows by date and time.
+- Before construction: Show the project on its real site. The plot, the neighbours with their cadastre height, the streets, the parks and the sun on each facade, in a viewer that opens in the browser and on a phone in the sales room. Deliverables: Web 3D viewer with the city around it, Furnished 3D interior, by style, Sun and shadows by date and time, Neighbouring lots with cadastre area and height.
 - During construction: From BIM or CAD to data you can query. Every wall, door, device and network run with its own unique ID, placed by floor. It helps you count, search and coordinate without opening Revit, and document the site with a drone. Deliverables: Model with a unique ID per part, Clean, checked IFC, Floor layers for ArcGIS, Drone orthophoto at centimetre level.
 - After handover: A building the facility manager can query. Rooms with their name and use, walking and wheelchair routes from the entrance, an inventory of furniture and equipment, occupancy by hour and sensors ready for real-time data. Deliverables: Indoor map with accessible routes, Inventory dashboard, Occupancy dashboard, Sensors (IoT) with their ID.
 - Try it: public app of a school taken from BIM to GIS (https://arcgis.esri.co/portal/apps/instant/portfolio/index.html?appid=dbd90ea902e34a318dfe1a590b117faf). Training exercise: occupancy is simulated; networks and sensors are a design proposal.
@@ -114,7 +116,7 @@ Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy o
 - [Notebooks that do not fail silently](https://cubillos22.github.io/#notebooks): In the climate notebooks, elevation came in empty with no warning in 14.6% of Colombia rows and 44.6% of Ecuador rows. I switched the reading to pandas and it came in complete.
 
 ### Vibe coding, with checks
-- [This site and its live viewers](https://cubillos22.github.io/#este-sitio): I built it with an AI agent: eighteen own demos that run in the browser (3D clouds, BIM models, maps and games with real data) and the link to the public apps. I tested every link with no session before publishing it.
+- [This site and its live viewers](https://cubillos22.github.io/#este-sitio): I built it with an AI agent: twenty own demos that run in the browser (3D clouds, BIM models, maps and games with real data) and the link to the public apps. I tested every link with no session before publishing it.
 - [Counting palm trees with AI: it said 14 and it was still wrong](https://cubillos22.github.io/#palmas): On one of my drone photos from Melbourne, an open detector counted the palm trees in less than half a second. At some thresholds it said 14, the right number, but one of its boxes took the whole group and one palm tree was missing. At a threshold of 0.35 it marked 13 of 14 with no extra boxes.
 - [One agent writes, another audits](https://cubillos22.github.io/#dos-agentes): On the Metro twin one agent writes and publishes, and another reviews in read-only mode. The check script passed 119 tests with no failures on 17 November.
 - [An AI assistant connected to GIS, Revit and Blender](https://cubillos22.github.io/#asistente-mcp): I connected an AI assistant to an ArcGIS Enterprise portal, to Revit and to Blender with the MCP protocol. On the portal it finds layers, describes them and queries data with my own permissions; in Revit it counts the elements of a model and cannot change it.
