@@ -1,0 +1,22 @@
+/* Inmobiliarias: la vista se queda fija mientras se leen las tres etapas y cambia con cada una (assets/etapas.js).
+   En teléfono no hay vista fija: cada tarjeta lleva su imagen arriba. */
+.etapa-img{display:none}
+.etapas-vista{display:none;margin:0}
+@media(min-width:901px){
+ .etapas{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);align-items:start}
+ .etapas-vista{display:block;position:sticky;top:96px;height:min(calc(100vh - 150px),640px);overflow:hidden;border:2px solid var(--line);background:#0b0b0b}
+ .etapas-vista img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.045);transition:opacity .7s var(--out),transform 1.4s var(--out)}
+ .etapas-vista img.is-on{opacity:1;transform:none}
+ .etapas-vista figcaption{position:absolute;left:0;bottom:0;max-width:calc(100% - 24px);display:grid;background:rgba(10,10,10,.84);color:#fff;font-size:14px;line-height:1.35}
+ .etapas-vista figcaption>span{grid-area:1/1;padding:10px 14px;opacity:0;transition:opacity .35s}
+ .etapas-vista figcaption>span.is-on{opacity:1}
+ .etapas-vista figcaption b{color:var(--red);font:italic 900 15px var(--display)}
+ .etapas .sector-grid{grid-template-columns:minmax(0,1fr);border:0}
+ .etapas .etapa{border-left:0;border-top:2px solid var(--line);min-height:min(64vh,580px);padding:30px 0 40px}
+ .etapas .etapa:first-child{border-top:0;padding-top:4px}
+ html.js .etapas .etapa{opacity:.5;transition:opacity .45s}
+ html.js .etapas .etapa.is-on{opacity:1}
+ html.calm .etapas-vista img,html.calm .etapas-vista figcaption>span,html.calm .etapas .etapa{transition:none;transform:none}
+}
+@media(max-width:900px){.etapa-img{display:block;align-self:stretch;width:auto;max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-24px -22px 18px}}
+@media(max-width:640px){.etapa-img{margin:-20px -16px 16px}}

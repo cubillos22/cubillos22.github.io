@@ -1,0 +1,15 @@
+/* Botón de contacto de las demos abiertas en su propia pestaña (assets/demo.js) */
+.demo-cta{position:fixed;z-index:2147483000;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;align-items:stretch;min-height:44px;
+  font:500 14px/1.1 "Archivo",system-ui,sans-serif;color:#fff;text-decoration:none;background:rgba(12,12,12,.86);border:1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.demo-cta span{display:flex;align-items:center;padding:0 14px}
+.demo-cta b{display:flex;align-items:center;padding:0 16px;background:#E2231A;font:italic 800 15px/1 "Jost",system-ui,sans-serif;letter-spacing:-.01em}
+.demo-cta:hover b,.demo-cta:focus-visible b{background:#fff;color:#000}
+.demo-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.demo-cta.baja{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:640px){.demo-cta.baja{top:max(72px,env(safe-area-inset-top));bottom:auto}}
+.demo-cta.izq{right:max(58px,env(safe-area-inset-right))}
+.demo-cta.abajo{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:640px){.demo-cta span{display:none}}
+@media print{.demo-cta{display:none}}
+html.ajena .demo-cta{display:none}
