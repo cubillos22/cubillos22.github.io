@@ -49,6 +49,10 @@
 
 Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy or republish the content of this site without written permission.
 
+## One lot, three offices
+
+- [Un predio, tres oficinas](https://cubillos22.github.io/catastro.html): what to do in Colombia when the deed, the cadastre and the land registry disagree, or when the owner has died. Tool to compare areas, deadline calculator and a letter to copy. In Spanish, with an English summary.
+
 ## Services
 
 - BIM to indoor maps with routes: Revit or CAD models to floor-aware maps, walking and accessible network, 2D/3D viewer. Deliverable: services, viewer and documented network.
@@ -135,6 +139,7 @@ Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy o
 - [Talk at an international strategic intelligence conference](https://cubillos22.github.io/#congreso): I presented the use of GIS for analysis at the 6th International Strategic Intelligence Conference.
 
 ### Valuation and cadastre
+- [One lot, three offices](https://cubillos22.github.io/#catastro): What to do when the deed, the cadastre and the land registry disagree: compare the areas, work out when they must answer and copy a letter. The page is in Spanish, with a summary in English.
 - [Degree project: an automated assessment system to certify appraisers](https://cubillos22.github.io/#tesis): My degree project in Cadastral and Geodetic Engineering, done as an internship at the Registro Nacional de Avaluadores, with Gerardo Andrés Patiño Montoya and supervised by Edwin Robert Pérez Carvajal. The certification exam was scored by hand, and we moved it to Moodle with automated scoring.
 - [Valuation reports for land restitution and credit](https://cubillos22.github.io/#lonja): As a valuation analyst I prepared reports for land restitution and for mortgage feasibility.
 - [Parcel surveys in the field and the office](https://cubillos22.github.io/#predial): Field work and office clean-up, valuation databases, and physical and geo-economic homogeneous zones.

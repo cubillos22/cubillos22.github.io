@@ -1,6 +1,6 @@
 <!doctype html>
 <html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-DUxGfiVpuaeGfRm8IdcjxBf79xpLOxjFpaduwiKd8iY='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-+FPAxg+qGoUF3z6L8JqJoiUKh6ZtSOZe2g3hUy0Z9AE='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
 <script src="../assets/guardia.js?v=0bdac4d5"></script>
@@ -665,7 +665,7 @@ vec2 bUV(vec3 a0, vec3 a1) { return vec2(dot(a0.xy, vWP.xz) + a0.z, dot(a1.xy, v
   barrio(S, sitio, mat(false));
   // (9-dic) la ciudad hasta 800 m al ritmo de mi visor de edificios: edificios lejanos con fachada en textura, calzadas y andenes entre las
   // manzanas de Catastro, parques, árboles, carros, postes y tanques (colegio-ciudad.js + data/colegio-ciudad.json, de s17e_ciudad.py)
-  const VC = "1";
+  const VC = "2";
   fetch("data/colegio-ciudad.json?v=" + VC).then(r => r.ok ? r.json() : null).then(async Cd => {
     if (!Cd) return;
     const m = await import("./colegio-ciudad.js?v=" + VC);

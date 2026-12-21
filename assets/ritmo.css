@@ -338,3 +338,13 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
  .cinta-n{order:2;align-self:center;white-space:nowrap}.cinta-t{order:1}.cinta-b{order:3}
 }
 @media(min-width:1101px){.hero{min-height:min(100svh,1020px);align-content:center}}
+/* entrada a una página propia (catastro.html), antes del archivo: una fila de tinta con su imagen */
+.aparte-w{padding-top:clamp(56px,9vh,110px)}
+.aparte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(22px,3vw,44px) 0;border-block:1px solid var(--ink);color:var(--ink);text-decoration:none}
+.aparte .ap-t{display:grid;gap:14px;justify-items:start}
+.aparte small{font:500 15px/1.2 var(--sans)}
+.aparte b{font:800 clamp(36px,4.6vw,78px)/.98 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.aparte .ap-t>span{max-width:46ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
+.aparte i{font:600 16px/1 var(--display);padding-bottom:5px;border-bottom:2px solid var(--red)}
+.aparte img{display:block;width:100%;height:auto;aspect-ratio:1200/760;object-fit:cover}
+@media(max-width:760px){.aparte{grid-template-columns:minmax(0,1fr);gap:20px}.aparte img{order:-1}}

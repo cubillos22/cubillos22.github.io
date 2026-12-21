@@ -159,13 +159,14 @@ float cN(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   const conFoto = (m, modo) => {
     if (!fotos) return m;
     m.onBeforeCompile = sh => {
-      Object.assign(sh.uniforms, { uF1: fotos.uF1, uA1: fotos.uA1, uF2: fotos.uF2, uA2: fotos.uA2, uHay2: fotos.uHay2, uMed: fotos.uMed, uPasto: { value: texPasto } });
+      Object.assign(sh.uniforms, { uF1: fotos.uF1, uA1: fotos.uA1, uF2: fotos.uF2, uA2: fotos.uA2, uHay2: fotos.uHay2, uMed: fotos.uMed, uMk: fotos.uMk, uAM: fotos.uAM, uPasto: { value: texPasto } });
       sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vFW;")
         .replace("#include <project_vertex>", "#include <project_vertex>\nvFW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
       sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-uniform sampler2D uF1; uniform sampler2D uF2; uniform sampler2D uPasto; uniform vec3 uA1[2]; uniform vec3 uA2[2]; uniform float uHay2; uniform vec3 uMed; varying vec3 vFW;
+uniform sampler2D uF1; uniform sampler2D uF2; uniform sampler2D uPasto; uniform vec3 uA1[2]; uniform vec3 uA2[2]; uniform float uHay2; uniform vec3 uMed; uniform sampler2D uMk; uniform vec3 uAM[2]; varying vec3 vFW;
 vec2 fUV(vec3 a0, vec3 a1) { return vec2(dot(a0.xy, vFW.xz) + a0.z, dot(a1.xy, vFW.xz) + a1.z); }`)
         .replace("#include <map_fragment>", `#include <map_fragment>
+ { vec2 um = fUV(uAM[0], uAM[1]); if (um.x > 0. && um.x < 1. && um.y > 0. && um.y < 1. && texture2D(uMk, um).r > .5) discard; }   // dentro del predio manda el modelo: ningún parque ni andén del mapa entra a la cancha
  { vec2 u1 = fUV(uA1[0], uA1[1]); vec2 d1 = min(u1, 1. - u1); float k1 = smoothstep(0., .05, min(d1.x, d1.y));
    vec3 lej = uMed;
    if (uHay2 > .5) { vec2 u2 = fUV(uA2[0], uA2[1]); vec2 d2 = min(u2, 1. - u2); lej = mix(uMed, texture2D(uF2, clamp(u2, 0., 1.)).rgb, smoothstep(0., .06, min(d2.x, d2.y))); }
