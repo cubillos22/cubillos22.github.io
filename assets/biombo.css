@@ -1,0 +1,27 @@
+/* Seis casos como un biombo que se dobla (assets/biombo.js): la tarjeta del frente plana, las vecinas dobladas hacia atrás.
+   Sin JavaScript, al imprimir o con el filtro dejando una sola, queda la rejilla de siempre. */
+.biombo.is-on{position:relative;overflow-x:clip;overflow-y:visible;padding-bottom:6px}
+.biombo.is-on .case-grid{display:block;position:relative;perspective:1700px;perspective-origin:50% 40%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.biombo.is-on .case{position:absolute;top:0;left:50%;width:var(--cw,46%);margin-left:calc(var(--cw,46%) / -2);perspective:none;
+  transition:transform .75s cubic-bezier(.2,.75,.25,1),opacity .5s,filter .5s;will-change:transform;backface-visibility:hidden}
+.biombo.is-on .case.is-out{display:none}
+.biombo.is-on .case:not(.is-frente){cursor:pointer;filter:brightness(.5) saturate(.75)}
+.biombo.is-on .case:not(.is-frente) a{pointer-events:none}
+.biombo.is-on .case.is-lejos{opacity:0;pointer-events:none}
+.biombo.is-on .case.is-frente .shot{box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
+.biombo.is-arrastre .case{transition:none}
+.biombo.is-on .case img,.biombo.is-on .case a{-webkit-user-drag:none}
+.biombo-pie{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px}
+.biombo-pie[hidden]{display:none}
+.biombo-b{width:50px;height:50px;display:grid;place-items:center;flex:none;border:1px solid var(--line);background:none;color:inherit;cursor:pointer;transition:background .2s,color .2s}
+.biombo-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
+.biombo-b:hover{background:var(--ink);color:var(--bg)}
+.biombo-n{min-width:4.2em;text-align:center;font:600 15px var(--display);font-variant-numeric:tabular-nums;color:var(--muted)}
+.biombo-n b{color:var(--red);font:italic 900 22px var(--display)}
+.biombo-dots{display:flex;gap:2px}
+.biombo-dots button{width:30px;height:44px;display:grid;place-items:center;border:0;background:none;cursor:pointer;padding:0}
+.biombo-dots button::before{content:"";width:18px;height:4px;background:var(--soft);transition:background .25s,width .25s}
+.biombo-dots button[aria-current="true"]::before{width:26px;background:var(--red)}
+html.calm .biombo.is-on .case,html.calm .biombo-dots button::before{transition:none}
+@media(max-width:640px){.biombo-pie{gap:8px}.biombo-dots button{width:22px}.biombo-dots button::before{width:12px}.biombo-dots button[aria-current="true"]::before{width:18px}}
+@media print{.biombo-pie{display:none}}
