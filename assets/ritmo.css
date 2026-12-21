@@ -348,3 +348,7 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
 .aparte i{font:600 16px/1 var(--display);padding-bottom:5px;border-bottom:2px solid var(--red)}
 .aparte img{display:block;width:100%;height:auto;aspect-ratio:1200/760;object-fit:cover}
 @media(max-width:760px){.aparte{grid-template-columns:minmax(0,1fr);gap:20px}.aparte img{order:-1}}
+/* zonas de toque: las ciudades del álbum medían 20 px de alto; el texto no se mueve, crece solo lo que se puede tocar */
+.personal span>button{position:relative}
+.personal span>button::after{content:"";position:absolute;inset:-7px -3px}
+.biombo-dots button{min-width:24px}

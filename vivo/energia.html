@@ -1,6 +1,6 @@
 <!doctype html>
 <html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-MP/ulowzjum3xpP73TMMrFQoXUkz57ZTH5kRcxWJZ4g=' 'sha256-PHCPIAZzXh1souIKiGx+e+yI7/dN9s8DFjvoBYdpm54=' 'sha256-XPreOdGGHsEAg2jU/y7YwFwGz+N1NNhCnM0x86Coec8='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-MQEO4vR0AxovHqInn52LPN7Kl/vf/kBVUO75Kd+4Hl4=' 'sha256-PHCPIAZzXh1souIKiGx+e+yI7/dN9s8DFjvoBYdpm54=' 'sha256-XPreOdGGHsEAg2jU/y7YwFwGz+N1NNhCnM0x86Coec8='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
 <script src="../assets/guardia.js?v=0bdac4d5"></script>
@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="../assets/demo.css?v=441e6e6f">
 <script src="../assets/demo.js?v=38643244" data-cta="abajo"></script>
 <!-- /compartir -->
+<script src="../assets/traduce.js?v=e7fefb64" data-dic="../assets/en/energia.json?v=5b742337"></script>
+<style>.trad body{visibility:hidden}</style>
 <link rel="canonical" href="https://cubillos22.github.io/vivo/energia.html">
 <meta name="description" content="Demo interactiva: seguimiento de suministro fábrica → obra, inventario LiDAR de un corredor eléctrico e inspecciones de campo en un solo mapa.">
 <meta name="robots" content="noindex">
@@ -54,6 +56,7 @@ h2{font:italic 800 clamp(1.6rem,3.6vw,2.6rem)/1.02 var(--serif);text-transform:u
 .side{border-left:1px solid var(--line);padding:16px;overflow:auto;max-height:640px}
 .side h3{font:italic 800 1.05rem var(--serif);text-transform:uppercase;margin:0 0 8px}
 .ctl{margin:0 0 14px}.ctl label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--hint);margin-bottom:4px}
+.ctl-n{display:block;font-size:.78rem;color:#cfcfcf;margin-top:4px}
 .ctl label output{color:#fff;font-weight:600}
 input[type=range]{width:100%;accent-color:var(--terra)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
@@ -188,7 +191,7 @@ footer p{max-width:90ch}
 <section class="hero"><div class="wrap">
  <p class="kick"><b>Energía e infraestructura</b> · aseguramiento de suministro · demo interactiva</p>
  <h1>De la fábrica a la torre, en un mapa</h1>
- <p class="lead">Inspecciones en fábrica, despachos y estado de cada activo en obra, en un solo lugar y conectados por la ubicación: así se ve de un vistazo qué va a tiempo, dónde está cada cosa y qué hay que revisar en campo. Todo se puede tocar: mueva la fecha de corte, cambie la flecha del cable, registre una inspección.</p>
+ <p class="lead">Inspecciones en fábrica, despachos y estado de cada activo en obra, en un solo lugar y conectados por la ubicación: así se ve de un vistazo qué va a tiempo, dónde está cada cosa y qué hay que revisar en campo. Todo se puede tocar: mueva la fecha de corte, caliente el cable, registre una inspección.</p>
  <div class="stats" id="hstats"></div>
  <p class="howto">Cómo leerla: el bloque 1 sigue los paquetes de compra; el 2 es un corredor eléctrico real de 230 kV procesado desde LiDAR público; el 3 cierra el ciclo con un formulario de campo. Después vienen las aplicaciones de la geografía en la cadena de suministro, las mejoras posibles y cómo arrancar un piloto.</p>
 </div></section>
@@ -216,7 +219,7 @@ footer p{max-width:90ch}
 <section class="blk" id="corredor"><div class="wrap">
  <p class="num">02 / Activos en obra</p>
  <h2>Un corredor de 230 kV, medido desde el aire</h2>
- <p class="sub">Nube LiDAR pública de 14,8 millones de puntos sobre una línea real de 230 kV en las montañas de Colorado (EE. UU.). La nube no traía clasificados ni la vegetación ni los cables: las <b>estructuras se detectaron por su geometría</b> y la <b>curva del cable se calculó</b> con los 10 únicos puntos que cayeron en él. Mueva la flecha, el umbral de seguridad y el crecimiento de los árboles para ver qué tramos entran en alerta.</p>
+ <p class="sub">Nube LiDAR pública de 14,8 millones de puntos sobre una línea real de 230 kV en las montañas de Colorado (EE. UU.). La nube no traía clasificados ni la vegetación ni los cables: las <b>estructuras se detectaron por su geometría</b> y la <b>curva del cable se calculó</b> con los 10 únicos puntos que cayeron en él. Con más corriente o más sol, el cable se calienta, se alarga y baja. Mueva la temperatura, el umbral de seguridad y el crecimiento de los árboles para ver qué tramos entran en alerta.</p>
  <div class="tb" id="tablero" aria-label="Tablero del corredor">
   <div class="tb-f"><span class="tb-l">Tramo</span><div class="chips" id="tbVano" role="group" aria-label="Filtrar por vano"></div>
    <span class="tb-l">Distancia exigida</span><div class="chips" id="tbUm" role="group" aria-label="Distancia exigida"></div></div>
@@ -226,14 +229,14 @@ footer p{max-width:90ch}
  <div class="app">
   <div class="map" id="m2" aria-label="Mapa del corredor eléctrico"></div>
   <div class="side">
-   <div class="ctl"><label>Flecha del cable (100 % = la del día del vuelo) <output id="o_f"></output></label><input type="range" id="flecha" min="70" max="150" step="5" value="100"></div>
+   <div class="ctl"><label for="temp">Cable más caliente que el día del vuelo <output id="o_f"></output></label><input type="range" id="temp" min="0" max="60" step="5" value="0"><small class="ctl-n" id="o_fx"></small></div>
    <div class="ctl"><label>Distancia mínima exigida <output id="o_u"></output></label><input type="range" id="umbral" min="1" max="15" step="0.5" value="5"></div>
    <div class="ctl"><label>Crecimiento de la vegetación <output id="o_g"></output></label><input type="range" id="crec" min="0" max="1.5" step="0.1" value="0.5"></div>
    <div class="ctl"><label>Horizonte <output id="o_y"></output></label><input type="range" id="anos" min="0" max="10" step="1" value="0"></div>
    <div class="kpis" id="k2"></div>
    <h3>Vanos</h3>
    <table id="tv"></table>
-   <p class="note">Umbrales de ejemplo: los reales los fija la norma del proyecto (RETIE en Colombia; NERC FAC-003 / NESC en EE. UU.) según la tensión. El navegador usa un modelo simplificado del conductor (con la flecha del vuelo da lo mismo que el cálculo completo en Python: 6,63 m). No es un dictamen de cumplimiento.</p>
+   <p class="note">Umbrales de ejemplo: los reales los fija la norma del proyecto (RETIE en Colombia; NERC FAC-003 / NESC en EE. UU.) según la tensión. El navegador usa un modelo simplificado del conductor (con el cable como estaba el día del vuelo da lo mismo que el cálculo completo en Python: 6,63 m). La temperatura solo cuenta la dilatación del cable, 19,3 millonésimas por grado; no resta lo que se encoge al perder tensión, así que exagera un poco la caída. No incluye viento. No es un dictamen de cumplimiento.</p>
   </div>
  </div>
  <div class="under">
@@ -281,7 +284,7 @@ footer p{max-width:90ch}
   <div class="f">Perfilería y pernos<div class="seg" data-k="per"></div></div>
   <div class="f">Cadenas de aisladores<div class="seg" data-k="ais"></div></div>
   <div class="f">Puesta a tierra<div class="seg" data-k="pat"></div></div>
-  <div class="f">Prioridad<select id="f_pri"><option>Baja</option><option selected>Media</option><option>Alta</option><option>Crítica</option></select></div>
+  <div class="f">Prioridad<select id="f_pri"><option value="Baja">Baja</option><option value="Media" selected>Media</option><option value="Alta">Alta</option><option value="Crítica">Crítica</option></select></div>
   <div class="f">Foto (solo vista previa, no se sube)<input type="file" id="f_foto" accept="image/*"></div>
   <div class="f full">Observaciones<textarea id="f_obs" rows="2" maxlength="300"></textarea></div>
   <div class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
@@ -337,7 +340,7 @@ footer p{max-width:90ch}
 </main>
 
 <footer><div class="wrap">
- <p><b style="color:#fff">Fuentes y límites.</b> Nube LiDAR: USGS 3DEP, proyecto CO_ArapahoRooseveltPikeNF_D23, tesela 48404347 (dominio público). Eje de la línea: OpenStreetMap (© colaboradores, ODbL). Mapas base: USGS The National Map (imagen aérea, dominio público) y OpenStreetMap. El conductor está modelado (parábola entre estructuras, flecha paramétrica) porque la nube casi no registra los cables; las distancias son de ejemplo y no certifican cumplimiento normativo. Los datos de suministro, inspectores y estados de inspección son <b>ficticios</b>, creados para mostrar el flujo.</p>
+ <p><b style="color:#fff">Fuentes y límites.</b> Nube LiDAR: USGS 3DEP, proyecto CO_ArapahoRooseveltPikeNF_D23, tesela 48404347 (dominio público). Eje de la línea: OpenStreetMap (© colaboradores, ODbL). Mapas base: USGS The National Map (imagen aérea, dominio público) y OpenStreetMap. El conductor está modelado (parábola entre estructuras, ajustada a sus 10 retornos y a la temperatura que usted elija) porque la nube casi no registra los cables; las distancias son de ejemplo y no certifican cumplimiento normativo. Los datos de suministro, inspectores y estados de inspección son <b>ficticios</b>, creados para mostrar el flujo.</p>
  <p>Miguel Cubillos · Ingeniero catastral y geodesta · Bogotá, Colombia</p>
 </div></footer>
 
@@ -436,18 +439,18 @@ function corredor(D) {
   const CAB = [[-.4, "h_fases"], [0, "h_fases"], [.4, "h_fases"], [-.3, "altura"], [.3, "altura"]];
   const cab = (a, b, k, f, u) => {          // posición del cable k del vano a-b en la fracción u
     const [fr, h] = CAB[k], Ls = b.s - a.s;
-    if (k < 3) {                             // fases: pasan por los amarres medidos y los 10 retornos (D.cable); f = 1 es la flecha del vuelo
-      const i = E.indexOf(a), p = D.cable.f[i][k], q = D.cable.f[i + 1][k], c = f * D.cable.C[i][k] * Ls;
+    if (k < 3) {                             // fases: pasan por los amarres medidos y los 10 retornos (D.cable); f = 0 es el día del vuelo. Al calentarse: c² + 6·alfa·dT / vano regulador²
+      const i = E.indexOf(a), p = D.cable.f[i][k], q = D.cable.f[i + 1][k], c = Math.sqrt(D.cable.C[i][k] ** 2 + f) * Ls;
       return {t: p[0] + u * (q[0] - p[0]), z: p[1] + u * (q[1] - p[1]) - c * Ls * u * (1 - u), s: a.s + u * Ls, m: (q[1] - p[1]) / Ls - c * (1 - 2 * u)};
     }
-    f *= .03;                                // guardas: sin retornos, flecha supuesta de 3 %
+    f = .03;                                 // guardas: sin retornos, flecha supuesta de 3 %; no llevan corriente, no se calientan
     return {t: a.t + fr * a.ancho + u * ((b.t + fr * b.ancho) - (a.t + fr * a.ancho)),
             z: a.zg + a[h] - .5 + u * ((b.zg + b[h]) - (a.zg + a[h])) - 4 * f * Ls * u * (1 - u), s: a.s + u * Ls, m: 0};
   };
   const cv = $("perf"), ctx = cv.getContext("2d");
   function calc() {
-    const f = $("flecha").value / 100, um = +$("umbral").value, g = +$("crec").value * +$("anos").value;
-    $("o_f").textContent = nf(f * 100) + " %"; $("o_u").textContent = nf(um) + " m"; $("o_g").textContent = nf(+$("crec").value) + " m/año"; $("o_y").textContent = $("anos").value + " años";
+    const dT = +$("temp").value, f = 6 * D.cable.alfa * dT / D.cable.sr2, um = +$("umbral").value, g = +$("crec").value * +$("anos").value;
+    $("o_f").textContent = dT ? "+" + dT + " °C" : "igual"; { const fl = D.cable.C.map((c, i) => { const L = E[i + 1].s - E[i].s; return [Math.max(...c) * L * L / 4, Math.sqrt(Math.max(...c) ** 2 + f) * L * L / 4, i]; }).sort((a, b) => b[1] - a[1])[0]; $("o_fx").textContent = `El vano más largo (${E[fl[2]].id}–${E[fl[2] + 1].id}) cuelga ${nf(fl[1])}\u00a0m` + (dT ? `; el día del vuelo, ${nf(fl[0])}\u00a0m` : ""); } $("o_u").textContent = nf(um) + " m"; $("o_g").textContent = nf(+$("crec").value) + " m/año"; $("o_y").textContent = $("anos").value + " años";
     const out = [], vano = E.slice(0, -1).map(() => ({min: Infinity, n: 0}));
     for (const [s, t, z, h] of V) {
       let i = -1; for (let k = 0; k < E.length - 1; k++) if (s >= E[k].s && s <= E[k + 1].s) { i = k; break; }
@@ -536,7 +539,7 @@ function corredor(D) {
     for (let i = 0; i < E.length - 1; i++) { ctx.beginPath(); for (let u = 0; u <= 1.0001; u += .02) { const c = cab(E[i], E[i + 1], 1, R.f, u); u ? ctx.lineTo(X(c.s), Y(c.z)) : ctx.moveTo(X(c.s), Y(c.z)); } ctx.strokeStyle = C.cab; ctx.lineWidth = 1.8; ctx.stroke(); }
     E.forEach(e => { ctx.strokeStyle = "#ff7a1a"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(X(e.s), Y(e.zg)); ctx.lineTo(X(e.s), Y(e.zg + e.altura)); ctx.stroke(); ctx.fillStyle = "#fff"; ctx.fillText(e.id, X(e.s) - 6, Y(e.zg + e.altura) - 5); });
   }
-  ["flecha", "umbral", "crec", "anos"].forEach(id => $(id).oninput = render);
+  ["temp", "umbral", "crec", "anos"].forEach(id => $(id).oninput = render);
   window.addEventListener("resize", () => perfil(calc()));
   render();
 }
@@ -549,8 +552,8 @@ function inspeccion(D) {
   $("f_id").innerHTML = D.estructuras.map(e => `<option>${e.id}</option>`).join("");
   const val = {};
   document.querySelectorAll(".seg").forEach(sg => { val[sg.dataset.k] = "Bueno";
-    sg.innerHTML = OPC.map(o => `<button type="button" aria-pressed="${o === "Bueno"}">${o}</button>`).join("");
-    sg.querySelectorAll("button").forEach(b => b.onclick = () => { val[sg.dataset.k] = b.textContent; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }); });
+    sg.innerHTML = OPC.map(o => `<button type="button" data-v="${o}" aria-pressed="${o === "Bueno"}">${o}</button>`).join("");
+    sg.querySelectorAll("button").forEach(b => b.onclick = () => { val[sg.dataset.k] = b.dataset.v; sg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }); });
   let foto = null;
   $("f_foto").onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { foto = r.result; }; r.readAsDataURL(f); };
   function pinta() {

@@ -15,7 +15,7 @@
 - [M7.4 earthquake: a damage database you can check, in 24 hours](https://cubillos22.github.io/#sismo): 83 checked sources: every point enters the map with three or more. Limit: It does not replace the official damage assessment.
 - [Live buses from the city open feed](https://cubillos22.github.io/#buses): 30 s between updates, with heading and speed calculated because the feed sends them empty. Limit: Positions arrive 75 to 100 seconds late, and the task has been paused since 13 November.
 - [Bringing climate data to local scale](https://cubillos22.github.io/#downscaling): 585 stations in Colombia and 50 in Ecuador, 1991–2020, in a workflow anyone can run again. Limit: Ecuador has only 50 stations, and the islands were left out.
-- [A 230 kV corridor read from public LiDAR](https://cubillos22.github.io/#energia-demo): 14.8 M points: 5 structures detected and 4 spans with adjustable sag and clearance. Limit: Only 10 points hit the wires; the curve was fitted to them.
+- [A 230 kV corridor read from public LiDAR](https://cubillos22.github.io/#energia-demo): 14.8 M points: 5 structures, 4 spans and a wire that drops when you heat it. Limit: Only 10 points hit the wires; the curve was fitted to them.
 
 ## Laboratory: demos that run in the browser
 
@@ -38,7 +38,7 @@
 - [A park at 1.7 cm per pixel](https://cubillos22.github.io/vivo/melbourne.html?lang=en): Slide the curtain between the photo and the relief.
 - [M7.4 earthquake, point by point](https://cubillos22.github.io/vivo/sismo.html?lang=en): Every point with three or more sources, read live.
 - [El Niño at local scale](https://cubillos22.github.io/vivo/nino.html?lang=en): Four maps from the same analysis.
-- [A 230 kV line and the nearest tree](https://cubillos22.github.io/vivo/energia.html?lang=en): Of 14.8 million points, only 10 hit the cable. Lower the cable and see what gets too close.
+- [A 230 kV line and the nearest tree](https://cubillos22.github.io/vivo/energia.html?lang=en): Of 14.8 million points, only 10 hit the cable. Heat it up and see how far it drops and what gets close.
 
 ## For real estate developers and builders
 
@@ -145,7 +145,7 @@ Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy o
 - [Parcel surveys in the field and the office](https://cubillos22.github.io/#predial): Field work and office clean-up, valuation databases, and physical and geo-economic homogeneous zones.
 
 ### Energy and supply
-- [From the factory to the tower, on one map](https://cubillos22.github.io/#energia-demo): A demo you can play with: a supply board with a cut-off date and delay simulation, a real 230 kV corridor processed from public LiDAR with adjustable sag and clearance, and an inspection form that sends the data back to the map.
+- [From the factory to the tower, on one map](https://cubillos22.github.io/#energia-demo): A demo you can play with: a supply board with a cut-off date and delay simulation, a real 230 kV corridor processed from public LiDAR where you heat the wire and see how far it drops, and an inspection form that sends the data back to the map.
 
 ## Contact
 

@@ -62,7 +62,7 @@
   if (!sec) return;
   var cv = sec.querySelector("canvas"), c = cv.getContext("2d"), rango = sec.querySelector("input"), medida = sec.querySelector("[data-d-ancho]"), uncm = sec.querySelector("[data-d-cm]"), textos = sec.querySelectorAll("[data-d-paso]");
   var quieto = d.documentElement.classList.contains("calm"), im = [], W = 0, H = 0, dpr = 1, p = 0, meta = 0, activo = false, ultimo = -1, net = navigator.connection;
-  var chico = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 1300 || (net && net.saveData) ? "-m" : "";
+  var chico = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) < 1300 || (net && (net.saveData || net.downlink < 5)) ? "-m" : "";
   var rutas = ["assets/img/hero-relieve.webp"].concat([1, 2, 3, 4, 5, 6, 7].map(function (n) { return "assets/img/descenso/" + n + chico + ".webp"; }), [1, 2, 3, 4, 5].map(function (n) { return "assets/img/descenso/r" + n + chico + ".webp"; }));
   sec.classList.add(quieto ? "is-manual" : "is-scroll");
 
@@ -97,11 +97,19 @@
   function calienta(x) { try { c.save(); c.globalAlpha = .004; c.drawImage(x, 0, 0, 1, 1); c.restore(); } catch (e) { /* sigue sin calentar */ } }
   function cargar() {
     if (cargar.ya) return; cargar.ya = 1;
-    rutas.forEach(function (src, i) { var g = new Image(); g.decoding = "async"; g.onload = function () {                                     // se decodifica fuera del hilo principal y se sube a la gráfica antes de que haga falta: así la bajada no da tirones
-      (w.createImageBitmap ? createImageBitmap(g) : Promise.reject()).catch(function () { return g; }).then(function (x) { calienta(x); im[i] = x; pintar(); });
-    }; g.src = src; });
+    var cola = rutas.map(function (src, i) { return [src, i]; }).slice(primera.ya ? 1 : 0);                          // de a cuatro y en el orden en que aparecen: lo primero que se ve llega primero
+    function otra() { var x = cola.shift(); if (x) una(x[0], x[1]); }
+    cargar.otra = otra;
+    for (var k = 0; k < 4; k++) otra();
   }
-  new IntersectionObserver(function (e) { if (e[0].isIntersecting) cargar(); }, { rootMargin: "1200px" }).observe(sec);
+  function primera() { if (!primera.ya) { primera.ya = 1; una(rutas[0], 0); } }                 // la primera foto va siempre, para que la sección nunca salga en negro
+  function una(src, i) { var g = new Image(), sigue = function () { if (cargar.otra) cargar.otra(); }; g.onerror = sigue; g.decoding = "async"; g.onload = function () { sigue();                                    // se decodifica fuera del hilo principal y se sube a la gráfica antes de que haga falta: así la bajada no da tirones
+      (w.createImageBitmap ? createImageBitmap(g) : Promise.reject()).catch(function () { return g; }).then(function (x) { calienta(x); im[i] = x; pintar(); });
+    }; g.src = src; }
+  // en PC son 3 MB de fotos: se piden cuando la sección está cerca Y el visitante ya dio la primera señal de que va a bajar
+  var cerca = false, baja = scrollY > 0; function pide() { if (cerca && baja) cargar(); }
+  ["scroll", "wheel", "touchstart", "keydown", "pointerdown"].forEach(function (t) { addEventListener(t, function () { baja = true; pide(); }, { passive: true, once: true }); });
+  new IntersectionObserver(function (e) { cerca = e[0].isIntersecting; if (cerca) primera(); pide(); }, { rootMargin: "1200px" }).observe(sec);
   if (quieto) rango.addEventListener("input", function () { cargar(); p = rango.value / 1000; pintar(); });
   else new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !activo) { activo = true; requestAnimationFrame(cuadro); } else if (!v) activo = false; }).observe(sec);
   d.addEventListener("estudio:lang", function () { pintar(); });
