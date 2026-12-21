@@ -1,8 +1,8 @@
-// colegio-ciudad.js — la ciudad alrededor del colegio, al ritmo del visor de UNO62 (9-dic).
+// colegio-ciudad.js — la ciudad alrededor del colegio, al ritmo del visor de edificios (9-dic).
 // Datos: data/colegio-ciudad.json (s17e_ciudad.py): edificios de Catastro hasta 800 m (los de cerca ya los levanta barrio() con fachadas
 // en 3D), calzadas y andenes = el espacio entre las manzanas de Catastro, ejes, parques y árboles de OpenStreetMap, carros y postes
 // ilustrativos ya comprobados sobre la calzada y el andén. Texturas en data/ciudad/: fachadas de los edificios lejanos (las del visor de
-// UNO62: 4 vanos x 2 pisos por tesela de 12 x 5,6 m) y asfalto, andén, pasto y teja de ambientCG (CC0).
+// mi visor de edificios: 4 vanos x 2 pisos por tesela de 12 x 5,6 m) y asfalto, andén, pasto y teja de ambientCG (CC0).
 // Marco: x, y del IFC en decímetros -> mundo three: X = x, Z = -y.
 import * as THREE from "three";
 import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
@@ -62,7 +62,7 @@ export function ciudad({ Cd, S, grupo, matTecho, fotos, tosco, aniso, listo }) {
   const col = new THREE.Color();
 
   // ---------- materiales
-  // mugre: chorreo bajo ventanas y remates y salpicado cerca del suelo (como en UNO62)
+  // mugre: chorreo bajo ventanas y remates y salpicado cerca del suelo (como en mi visor de edificios)
   const ensuciar = (m, fuerza, clave) => {
     m.onBeforeCompile = sh => {
       sh.uniforms.uSucio = { value: fuerza };

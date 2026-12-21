@@ -90,7 +90,7 @@
   /* ---------- proceso: scroll fijo ---------- */
   const steps = $$(".pin-steps li"), shots = $$(".pin-stage img"), count = d.querySelector(".pin-count b");
   if (steps.length) {
-    const act = i => { steps.forEach((s, k) => s.classList.toggle("is-on", k === i)); shots.forEach((s, k) => s.classList.toggle("is-on", k === i)); if (count) count.textContent = String(i + 1); };
+    const act = i => { steps.forEach((s, k) => s.classList.toggle("is-on", k === i)); shots.forEach((s, k) => { s.classList.toggle("is-on", k === i); s.classList.toggle("is-past", k < i); }); if (count) count.textContent = String(i + 1); };
     act(0);
     const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) act(steps.indexOf(e.target)); }), { rootMargin: "-48% 0px -48% 0px" });
     steps.forEach(s => pio.observe(s));
@@ -141,10 +141,10 @@
 
   /* ---------- tecla X: cada efecto muestra su nombre ---------- */
   const FX = {
-    "hover reveal": ["Hover reveal", "Hover reveal"], "magnetic button": ["Botón magnético", "Magnetic button"], "tilt 3D": ["Tilt 3D", "3D tilt"],
+    "hover reveal": ["Hover reveal", "Hover reveal"], "magnetic button": ["Botón magnético", "Magnetic button"], "folding screen": ["Biombo", "Folding screen"],
     "spotlight": ["Spotlight", "Spotlight"], "underline draw": ["Underline draw", "Underline draw"], "gooey blob": ["Gooey blob", "Gooey blob"],
     "cursor swarm": ["Cursor swarm", "Cursor swarm"], "ink fill": ["Ink fill", "Ink fill"], "pinned scroll": ["Pinned scroll", "Pinned scroll"],
-    "draggable cards": ["Draggable cards", "Draggable cards"]
+    "draggable cards": ["Draggable cards", "Draggable cards"], "text mask": ["Letra ventana", "Text mask"], "line map": ["Plano de líneas", "Line map"], "treemap": ["Treemap", "Treemap"]
   };
   const legend = d.querySelector(".fx-legend"), fxBtns = $$("[data-fx-toggle]");
   let tags = [];
@@ -194,18 +194,6 @@
       b.style.transition = inner.style.transition = "transform .6s cubic-bezier(.34,1.56,.64,1)";
       b.style.transform = inner.style.transform = "";
     });
-  });
-
-  /* ---------- tilt 3D en las tarjetas de casos ---------- */
-  $$(".case a").forEach(a => {
-    const shot = a.querySelector("[data-tilt]"); if (!shot) return;
-    a.addEventListener("pointermove", e => {
-      const r = shot.getBoundingClientRect(), px = clamp((e.clientX - r.left) / r.width, 0, 1), py = clamp((e.clientY - r.top) / r.height, 0, 1);
-      shot.classList.add("is-tilt");
-      shot.style.transform = `rotateX(${((.5 - py) * 12).toFixed(2)}deg) rotateY(${((px - .5) * 12).toFixed(2)}deg) scale(1.02)`;
-      shot.style.setProperty("--gx", (px * 100).toFixed(0) + "%"); shot.style.setProperty("--gy", (py * 100).toFixed(0) + "%");
-    });
-    a.addEventListener("pointerleave", () => { shot.classList.remove("is-tilt"); shot.style.transform = ""; });
   });
 
   /* ---------- spotlight: la luz sigue al cursor dentro de cada encargo ---------- */
@@ -262,20 +250,20 @@
   }
 
   /* ---------- gooey blob: la gota roja del contacto persigue al cursor ---------- */
-  const goo = d.querySelector(".goo"), contact = d.querySelector(".contact");
+  const goo = d.querySelector(".goo"), contact = d.querySelector(".roja");
   if (goo && contact) {
     const dots = $$("span", goo).slice(1), P = dots.map(() => ({ x: 0, y: 0 }));
     const home = [[-.32, -.23], [.3, .2], [.12, -.36]], speed = [.1, .065, .04];
-    let on = false, id = 0, tx = null, ty = null, t0 = performance.now();
-    contact.addEventListener("pointermove", e => { const r = goo.getBoundingClientRect(); tx = e.clientX - (r.left + r.width / 2); ty = e.clientY - (r.top + r.height / 2); });
-    contact.addEventListener("pointerleave", () => { tx = ty = null; });
+    let on = false, id = 0, t0 = performance.now(), antes = t0;
+    // cada pregunta respondida junta una gota con la grande: tres respuestas, una sola idea
+    const grupos = [...d.querySelectorAll(".brief-g")], lista = i => !!(grupos[i] && grupos[i].querySelector('[aria-pressed="true"]'));
     const frame = now => {
       if (!on) return;
-      const size = goo.offsetWidth, t = (now - t0) / 1000, max = size * .62;
+      const size = goo.offsetWidth, t = (now - t0) / 1000, dt = Math.min(.05, (now - antes) / 1000); antes = now;
       dots.forEach((s, i) => {
         let gx = home[i][0] * size + Math.cos(t * (.5 + i * .17) + i * 2) * size * .05, gy = home[i][1] * size + Math.sin(t * (.6 + i * .13) + i) * size * .05;
-        if (tx !== null) { const m = Math.hypot(tx, ty) || 1, k = Math.min(1, max / m) * (1 - i * .22); gx = tx * k; gy = ty * k; }
-        P[i].x = lerp(P[i].x, gx, speed[i]); P[i].y = lerp(P[i].y, gy, speed[i]);
+        if (lista(i)) gx = gy = 0;
+        const k = 1 - Math.exp(-dt * speed[i] * 45); P[i].x = lerp(P[i].x, gx, k); P[i].y = lerp(P[i].y, gy, k);
         s.style.transform = `translate(${P[i].x.toFixed(1)}px,${P[i].y.toFixed(1)}px)`;
       });
       id = requestAnimationFrame(frame);

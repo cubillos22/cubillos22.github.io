@@ -15,10 +15,14 @@
       grid.style.height = ""; return;
     }
     var W = box.clientWidth, cel = W < 700; ang = cel ? 72 : 58;
-    cw = Math.round(Math.min(cel ? W * .8 : W * .44, 600)); box.style.setProperty("--cw", cw + "px");
+    cw = Math.round(Math.min(cel ? W * .84 : W * .64, 900)); box.style.setProperty("--cw", cw + "px");
     var h = 0; vis.forEach(function (c) { h = Math.max(h, c.offsetHeight); }); grid.style.height = h + "px";
-    act = Math.min(act, vis.length - 1); puntos(); poner(0);
+    act = Math.min(act, vis.length - 1); puntos();
+    // al medir o filtrar, las tarjetas se ponen en su sitio de una vez: animarlas desde el centro las dejaba encimadas e ilegibles
+    box.classList.add("is-quieto"); poner(0); void grid.offsetWidth; requestAnimationFrame(function () { box.classList.remove("is-quieto"); });
   }
+  // con tres o más, el biombo da la vuelta: la primera también tiene vecina a la izquierda
+  function vuelta(o) { var n = vis.length; return n < 3 ? o : ((o + n / 2) % n + n) % n - n / 2; }
   function puntos() {
     dots.replaceChildren(); tot.textContent = vis.length;
     vis.forEach(function (c, i) {
@@ -31,7 +35,7 @@
   function poner(dx) {
     var k = cw * Math.cos(ang * Math.PI / 180), f = -dx / (cw + G);
     vis.forEach(function (c, i) {
-      var o = i - act + f, s = o < 0 ? -1 : 1, m = Math.abs(o), a = Math.min(m, 1);
+      var o = vuelta(i - act + f), s = o < 0 ? -1 : 1, m = Math.abs(o), a = Math.min(m, 1);
       var x = s * ((cw + G) * a + Math.max(m - 1, 0) * k * .3);
       c.style.transformOrigin = (s < 0 ? "100%" : "0%") + " 50%";
       c.style.transform = "translateX(" + x.toFixed(1) + "px) rotateY(" + (s * ang * a).toFixed(2) + "deg)";
@@ -56,13 +60,13 @@
   w.addEventListener("pointermove", function (e) {
     if (!arr) return; arr.dx = e.clientX - arr.x;
     if (!arr.mov && Math.abs(arr.dx) > 8 && Math.abs(arr.dx) > Math.abs(e.clientY - arr.y)) { arr.mov = true; box.classList.add("is-arrastre"); }
-    if (arr.mov) poner(Math.max(-(vis.length - 1 - act), Math.min(act, arr.dx / (cw + G))) * (cw + G));
+    if (arr.mov) poner(vis.length < 3 ? Math.max(-(vis.length - 1 - act), Math.min(act, arr.dx / (cw + G))) * (cw + G) : arr.dx);
   });
   function soltar() {
     if (!arr) return; var a = arr; arr = null; box.classList.remove("is-arrastre");
     if (!a.mov) return; soltado = Date.now();
     var n = Math.round(-a.dx / (cw + G)); if (!n && Math.abs(a.dx) > 45) n = a.dx < 0 ? 1 : -1;
-    act = Math.max(0, Math.min(vis.length - 1, act + n)); poner(0);
+    if (vis.length < 3) act = Math.max(0, Math.min(vis.length - 1, act + n)); else act = ((act + n) % vis.length + vis.length) % vis.length; poner(0);
   }
   w.addEventListener("pointerup", soltar); w.addEventListener("pointercancel", soltar);
   var ultima = 0;

@@ -9,7 +9,8 @@
 .biombo.is-on .case:not(.is-frente) a{pointer-events:none}
 .biombo.is-on .case.is-lejos{opacity:0;pointer-events:none}
 .biombo.is-on .case.is-frente .shot{box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
-.biombo.is-arrastre .case{transition:none}
+.biombo.is-arrastre .case,.biombo.is-quieto .case{transition:none}
+.biombo.is-on .case a{background:var(--bg)}
 .biombo.is-on .case img,.biombo.is-on .case a{-webkit-user-drag:none}
 .biombo-pie{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px}
 .biombo-pie[hidden]{display:none}

@@ -3,14 +3,14 @@
 (() => {
   const d = document, html = d.documentElement;
   const TXT = {
-    es: { live: "En vivo", video: "Video", open: "Abrir en pestaña nueva ↗", close: "Cerrar ✕",
+    es: { live: "En vivo", video: "Video", open: "Abrir en pestaña nueva", close: "Cerrar", quiero: "Lo quiero con mis datos", msg: "Hola Miguel, acabo de probar «{d}» en tu portafolio y quiero algo así con mis datos.",
       demo: "Corre en el servidor de demostración de la empresa, que se apaga fuera del horario laboral de Colombia.",
       own: "Visor propio, servido desde este sitio.", agol: "App pública en ArcGIS Online.",
       vid: "Grabación de la app: el piloto es privado del cliente, así que aquí va en video.",
       wait: "Conectando con el servidor de demostración…",
       off: "El servidor de demostración está apagado en este momento. Funciona en horario laboral de Colombia (en Bogotá son las {h}). Mientras tanto puedes ver la captura, o volver más tarde.",
       retry: "Intentar de nuevo" },
-    en: { live: "Live", video: "Video", open: "Open in new tab ↗", close: "Close ✕",
+    en: { live: "Live", video: "Video", open: "Open in new tab", close: "Close", quiero: "I want this with my data", msg: "Hi Miguel, I just tried “{d}” in your portfolio and I want something like it with my data.",
       demo: "Runs on the company demo server, which is switched off outside Colombian office hours.",
       own: "Own viewer, served from this site.", agol: "Public app on ArcGIS Online.",
       vid: "Screen recording of the app: the pilot is private to the client, so it is shown as video.",
@@ -28,7 +28,7 @@
   dlg.className = "live-dlg";
   dlg.setAttribute("aria-labelledby", "live-t");
   dlg.innerHTML = '<header><div class="lh"><p class="lk"><i aria-hidden="true"></i><span></span></p><h2 id="live-t" class="lt"></h2><p class="ln"></p></div>' +
-    '<div class="la"><a class="lo" target="_blank" rel="noopener"></a><button type="button" class="lc" autofocus></button></div></header><div class="lb"></div>';
+    '<div class="la"><a class="lw" target="_blank" rel="noopener"></a><a class="lo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/></svg></a><button type="button" class="lc" autofocus></button></div></header><div class="lb"></div>';
   d.body.appendChild(dlg);
   const q = s => dlg.querySelector(s);
   let gen = 0;
@@ -92,12 +92,16 @@
     q(".lt").textContent = title;
     q(".ln").textContent = s[k];
     q(".lo").href = k === "vid" ? a.dataset.video : url;
-    q(".lo").textContent = s.open; q(".lc").textContent = s.close;
+    q(".lo").setAttribute("aria-label", s.open); q(".lo").title = s.open; q(".lc").textContent = s.close;
+    const flota = d.querySelector(".wa-float[data-wa]"), num = flota ? flota.dataset.wa.split("").reverse().join("") : "";
+    q(".lw").hidden = !/^\d{10,15}$/.test(num); q(".lw").textContent = s.quiero;
+    if (flota) { const ic = flota.querySelector("svg"); if (ic) q(".lw").prepend(ic.cloneNode(true)); q(".lw").href = "https://wa.me/" + num + "?text=" + encodeURIComponent(s.msg.replace("{d}", title.replace(/[«»“”]/g, ""))); }
     html.classList.add("live-open");
     gen++;
     if (!dlg.open) dlg.showModal();
     load(url, title, img && (img.currentSrc || img.getAttribute("poster")), a);
   }
+  window.Vivo = { abrir: open };                                     // el asistente abre sus tarjetas en esta misma hoja
   function chipText(a) { return (a.dataset.video ? S().video : S().live) + " · " + (pick(a, "kind") || "App"); }
   links.forEach(a => {
     if (a.querySelector("img, video")) {

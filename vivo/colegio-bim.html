@@ -1,6 +1,6 @@
 <!doctype html>
 <html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-nRV/BegSm6p1GHhLhkCD1WXDu9RUhZ0BFh+W8WaOmkw='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-DUxGfiVpuaeGfRm8IdcjxBf79xpLOxjFpaduwiKd8iY='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
 <script src="../assets/guardia.js?v=0bdac4d5"></script>
@@ -55,6 +55,8 @@
 .cerrar{position:absolute;top:10px;right:10px;width:26px;height:26px;padding:0;line-height:1}
 /* en el celular la ficha ocupa el lugar del panel: así el modelo no salta ni queda tapado por los dos */
 @media(max-width:560px){.card{top:auto;bottom:10px;right:10px;left:10px;width:auto;max-height:46%}.panel{max-height:46%}body.ficha .panel{display:none}}
+/* mientras llega el modelo se ve el modelo: la carga no empieza en negro */
+.status{background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.72)),#000 url(../assets/lab/colegio-bim.webp) center/cover no-repeat}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js":"sha384-qlO/ZugKPxAQUAvTlQoo0QECzxJIJySZmCF/DHdb2Xn/hHndFwX/vfUAC9Hbk6LP","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-jHGXS4+FuVOBnZkNme2ury3Ccg5DWDLYK22xX/WGdZCZsjRM4J+3n6Qc4CXx1Hjf"}}</script>
 </head><body>
@@ -371,7 +373,7 @@ const suelo = (() => {
 })();
 scene.fog = new THREE.Fog(0xc6d6e2, diag * 3, diag * 10);
 // ---------- barrio (9-dic): los vecinos de Catastro con fachadas como las del sector (ladrillo, pañete blanco con ladrillo, concreto),
-// ventanas con marco, vidrio, alféizar, placas entre pisos, rejas y balcones (el método del visor de UNO62), cubierta con la foto aérea
+// ventanas con marco, vidrio, alféizar, placas entre pisos, rejas y balcones (el método de mi visor de edificios), cubierta con la foto aérea
 // real y los árboles que se ven en ella. Catastro da la huella y los pisos; material y ritmo de ventanas son ilustrativos, como los del
 // barrio en Street View (ene-2025): torres de ladrillo rojizo, torres blancas con franjas de ladrillo, casas de pañete.
 function barrio(S, grupo, matTecho) {
@@ -398,7 +400,7 @@ function barrio(S, grupo, matTecho) {
   const lin = h => new THREE.Color(h);
   // ladrillo de Bogotá: rojizo-naranja (la foto CC0 es más parda; el tinte la lleva al tono del barrio)
   const TINTE = {
-    ladrillo: [[1.08, .70, .58], [1.00, .66, .55], [1.14, .76, .63], [.94, .62, .52], [1.06, .73, .61]],   // (9-dic) menos saturado, al tono del anillo y de UNO62
+    ladrillo: [[1.08, .70, .58], [1.00, .66, .55], [1.14, .76, .63], [.94, .62, .52], [1.06, .73, .61]],   // (9-dic) menos saturado, al tono del anillo
     estuco: ["#f3f1ec", "#eeede8", "#ebe6dc", "#e4e3df", "#f1ece2", "#dfe2e3"],
     concreto: ["#bdb9b2", "#c9c5bd", "#b3b0aa"]
   };
@@ -661,7 +663,7 @@ vec2 bUV(vec3 a0, vec3 a1) { return vec2(dot(a0.xy, vWP.xz) + a0.z, dot(a1.xy, v
   const gs = new THREE.CircleGeometry(3200, 48); gs.rotateX(-Math.PI / 2);
   const piso = new THREE.Mesh(gs, mat(true)); piso.position.set(centro.x, S.cota - 0.02, centro.z); piso.receiveShadow = true; sitio.add(piso);
   barrio(S, sitio, mat(false));
-  // (9-dic) la ciudad hasta 800 m al ritmo del visor de UNO62: edificios lejanos con fachada en textura, calzadas y andenes entre las
+  // (9-dic) la ciudad hasta 800 m al ritmo de mi visor de edificios: edificios lejanos con fachada en textura, calzadas y andenes entre las
   // manzanas de Catastro, parques, árboles, carros, postes y tanques (colegio-ciudad.js + data/colegio-ciudad.json, de s17e_ciudad.py)
   const VC = "1";
   fetch("data/colegio-ciudad.json?v=" + VC).then(r => r.ok ? r.json() : null).then(async Cd => {

@@ -1,11 +1,11 @@
 /* La cinta del Laboratorio: un aro con todas las demos. Se arrastra, se pasa con los botones o con las flechas,
-   y gira sola despacio mientras nadie la toca (nunca con «menos movimiento»). La tarjeta del frente abre su demo. */
+   pasea sola tres demos al llegar y después la giran el scroll o la mano (nunca con «menos movimiento»). La tarjeta del frente abre su demo. */
 (() => {
   const d = document, html = d.documentElement, raiz = d.querySelector("[data-cinta]"); if (!raiz) return;
   const esc = raiz.querySelector(".cinta-e"), aro = raiz.querySelector(".cinta-aro"), cs = [...aro.children], N = cs.length, PASO = 360 / N;
   const num = raiz.querySelector(".cinta-n b"), textos = [...raiz.querySelectorAll(".cinta-t li")], calma = () => html.classList.contains("calm");
   const mod = (a, n) => ((a % n) + n) % n, lim = (v, a, b) => Math.min(b, Math.max(a, v));
-  let ang = 0, meta = 0, R = 0, cw = 0, inclina = -8, frente = -1, ve = false, corre = false, antes = 0, quieto = 0, encima = false;
+  let ang = 0, meta = 0, R = 0, cw = 0, inclina = -8, frente = -1, ve = false, corre = false, antes = 0, quieto = 0, encima = false, paseo = 13;
   let dedo = null, x0 = 0, a0 = 0, movio = 0, vel = 0, tv = null;
 
   function medir() {
@@ -45,14 +45,20 @@
     const dt = Math.min(.05, (h - antes) / 1000); antes = h; quieto -= dt;
     if (dedo === null) {
       if (Math.abs(vel) > 2) { meta += vel * dt; vel *= Math.exp(-dt * 4.5); if (Math.abs(vel) <= 2) { vel = 0; meta = Math.round(meta / PASO) * PASO; } }
-      else if (quieto <= 0 && !encima) meta -= dt * 4.2;                               // paseo lento: una demo cada ~4 s
+      else if (quieto <= 0 && !encima && paseo > 0) { meta -= dt * 4.2; paseo -= dt; if (paseo <= 0) meta = Math.round(meta / PASO) * PASO; }   // al llegar pasea tres demos y descansa
       ang += (meta - ang) * (1 - Math.exp(-dt * 9));
     }
     pone();
-    if (ve && !calma()) requestAnimationFrame(cuadro); else corre = false;
+    const vivo = dedo !== null || vel || paseo > 0 || Math.abs(meta - ang) > .01; if (ve && !calma() && vivo) requestAnimationFrame(cuadro); else corre = false;
   }
   function anda() { if (calma()) { ang = meta; pone(); video(); return; } if (!corre && ve) { corre = true; antes = performance.now(); requestAnimationFrame(cuadro); } }
-  function toca(seg) { quieto = seg; vel = 0; }
+  function toca(seg) { quieto = seg; vel = 0; paseo = 0; }
+  // el scroll también la gira: bajar la página pasa las demos
+  let yAnt = scrollY, calza = 0;
+  addEventListener("scroll", () => {
+    const dy = scrollY - yAnt; yAnt = scrollY; if (!ve || dedo !== null || calma() || Math.abs(dy) > innerHeight) return;
+    paseo = 0; meta -= dy * .035; anda(); clearTimeout(calza); calza = setTimeout(() => { if (dedo === null && !vel) { meta = Math.round(meta / PASO) * PASO; anda(); video(); } }, 170);
+  }, { passive: true });
   function ir(n) { toca(7); meta = Math.round(meta / PASO) * PASO - n * PASO; anda(); video(); }
   function irA(i) { const a = mod(i * PASO + meta + 180, 360) - 180; toca(7); meta -= a; meta = Math.round(meta / PASO) * PASO; anda(); video(); }
 

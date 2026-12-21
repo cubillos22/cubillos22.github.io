@@ -2,6 +2,18 @@
 (() => {
   const d = document, html = d.documentElement;
   d.querySelectorAll(".lab-m video").forEach(v => v.addEventListener("playing", () => v.classList.add("is-on"), { once: true }));
+  // corre la vista previa señalada o, si nadie señala, las dos más cercanas al centro de la pantalla: el resto espera quieto
+  const vs = [...d.querySelectorAll(".lab-m video[data-lab]")], aVista = new Set(); let senal = null, espera = 0;
+  const elegir = () => {
+    const c = innerHeight / 2, orden = [...aVista].filter(v => v !== senal).map(v => { const b = v.getBoundingClientRect(); return [Math.abs(b.top + b.height / 2 - c), v]; }).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+    const si = new Set(html.classList.contains("calm") ? [] : senal ? [senal] : orden.slice(0, 2));
+    vs.forEach(v => { if (si.has(v)) { if (v.paused) { v.muted = true; v.preload = "auto"; const p = v.play(); p && p.catch(() => {}); } } else if (!v.paused) v.pause(); });
+  };
+  const luego = () => { clearTimeout(espera); espera = setTimeout(elegir, 140); };
+  const vo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? aVista.add(e.target) : aVista.delete(e.target)); luego(); }, { threshold: .35 });
+  vs.forEach(v => { vo.observe(v); const t = v.closest("a"); ["pointerenter", "focus"].forEach(n => t.addEventListener(n, () => { senal = v; elegir(); })); ["pointerleave", "blur"].forEach(n => t.addEventListener(n, () => { senal = null; luego(); })); });
+  addEventListener("scroll", () => { if (aVista.size) luego(); }, { passive: true });
+
   const a = d.querySelector(".lab-l a"), m = a && a.querySelector(".lab-m"), dia = a && a.querySelector(".lab-dia"); if (!dia) return;
   let x = .62, y = .58, tx = x, ty = y, r = 0, mano = 0, ve = false, corre = false, antes = 0, t = 0;
   const pone = () => { const b = m.getBoundingClientRect(); dia.style.setProperty("--x", (x * 100).toFixed(2) + "%"); dia.style.setProperty("--y", (y * 100).toFixed(2) + "%"); dia.style.setProperty("--r", (Math.min(b.width, b.height) * (.27 + .05 * r)).toFixed(1) + "px"); };

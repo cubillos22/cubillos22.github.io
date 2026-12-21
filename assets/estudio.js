@@ -122,7 +122,7 @@
       lit.style.setProperty("--lx", lp.lx.toFixed(1) + "%"); lit.style.setProperty("--ly", lp.ly.toFixed(1) + "%");
     }
     if (peek && peek.classList.contains("is-on")) {
-      pp.x = lerp(pp.x, m.x, .2); pp.y = lerp(pp.y, m.y, .2);
+      const kp = 1 - Math.exp(-Math.min(50, performance.now() - (pp.h || 0)) / 75); pp.h = performance.now(); pp.x = lerp(pp.x, m.x, kp); pp.y = lerp(pp.y, m.y, kp);
       peek.style.transform = `translate3d(${pp.x}px,${pp.y}px,0)`;
     } else if (peek) { pp.x = m.x; pp.y = m.y; }
     updateScroll();

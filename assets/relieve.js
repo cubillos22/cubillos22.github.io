@@ -202,6 +202,7 @@ void main(){
     layout();
     Object.assign(cur, to);                                       // arranca con la misma luz de la imagen fija: el cambio no se nota
     draw(); map.classList.add("live-on");
+    if (!calm) { const barre = [-.2, .3]; point = barre; aim(); setTimeout(() => { if (point === barre) { point = null; aim(); } }, 750); }   // la luz entra una vez desde el Pacífico
     setTimeout(layout, 1400);                                     // la lámpara termina de bajar y cambia el punto de luz
 
     const hero = map.closest(".hero") || map;

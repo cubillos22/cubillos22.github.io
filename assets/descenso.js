@@ -91,12 +91,15 @@
   function cuadro() {
     if (!activo) return;
     meta = avance(); var dif = meta - p;
-    if (Math.abs(dif) > .0004) { p += dif * .16; pintar(); }
+    var h = performance.now(), dt = Math.min(.05, (h - (cuadro.h || h - 16)) / 1000); cuadro.h = h; if (Math.abs(dif) > .0004) { p += dif * (1 - Math.exp(-dt / .095)); pintar(); }
     requestAnimationFrame(cuadro);
   }
+  function calienta(x) { try { c.save(); c.globalAlpha = .004; c.drawImage(x, 0, 0, 1, 1); c.restore(); } catch (e) { /* sigue sin calentar */ } }
   function cargar() {
     if (cargar.ya) return; cargar.ya = 1;
-    rutas.forEach(function (src, i) { var g = new Image(); g.decoding = "async"; g.onload = function () { (g.decode ? g.decode() : Promise.resolve()).catch(function () {}).then(function () { im[i] = g; pintar(); }); }; g.src = src; });
+    rutas.forEach(function (src, i) { var g = new Image(); g.decoding = "async"; g.onload = function () {                                     // se decodifica fuera del hilo principal y se sube a la gráfica antes de que haga falta: así la bajada no da tirones
+      (w.createImageBitmap ? createImageBitmap(g) : Promise.reject()).catch(function () { return g; }).then(function (x) { calienta(x); im[i] = x; pintar(); });
+    }; g.src = src; });
   }
   new IntersectionObserver(function (e) { if (e[0].isIntersecting) cargar(); }, { rootMargin: "1200px" }).observe(sec);
   if (quieto) rango.addEventListener("input", function () { cargar(); p = rango.value / 1000; pintar(); });
