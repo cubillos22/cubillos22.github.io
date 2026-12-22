@@ -15,3 +15,12 @@
 @media(max-width:640px){.demo-cta span{display:none}}
 @media print{.demo-cta{display:none}}
 html.ajena .demo-cta{display:none}
+
+/* demo dentro de la página (?marco=1): sin logo, título ni límites, que quedan afuera y en la pantalla completa */
+html.marco :is(.arriba>.caja,.arriba>h1,header>.caja,.marca,#cab h1,.cab .caja,.cab h1,p.lim,.lim,#info,#sobre,header.top,.demo-cta){display:none!important}
+html.marco,html.marco :is(body,canvas,#stage,#map,#plate,.foto){touch-action:pan-y!important}
+html.marco{overscroll-behavior:auto}html.marco body{overscroll-behavior:auto}
+/* energía: de la página larga solo queda la nube 3D */
+html.marco :is(main>section:not(#nube3d),#nube3d :is(.num,h2,.sub,.note),body>footer){display:none!important}
+html.marco #nube3d{padding:0!important;margin:0!important;border:0!important}html.marco #nube3d .wrap{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+html.marco #nube3d #v3{height:100vh!important;height:100dvh!important;margin:0!important;border:0!important}

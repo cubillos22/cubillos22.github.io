@@ -9,7 +9,7 @@
   function en() { return (html.lang || "es").slice(0, 2) === "en"; }
   function medir() {
     vis = todas.filter(function (c) { return !c.classList.contains("is-out"); });
-    var on = vis.length > 1; box.classList.toggle("is-on", on); pie.hidden = !on;
+    var on = vis.length > 0; box.classList.toggle("is-on", on); pie.hidden = vis.length < 2;
     if (!on) {
       todas.forEach(function (c) { c.style.transform = c.style.transformOrigin = c.style.zIndex = ""; c.classList.remove("is-frente", "is-lejos"); c.querySelectorAll("a").forEach(function (a) { a.removeAttribute("tabindex"); }); });
       grid.style.height = ""; return;

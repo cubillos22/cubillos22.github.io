@@ -143,7 +143,7 @@
   if (boton) {
     var corta = function () { boton.classList.toggle("es-corta", w.scrollY > w.innerHeight * .3); }; w.addEventListener("scroll", corta, { passive: true }); corta(); rotular();
     setTimeout(function () { boton.classList.add("is-shown"); }, calma() ? 0 : 1100);
-    var quieto = 0, espera = function () { clearTimeout(quieto); if (w.scrollY < w.innerHeight * .9) return; quieto = setTimeout(function () { w.removeEventListener("scroll", espera); invitar(); }, 900); }; w.addEventListener("scroll", espera, { passive: true });
+    var quieto = 0, espera = function () { clearTimeout(quieto); if (w.scrollY < w.innerHeight * .9) return; var zm = d.querySelector(".zoom"), zr = zm && zm.getBoundingClientRect(); if (zr && zr.top < 0 && zr.bottom > w.innerHeight * .5) return; if ([].some.call(d.querySelectorAll("[data-mesa], .blanca"), function (m) { var r = m.getBoundingClientRect(); return r.top < w.innerHeight * .8 && r.bottom > w.innerHeight * .3; })) return; quieto = setTimeout(function () { w.removeEventListener("scroll", espera); invitar(); }, 900); }; w.addEventListener("scroll", espera, { passive: true });
   }
 
   /* ---------- campo de la portada: los ejemplos se escriben solos ---------- */

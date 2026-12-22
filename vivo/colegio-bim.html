@@ -1,21 +1,21 @@
 <!doctype html>
 <html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-+FPAxg+qGoUF3z6L8JqJoiUKh6ZtSOZe2g3hUy0Z9AE='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-de24lPchElRLl+MMO8qBBvJLnTEb+wezUT8lhhnsOOM='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
 <script src="../assets/guardia.js?v=0bdac4d5"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Colegio en BIM · Miguel Cubillos</title>
 <!-- compartir -->
-<meta name="description" content="18.958 piezas. Toca cualquiera y sale su ficha.">
+<meta name="description" content="18.886 piezas. Toca cualquiera y sale su ficha.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Miguel Cubillos">
 <meta property="og:url" content="https://cubillos22.github.io/vivo/colegio-bim.html">
 <meta property="og:title" content="Un colegio en BIM, con su ciudad">
-<meta property="og:description" content="18.958 piezas. Toca cualquiera y sale su ficha.">
+<meta property="og:description" content="18.886 piezas. Toca cualquiera y sale su ficha.">
 <meta property="og:image" content="https://cubillos22.github.io/assets/og/colegio-bim.jpg?v=4bddd807"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/demo.css?v=9c8352b5">
-<script src="../assets/demo.js?v=c1d1a157"></script>
+<link rel="stylesheet" href="../assets/demo.css?v=abbdd97f">
+<script src="../assets/demo.js?v=70036617"></script>
 <!-- /compartir -->
 <link rel="canonical" href="https://cubillos22.github.io/vivo/colegio-bim.html">
 <meta name="robots" content="noindex">
@@ -200,7 +200,7 @@ async function getBin(url) {
   return out;
 }
 
-const V = "10";
+const V = "11";
 let M, buf;
 try { [M, buf] = await Promise.all([fetch("data/colegio-bim.json?v=" + V).then(r => r.json()), getBin("data/colegio-bim.bin?v=" + V).then(u => u.buffer)]); }
 catch (e) { $("msg").textContent = T.fail; console.error(e); throw e; }

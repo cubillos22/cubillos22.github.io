@@ -1,0 +1,96 @@
+/* La mesa: la demo corre dentro de la página (assets/mesa.js). Un escenario grande y una lista al lado; en teléfono, la lista va debajo. */
+.lab{--bg:#0b0b0b;--ink:#f5f5f5;--muted:#b4b4b4;--line:#858585;--soft:#303030;--plate:#141414;background:#0b0b0b;color:#f5f5f5;padding:clamp(72px,12vh,140px) 0 clamp(56px,9vh,110px)}
+.lab .head{margin-bottom:clamp(24px,3.4vh,40px)}
+.lab .head p{max-width:40ch;color:#dcdcdc}
+.lab-cr{margin:26px 0 0;font-size:13px;line-height:1.5;color:#a6a6a6;text-wrap:pretty}
+
+.mesa-p{position:relative;overflow:hidden;background:#000}
+.mesa>.mesa-p{height:min(74svh,760px);min-height:460px}
+.mesa-p>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.mesa-f{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;background:#000;opacity:0;pointer-events:none;transition:opacity .45s}
+.is-viva>.mesa-f{opacity:1;pointer-events:auto}
+.is-carga>img{opacity:.35}
+.mesa-ya{position:absolute;z-index:1;left:0;bottom:0;display:flex;align-items:center;gap:16px;min-height:64px;padding:0 24px;border:0;border-radius:0;background:var(--red);color:#fff;cursor:pointer;transition:background-color .2s,color .2s}
+.mesa-ya b{font:italic 800 clamp(20px,1.7vw,27px)/1 var(--display);letter-spacing:-.03em}
+.mesa-ya small{font:500 14px/1 var(--text)}
+.mesa-ya:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+@media(hover:hover){.mesa-ya:hover{background:#fff;color:#000}}
+.is-viva>.mesa-ya{visibility:hidden}
+.is-carga>.mesa-ya{background:#000;color:#fff;pointer-events:none}
+.is-carga::after{content:"";position:absolute;z-index:3;left:0;bottom:0;height:4px;width:100%;background:var(--red);transform-origin:0 50%;animation:mesa-va 6s cubic-bezier(.1,.7,.2,1) both}
+@keyframes mesa-va{from{transform:scaleX(0)}to{transform:scaleX(.94)}}
+html:not(.js) .mesa-ya{display:none}
+
+/* pie: qué es, y los controles */
+.mesa-pie{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:start;padding-top:20px}
+.mesa-pie h3{font:600 clamp(26px,2.5vw,44px)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.mesa-pie h3+p{margin-top:8px;max-width:58ch;font-size:clamp(16px,1.1vw,18px);line-height:1.45;color:var(--muted);text-wrap:pretty}
+.mesa-b{display:flex;align-items:stretch;gap:8px}
+.mesa-b button{min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:0;background:none;color:inherit;font:500 15px/1 var(--text);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.mesa-b [data-mesa-g]{padding:0 18px}
+.mesa-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;vertical-align:middle}
+.mesa-b [data-mesa-n]{align-self:center;min-width:3.6em;margin:0;font:500 15px/1 var(--text);font-variant-numeric:tabular-nums;color:var(--muted)}
+.mesa-b button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(hover:hover){.mesa-b button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+.mesa-b button:active{scale:.96}
+
+/* lista */
+.mesa-l{list-style:none;margin:0;padding:0}
+.mesa-l li[hidden]{display:none}
+.mesa-l a{color:inherit;text-decoration:none}
+.mesa-l img{display:block;width:100%;height:100%;object-fit:cover}
+.mesa.is-on .mesa-l small{display:none}
+.mesa-fl{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 10px}
+.mesa-fl button{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:500 15px/1 var(--text);cursor:pointer;border-bottom:2px solid transparent}
+.mesa-fl button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+.mesa-fl button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(hover:hover){.mesa-fl button:hover{color:var(--ink)}}
+html:not(.js) :is(.mesa-fl,.mesa-pie){display:none}
+
+@media(min-width:1001px){
+ .mesa-lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,380px);column-gap:clamp(18px,1.8vw,32px)}
+ .mesa-lab>.mesa-i{grid-column:2;grid-row:1;display:flex;flex-direction:column;height:min(74svh,760px);min-height:460px}
+ .mesa-lab .mesa-l{flex:1;min-height:0;overflow-y:auto;padding-bottom:44px;-webkit-mask:linear-gradient(#000 calc(100% - 56px),transparent);mask:linear-gradient(#000 calc(100% - 56px),transparent);scrollbar-width:thin;scrollbar-color:#6b6b6b transparent}
+ .mesa-lab .mesa-l a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px;padding:7px 10px 7px 0;border-left:4px solid transparent;transition:background-color .2s,border-color .2s}
+ .mesa-lab .mesa-l span.m{aspect-ratio:16/10;overflow:hidden;background:#000}
+ .mesa-lab .mesa-l b{font:600 16px/1.2 var(--display);letter-spacing:-.01em;color:#c9c9c9;text-wrap:balance}
+ .mesa-lab .mesa-l a[aria-current=true]{border-color:var(--red);background:#1c1c1c}
+ .mesa-lab .mesa-l a[aria-current=true] b{color:#fff}
+ .mesa-lab .mesa-l a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+}
+@media(hover:hover) and (min-width:1001px){.mesa-lab .mesa-l a:hover{background:#1c1c1c}.mesa-lab .mesa-l a:hover b{color:#fff}}
+
+@media(max-width:1000px){
+ .mesa>.mesa-p{height:min(80vw,440px);min-height:0;margin-inline:calc(-1*var(--g));transition:height .4s var(--sale)}
+ :is(.mesa>.mesa-p,.case .mesa-p):is(.is-viva,.is-carga){height:min(74svh,620px);min-height:440px;aspect-ratio:auto}
+ .mesa-pie{grid-template-columns:minmax(0,1fr)}
+ .mesa-b [data-mesa-g]{flex:1}
+ .mesa-i{margin-top:22px}
+ .mesa-fl{flex-wrap:nowrap;overflow-x:auto;gap:22px;margin-inline:calc(-1*var(--g));padding-inline:var(--g);scrollbar-width:none}.mesa-fl::-webkit-scrollbar{display:none}
+ .mesa-fl button{flex:none;white-space:nowrap}
+ .mesa-lab .mesa-l{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--g);margin-inline:calc(-1*var(--g));padding:2px var(--g) 12px;scrollbar-width:none}.mesa-lab .mesa-l::-webkit-scrollbar{display:none}
+ .mesa-lab .mesa-l li{flex:0 0 152px;scroll-snap-align:start}
+ .mesa-lab .mesa-l span.m{display:block;aspect-ratio:16/10;background:#000;border-bottom:4px solid transparent}
+ .mesa-lab .mesa-l b{display:block;margin-top:8px;font:600 15px/1.2 var(--display);color:#d5d5d5}
+ .mesa-lab .mesa-l a[aria-current=true] span.m{border-color:var(--red)}.mesa-lab .mesa-l a[aria-current=true] b{color:#fff}
+}
+
+/* variante con pestañas arriba (inmobiliarias): cada pestaña es una pregunta que hace el comprador o el constructor */
+.mesa-tab .mesa-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(14px,1.6vw,28px);margin-bottom:18px}
+.mesa-tab .mesa-l a{display:block;height:100%;padding:14px 0 16px;border-top:4px solid var(--soft);transition:border-color .2s}
+.mesa-tab .mesa-l b{display:block;font:600 clamp(18px,1.55vw,26px)/1.12 var(--display);letter-spacing:-.025em;color:var(--muted);text-wrap:balance;transition:color .2s}
+.mesa-tab .mesa-l a[aria-current=true]{border-color:var(--red)}
+.mesa-tab .mesa-l a[aria-current=true] b{color:var(--ink)}
+.mesa-tab .mesa-l a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:hover){.mesa-tab .mesa-l a:hover b{color:var(--ink)}}
+.mesa-c{max-width:64ch}
+.mesa-c p{font-size:clamp(16px,1.15vw,19px);line-height:1.5;text-wrap:pretty}
+.mesa-c p+p{margin-top:10px}
+.mesa-c .note{font-size:15px;color:var(--muted)}
+@media(max-width:1000px){
+ .mesa-tab .mesa-l{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--g);margin-inline:calc(-1*var(--g));padding-inline:var(--g);scrollbar-width:none}.mesa-tab .mesa-l::-webkit-scrollbar{display:none}
+ .mesa-tab .mesa-l li{flex:0 0 min(46vw,220px);scroll-snap-align:start}
+ .mesa-tab .mesa-l b{font-size:19px}
+}
+html.calm :is(.mesa-p>img,.mesa-f,.mesa-ya){transition:none}html.calm .is-carga::after{animation:none;transform:scaleX(.5)}
+@media print{.mesa-ya,.mesa-pie .mesa-b,.lab{display:none}}

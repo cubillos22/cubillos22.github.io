@@ -87,15 +87,6 @@
   fBtns.forEach(b => b.addEventListener("click", () => setFilter(b.dataset.f)));
   $$(".ll-go a[data-entry]").forEach(a => a.addEventListener("click", () => setFilter(a.dataset.entry)));
 
-  /* ---------- proceso: scroll fijo ---------- */
-  const steps = $$(".pin-steps li"), shots = $$(".pin-stage img"), count = d.querySelector(".pin-count b");
-  if (steps.length) {
-    const act = i => { steps.forEach((s, k) => s.classList.toggle("is-on", k === i)); shots.forEach((s, k) => { s.classList.toggle("is-on", k === i); s.classList.toggle("is-past", k < i); }); if (count) count.textContent = String(i + 1); };
-    act(0);
-    const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) act(steps.indexOf(e.target)); }), { rootMargin: "-48% 0px -48% 0px" });
-    steps.forEach(s => pio.observe(s));
-  }
-
   /* ---------- armador de mensaje ---------- */
   const brief = d.querySelector("[data-brief]");
   if (brief) {
@@ -137,6 +128,10 @@
       });
     }
     d.addEventListener("estudio:lang", sync); sync();
+    // «Pedir esto»: marca en el armador lo que ese encargo necesita y lleva hasta allá
+    $$("[data-pide]").forEach(a => a.addEventListener("click", () => {
+      const quiere = a.dataset.pide.split("|"); $$(".brief-chips button", brief).forEach(b => { const g = b.closest(".brief-g").dataset.g; if (g !== "when") b.setAttribute("aria-pressed", String(b.dataset.es === quiere[g === "have" ? 0 : 1])); }); sync();
+    }));
   }
 
   /* ---------- tecla X: cada efecto muestra su nombre ---------- */
@@ -247,28 +242,5 @@
     });
     const tidy = d.querySelector("[data-desk-reset]");
     if (tidy) tidy.addEventListener("click", () => $$("[data-drag]", desk).forEach(c => c._reset()));
-  }
-
-  /* ---------- gooey blob: la gota roja del contacto persigue al cursor ---------- */
-  const goo = d.querySelector(".goo"), contact = d.querySelector(".roja");
-  if (goo && contact) {
-    const dots = $$("span", goo).slice(1), P = dots.map(() => ({ x: 0, y: 0 }));
-    const home = [[-.32, -.23], [.3, .2], [.12, -.36]], speed = [.1, .065, .04];
-    let on = false, id = 0, t0 = performance.now(), antes = t0;
-    // cada pregunta respondida junta una gota con la grande: tres respuestas, una sola idea
-    const grupos = [...d.querySelectorAll(".brief-g")], lista = i => !!(grupos[i] && grupos[i].querySelector('[aria-pressed="true"]'));
-    const frame = now => {
-      if (!on) return;
-      const size = goo.offsetWidth, t = (now - t0) / 1000, dt = Math.min(.05, (now - antes) / 1000); antes = now;
-      dots.forEach((s, i) => {
-        let gx = home[i][0] * size + Math.cos(t * (.5 + i * .17) + i * 2) * size * .05, gy = home[i][1] * size + Math.sin(t * (.6 + i * .13) + i) * size * .05;
-        if (lista(i)) gx = gy = 0;
-        const k = 1 - Math.exp(-dt * speed[i] * 45); P[i].x = lerp(P[i].x, gx, k); P[i].y = lerp(P[i].y, gy, k);
-        s.style.transform = `translate(${P[i].x.toFixed(1)}px,${P[i].y.toFixed(1)}px)`;
-      });
-      id = requestAnimationFrame(frame);
-    };
-    new IntersectionObserver(es => { on = es[0].isIntersecting && !d.hidden; cancelAnimationFrame(id); if (on) id = requestAnimationFrame(frame); }, { threshold: 0 }).observe(contact);
-    d.addEventListener("visibilitychange", () => { if (d.hidden) { on = false; cancelAnimationFrame(id); } });
   }
 })();

@@ -66,7 +66,7 @@ html.js:not(.calm) .hero h1>span[lang]{display:block}
 .hero-word{overflow:visible}
 html.js:not(.calm) .hero .pretitle{animation:llega .6s var(--sale) both}
 html.js:not(.calm) .hero .hero-word{animation:tapa .95s var(--sale) both}
-@keyframes tapa{from{clip-path:inset(-10% -10% 100% -10%);transform:translateY(34%)}to{clip-path:inset(-10% -10% -10% -10%);transform:none}}
+@keyframes tapa{from{clip-path:inset(-10% -10% 100% -10%);transform:translateY(34%)}to{clip-path:inset(-10% -40% -10% -10%);transform:none}}
 .hero-dot{display:inline-block;transform-origin:50% 82%}
 html.js:not(.calm) .hero-dot{animation:punto .5s .72s var(--sale) both}
 html.js:not(.calm) .hero :is(.lead,.busca,.ctas,.promesa){animation:llega .7s .22s var(--sale) both}

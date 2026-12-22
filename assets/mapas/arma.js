@@ -118,6 +118,8 @@
     });
   }
   function elige(i) { var x = op[i]; if (!x) return; campo.value = x[0]; cierra(); ir(x); }
+  // viene de «Un mapa de tu lugar» de la portada: ?q=lo que escribió
+  (function () { var q = (new URLSearchParams(location.search).get("q") || "").trim().slice(0, 80); if (!q || puesto) return; campo.value = q; var n = 0; busca(); (function mira() { if (campo.value !== q) return; if (op.length) return elige(0); if (n++ < 60) setTimeout(mira, 100); })(); })();   // si no está en la lista, busca() ya lo dice y ofrece las coordenadas
   campo.addEventListener("focus", trae); campo.addEventListener("input", busca); campo.addEventListener("blur", function () { setTimeout(cierra, 120); });
   campo.addEventListener("keydown", function (e) {
     if (e.key === "Escape") { cierra(); return; } if (e.key === "Enter") { e.preventDefault(); if (op.length && !lista.hidden) elige(Math.max(0, en)); return; } if ((e.key !== "ArrowDown" && e.key !== "ArrowUp") || lista.hidden || !op.length) return;

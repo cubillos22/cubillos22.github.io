@@ -263,7 +263,7 @@ html.calm .fx-btn{display:none!important}
 
 /* ---------- menú para móvil ---------- */
 .menu-btn{display:none}
-@media(max-width:640px){
+@media(max-width:1060px){
  html.js .menu-btn{display:grid;place-items:center;order:3;width:44px;height:44px;padding:0;border:1px solid var(--soft);background:var(--bg);color:var(--ink);cursor:pointer}
  .menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:18px;height:2px;background:currentColor;transition:transform .25s var(--out),opacity .2s}
  .menu-btn i{position:relative}.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0}

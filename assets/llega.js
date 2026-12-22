@@ -17,7 +17,7 @@
 
   function poner(o, x) {
     o.x = Math.max(0, Math.min(100, x)); o.c.style.setProperty("--x", o.x.toFixed(2) + "%");
-    o.c.classList.toggle("sin-a", o.x < 16); o.c.classList.toggle("sin-b", o.x > 84);
+    var an = o.c.clientWidth || 1000; o.c.classList.toggle("sin-a", o.x * an < 14500); o.c.classList.toggle("sin-b", (100 - o.x) * an < 14500);
     o.m.setAttribute("aria-valuenow", String(Math.round(o.x)));
     o.m.setAttribute("aria-valuetext", T(Math.round(o.x) + " % como llega, " + Math.round(100 - o.x) + " % como sale", Math.round(o.x) + "% as it comes in, " + Math.round(100 - o.x) + "% as it goes out"));
   }

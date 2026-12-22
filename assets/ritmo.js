@@ -50,13 +50,20 @@
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.dataset.wa || a.hasAttribute("data-open") || a.hasAttribute("data-ayuda") || a.hasAttribute("data-entry")) return;
     var m = d.getElementById(a.getAttribute("href").slice(1)); if (!m || !/^(SECTION|MAIN)$/.test(m.tagName) || m.classList.contains("area") || calma() || !d.startViewTransition || Math.abs(m.getBoundingClientRect().top) < innerHeight * 2) return;
     e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); html.classList.add("vt-salto");
-    d.startViewTransition(function () { m.scrollIntoView({ behavior: "instant", block: "start" }); if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }).finished.finally(function () { html.classList.remove("vt-salto"); });
+    var vt = d.startViewTransition(function () { m.scrollIntoView({ behavior: "instant", block: "start" }); if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }); vt.ready.catch(function () {}); vt.finished.finally(function () { html.classList.remove("vt-salto"); });
   });
 
   /* ---------- botones flotantes: WhatsApp se esconde donde ya hay uno a la vista; el del chat vive en ayuda.js ---------- */
   var hay = new Set(), iw = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? hay.add(e.target) : hay.delete(e.target); }); html.classList.toggle("sin-wa", hay.size > 0); });
-  $("[data-ctas], .roja, footer, .cinta-b, .cta-linea, .sector-cta, .offer-cta").forEach(function (x) { iw.observe(x); });
+  $(".hero-wa, .roja, footer, .cta-linea, .sector-cta, .offer-cta").forEach(function (x) { iw.observe(x); });
 
-  /* ---------- laboratorio en teléfono: cinco demos y el resto a un toque ---------- */
-  var mas = d.querySelector("[data-lab-mas]"); if (mas) mas.addEventListener("click", function () { var g = d.querySelector(".lab-grid"); g.classList.remove("es-corta"); var q = g.children[5]; q && q.querySelector("a").focus({ preventScroll: true }); });
+  /* ---------- en teléfono, los botones flotantes se apartan al bajar y vuelven al subir o al quedarse quieto; sobre el rojo se pintan al revés ---------- */
+  var y0 = w.scrollY, acum = 0, reposo = 0; w.addEventListener("scroll", function () { clearTimeout(reposo); reposo = setTimeout(function () { html.classList.remove("va-bajando"); acum = 0; }, 900); var y = w.scrollY, k = y - y0; y0 = y; acum = k * acum > 0 ? acum + k : k; if (Math.abs(acum) > 24) html.classList.toggle("va-bajando", acum > 0 && y > 300); }, { passive: true });
+  var pu = d.querySelector(".puertas"); if (pu) new IntersectionObserver(function (es) { html.classList.toggle("en-puertas", es[es.length - 1].isIntersecting); }).observe(pu);
+  // en teléfono los flotantes tampoco tapan los controles de una demo
+  var mb = new Set(), im = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? mb.add(e.target) : mb.delete(e.target); }); html.classList.toggle("en-mandos", mb.size > 0); }, { rootMargin: "-55% 0px 0px 0px" }); d.querySelectorAll(".mesa-b").forEach(function (m) { im.observe(m); });
+  var rojo = d.querySelector(".roja"); if (rojo) new IntersectionObserver(function (es) { html.classList.toggle("sobre-rojo", es[es.length - 1].isIntersecting); }, { rootMargin: "-86% 0px -4% 0px" }).observe(rojo);
+
+  /* ---------- «Un mapa de tu lugar»: lleva lo escrito al armador de láminas ---------- */
+  $("[data-mapa]").forEach(function (f) { var c = f.elements.q, es = c.placeholder, dice = function () { c.placeholder = html.dataset.lang === "en" ? c.dataset.phEn : es; }; dice(); d.addEventListener("estudio:lang", dice); f.addEventListener("submit", function (e) { e.preventDefault(); var q = f.elements.q.value.trim(); w.location.href = "mapas.html" + (html.dataset.lang === "en" ? "?lang=en&" : "?") + "q=" + encodeURIComponent(q) + "#arma"; }); });
 })(document, window);
