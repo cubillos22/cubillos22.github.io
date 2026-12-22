@@ -61,7 +61,7 @@
   var y0 = w.scrollY, acum = 0, reposo = 0; w.addEventListener("scroll", function () { clearTimeout(reposo); reposo = setTimeout(function () { html.classList.remove("va-bajando"); acum = 0; }, 900); var y = w.scrollY, k = y - y0; y0 = y; acum = k * acum > 0 ? acum + k : k; if (Math.abs(acum) > 24) html.classList.toggle("va-bajando", acum > 0 && y > 300); }, { passive: true });
   var pu = d.querySelector(".puertas"); if (pu) new IntersectionObserver(function (es) { html.classList.toggle("en-puertas", es[es.length - 1].isIntersecting); }).observe(pu);
   // en teléfono los flotantes tampoco tapan los controles de una demo
-  var mb = new Set(), im = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? mb.add(e.target) : mb.delete(e.target); }); html.classList.toggle("en-mandos", mb.size > 0); }, { rootMargin: "-55% 0px 0px 0px" }); d.querySelectorAll(".mesa-b").forEach(function (m) { im.observe(m); });
+  var mb = new Set(), im = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? mb.add(e.target) : mb.delete(e.target); }); html.classList.toggle("en-mandos", mb.size > 0); }, { rootMargin: "-55% 0px 0px 0px" }); d.querySelectorAll(".mesa-b,.ru-ctl").forEach(function (m) { im.observe(m); });
   var rojo = d.querySelector(".roja"); if (rojo) new IntersectionObserver(function (es) { html.classList.toggle("sobre-rojo", es[es.length - 1].isIntersecting); }, { rootMargin: "-86% 0px -4% 0px" }).observe(rojo);
 
   /* ---------- «Un mapa de tu lugar»: lleva lo escrito al armador de láminas ---------- */

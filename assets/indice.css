@@ -1,0 +1,70 @@
+/* Archivo como índice de hojas (assets/indice.js). Sin JavaScript queda el acordeón de fichas de siempre. */
+html:not(.js) .idx{display:none}
+html.js .area-acc{display:none}
+.idx{display:grid;grid-template-columns:minmax(270px,.42fr) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:stretch}
+.idx-f{display:flex;flex-direction:column;border-bottom:1px solid var(--soft)}
+.idx-f>button{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:6px 14px 6px 0;border:0;border-top:1px solid var(--soft);background:none;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .18s var(--out),color .18s var(--out),padding .28s var(--out)}
+.idx-f>button b{font:600 19px/1.15 var(--display);letter-spacing:-.015em}.idx-f>button small{flex:none;font:600 15px/1 var(--text);font-variant-numeric:tabular-nums;color:var(--muted)}
+.idx-f>button[aria-pressed=true]{background:var(--ink);color:var(--bg);padding-left:14px}.idx-f>button[aria-pressed=true] small{color:inherit}
+.idx-f>button:active{scale:.985}.idx-f>button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+@media(hover:hover) and (pointer:fine){.idx-f>button:not([aria-pressed=true]):hover{color:var(--red);padding-left:8px}}
+.idx-p{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}.idx-p[hidden]{display:none}
+.idx-d p{max-width:62ch;min-height:1.5em;margin:0 0 16px;font-size:17px;line-height:1.5}
+.idx-g{--c:4;--f:2;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--f),1fr);min-height:clamp(480px,64svh,640px);gap:4px;transition:grid-template-columns .4s var(--out),grid-template-rows .4s var(--out)}
+.hj{position:relative;display:block;min-width:0;min-height:0;overflow:hidden;background:#191919;color:#fff;text-decoration:none}.hj[hidden]{display:none}
+.hj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hj-c{display:none}
+.hj[data-mb]::after{content:"";position:absolute;right:10px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #fff}
+.hj-t{position:absolute;left:0;right:0;bottom:0;padding:56px 14px 13px;background:linear-gradient(0deg,rgba(0,0,0,.94),rgba(0,0,0,.78) 52%,transparent)}
+.hj-t b{display:block;max-width:26ch;font:700 17px/1.16 var(--display);letter-spacing:-.015em;text-wrap:balance}.hj-t small{display:none}
+/* las que no tienen foto son una tarjeta de letra grande, no un recuadro vacío */
+.hj-n{background:#f4f4f4;color:#0b0b0b}html:not([data-theme=dark]) .hj-n{background:#e9e9e9}
+.hj-n .hj-t{top:0;display:block;padding-top:16px;background:none;transition:background-color .2s var(--out),color .2s var(--out)}.hj-n .hj-t b{font-size:clamp(20px,1.75vw,27px);line-height:1.08;letter-spacing:-.025em;text-wrap:pretty}
+.idx-m{display:none}
+.hj-t p{display:none}
+@media(min-width:1000px){.hj-n .hj-t{display:flex;flex-direction:column;justify-content:space-between;gap:12px}.hj-n .hj-t p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;margin:0;font:400 15px/1.42 var(--text)}.idx-g[data-f="1"] .hj-n .hj-t p{-webkit-line-clamp:12;font-size:17px}.idx-g[data-n="4"] .hj-n .hj-t p{font-size:16px}}
+.is-ancha .hj-t b{font-size:22px}
+@media(hover:hover) and (pointer:fine){.hj-n:hover .hj-t{background:var(--red);color:#fff}}
+.hj:focus-visible{outline:3px solid var(--red);outline-offset:-3px;z-index:2}
+@media(max-width:999px){
+ .idx{display:block}.idx-f{display:block}.idx-f>button{width:100%;min-height:54px}.idx-f>button b{font-size:20px}
+ .idx-p{display:block;padding:14px 0 26px}.idx-m:not([hidden]){display:block;width:100%;min-height:52px;margin-top:12px;border:1px solid var(--ink);background:none;color:var(--ink);font:600 16px var(--text);cursor:pointer}.idx-m:active{scale:.985}.idx-g{grid-template-rows:none;min-height:0}.hj{aspect-ratio:4/3}.is-ancha{aspect-ratio:2/1}
+}
+@media(max-width:640px){.idx-g{gap:3px;margin-inline:calc(-1*var(--g))}.hj{aspect-ratio:1}.is-ancha{aspect-ratio:16/9}.hj-t{padding:44px 11px 11px}.hj-t b{font-size:15.5px}.hj-n .hj-t{padding-top:12px}.hj-n .hj-t b{font-size:20px}.is-ancha .hj-t b{font-size:19px}}
+@media(max-width:350px){.hj-t b{font-size:14px;letter-spacing:-.02em}.hj-n .hj-t b{font-size:16px}.is-ancha .hj-t b{font-size:17px}}
+.calm .idx-g{transition:none}
+
+/* ---------- la hoja de una pieza ---------- */
+html.hoja-on{overflow:hidden}
+.hoja{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:hidden}
+.hoja[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.hoja::backdrop{background:#000}
+.hoja header{display:flex;align-items:center;gap:18px;padding:10px clamp(16px,2.4vw,36px);border-bottom:1px solid var(--soft)}
+.ho-n{display:flex;align-items:center;gap:12px;min-width:0;margin:0;font:500 15px var(--text)}.ho-n b{padding:5px 8px;background:var(--red);color:#fff;font:800 15px/1 var(--display);font-variant-numeric:tabular-nums}.ho-n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ho-m{display:flex;align-items:center;gap:10px;margin-left:auto;font:500 15px var(--text);font-variant-numeric:tabular-nums}.ho-m span{min-width:3.6em;text-align:center}
+.ho-m button,.ho-x{display:grid;place-items:center;min-width:44px;height:44px;padding:0;border:1px solid var(--soft);background:none;color:var(--ink);cursor:pointer;font:600 15px var(--text)}
+.ho-x{padding:0 18px;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ho-m svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+@media(hover:hover){.ho-m button:hover{border-color:var(--red);background:var(--red);color:#fff}.ho-x:hover{background:var(--red);border-color:var(--red);color:#fff}}
+.ho-c{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(380px,1fr);min-height:0}
+.ho-v{position:relative;min-height:0;overflow:hidden;background:#000}
+.ho-v>img,.ho-v>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ho-v.mesa-p>img{object-fit:cover}
+.ho-foto>img{cursor:zoom-in;transition:transform .45s var(--out)}.ho-foto.is-cerca>img{transform:scale(2.6);cursor:zoom-out}
+.ho-lupa{position:absolute;left:0;bottom:0;min-height:48px;padding:0 20px;border:0;background:#fff;color:#0b0b0b;font:600 15px var(--text);cursor:pointer}
+.ho-video .mesa-ya{inset:0 auto auto 0;width:auto;height:auto}
+.ho-letra{display:grid;align-items:end;padding:clamp(20px,3vw,48px);background:var(--red);color:#fff}
+.ho-letra p{margin:0;font:800 clamp(44px,6.6vw,120px)/.96 var(--display);letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere}
+.ho-f{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,2.6vw,40px) clamp(18px,2.6vw,40px) 40px}
+.ho-f h2{margin:0 0 14px;font:700 clamp(26px,2.3vw,36px)/1.08 var(--display);letter-spacing:-.03em;text-wrap:balance}
+.ho-f .sum{font-size:18px;line-height:1.5}
+.ho-f .info{padding:0}.ho-f .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:22px}.ho-f .spec dd{font-size:15px;line-height:1.4}.ho-f .spec dt{font-size:13px;letter-spacing:0;text-transform:none}
+.ho-f .car{display:block;margin-top:6px;font-size:16px}.ho-f .car div{display:block;padding:14px 0;border-top:1px solid var(--soft)}.ho-f .car dt{margin-bottom:4px;font:700 16px var(--display)}.ho-f .car dd{margin:0;line-height:1.52}
+.ho-f .car .limit dt{color:var(--red)}html[data-theme=dark] .ho-f .car .limit dt{color:#ff6a62}
+.ho-p{margin:22px 0 0}.ho-w.ho-w{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border:0;background:#0b7a3b;color:#fff;font:600 16px var(--text)}.ho-w svg{width:22px;height:22px;fill:currentColor}
+@media(max-width:900px){
+ .hoja header{gap:10px;padding:8px 12px}.ho-n span{display:none}.ho-c{display:block;overflow-y:auto;overscroll-behavior:contain}.ho-v{height:min(56svh,520px)}.ho-v.is-viva,.ho-v.is-carga{height:min(74svh,640px)}.ho-letra{height:auto;min-height:34svh}.ho-f{overflow:visible;padding-bottom:64px}.ho-w.ho-w{width:100%;justify-content:center}
+}
+html.vt-hoja::view-transition-group(hoja-img){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+html.vt-hoja::view-transition-old(root),html.vt-hoja::view-transition-new(root){animation-duration:.28s}
+@media print{html.js .area-acc{display:block}.idx{display:none}}

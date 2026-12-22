@@ -138,7 +138,14 @@ html[data-lang=en] .directo .d-mail{order:-1}html[data-lang=en] .brief .btn.soli
 
 /* ---------- botones flotantes ---------- */
 @media(min-width:641px) and (max-width:1060px){.lang-toggle{margin-left:auto}}
+.wa-c{display:none}
+/* teléfono: una sola barra abajo en vez de dos botones encima del contenido */
+@media(max-width:640px){.float-cta.float-cta,.wa-float.wa-float{left:0;right:50%!important;bottom:0;width:auto;height:calc(52px + env(safe-area-inset-bottom));min-height:0;padding:0 0 env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:0;font:700 16px/1 var(--text);color:#fff;box-shadow:none}.wa-float.wa-float{left:50%;right:0!important}
+ .float-cta.float-cta>span,.float-cta.float-cta{font-size:16px}.float-cta.float-cta svg,.wa-float.wa-float svg{width:22px;height:22px;flex:none}.wa-float .wa-tip{display:none}.wa-float .wa-c{display:block}.float-cta.float-cta:not(.is-shown){transform:translateY(100%)}
+ html.sin-wa .float-cta.float-cta{right:0!important}.ay-inv.ay-inv{bottom:calc(64px + env(safe-area-inset-bottom));right:12px;left:12px;width:auto}.ay-inv::after{left:25%;right:auto}body{padding-bottom:calc(52px + env(safe-area-inset-bottom))}}
 @media(max-width:640px){html:is(.en-puertas,.en-mandos) :is(.float-cta.float-cta.is-shown,.wa-float){transform:translateY(150px);visibility:hidden}
  .brief-chips{gap:7px}.brief-chips button{min-height:44px;padding:7px 11px}.brief-g{gap:10px}}
 html.sobre-rojo .float-cta.float-cta{background:#0b0b0b;border-color:#0b0b0b;color:#fff}
 @media(max-width:640px){html.va-bajando:not(.ay-open) :is(.float-cta.float-cta.is-shown,.wa-float){transform:translateY(150px);visibility:hidden;transition:transform .28s,visibility .28s}}
+/* teléfonos de 320 px: la cabecera entra completa*/
+@media(max-width:350px){.top.top{gap:5px;padding-inline:10px}.top .find-btn,.top .light-toggle,.top .menu-btn,.top :is(.lang-toggle,.lang-toggle *){margin-inline:0}}

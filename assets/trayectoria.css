@@ -77,7 +77,15 @@ html[data-theme=dark] .parada .cu{color:#ff6a62}
 .parada .cif>span{color:var(--muted);font-size:15px}
 @keyframes pl-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 html.calm .plano.is-on .parada.is-on{animation:none}
-@media(max-width:760px){.parada{grid-template-columns:1fr}.plano.is-on .parada.is-on{grid-template-columns:1fr;min-height:0;gap:14px}.plano.is-on .parada img{order:-1;aspect-ratio:16/9}.plano-pie p{font-size:13px}.plano-pie button{padding:0 14px}}
+.par-c,.par-d{display:contents}.par-b,.pv{display:none}
+@media(max-width:760px){.parada{grid-template-columns:1fr}
+ .plano.is-on :is(.plano-mapa,.plano-pie){display:none}.plano.is-on .paradas{position:relative;margin-top:18px}.plano.is-on .parada,.plano.is-on .parada.is-on{display:block;min-height:0;padding:0 0 0 84px;border:0;animation:none}
+ .par-b{display:grid;grid-template-columns:5.1rem minmax(0,1fr) 22px;align-items:center;gap:8px;width:100%;min-height:52px;padding:0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:600 16px/1.2 var(--text);cursor:pointer}.par-b b{font:800 15px/1.2 var(--display);color:var(--muted);font-variant-numeric:tabular-nums}.par-b::after{content:"";width:16px;height:16px;justify-self:end;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat;transition:rotate 220ms cubic-bezier(.23,1,.32,1)}.abre .par-b::after{rotate:135deg}.abre .par-b{border-color:transparent;font-weight:800}.par-b:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+ .plano.is-on .par-c{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 300ms cubic-bezier(.23,1,.32,1),visibility 300ms}.plano.is-on .abre .par-c{grid-template-rows:1fr;visibility:visible}.plano.is-on .par-d{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}.abre .par-d{padding-top:10px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+ .plano.is-on .parada .par-d img{order:-1;aspect-ratio:16/9}.plano.is-on .par-d .cu{display:none}.plano.is-on .parada h4{font-size:1.4rem}.plano.is-on .parada p{font-size:16px}
+ .pv{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.pv .pl{stroke-width:4.5}.pv .pl4b{stroke-width:2;stroke-dasharray:5 6}.pv .pl5{stroke-width:4;stroke-dasharray:.5 8}.pv .pt{fill:var(--bg);stroke:var(--ink);stroke-width:2.6}.pv .tren{transition:transform 420ms cubic-bezier(.77,0,.175,1)}.pv .tren rect{stroke-width:2}.pv .tren path{stroke-width:1.8}
+ html.calm .plano .par-c,html.calm .pv .tren,html.calm .par-b::after{transition:none}}
+@media print{.par-b,.pv{display:none!important}.plano.is-on .par-c,.plano.is-on .par-d{display:contents;visibility:visible}}
 @media print{.plano-mapa,.plano-pie,.nombre-f{display:none}.plano.is-on .parada{display:grid}}
 
 /* Formación: un plano predial donde cada lote mide lo que lleva (1 curso = 1 unidad de área) */

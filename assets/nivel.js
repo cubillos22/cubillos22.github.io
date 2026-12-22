@@ -63,7 +63,7 @@
   });
   if (openAll) openAll.addEventListener("click", () => { const open = !areas.every(isOpen); areas.forEach(s => setOpen(s, open, false)); });
   function goTo(id, smooth) {
-    const el = id && d.getElementById(id); if (!el) return false;
+    const el = !window.Hoja && id && d.getElementById(id); if (!el) return false;   // con el índice de hojas (indice.js) el acordeón no se ve
     const sec = el.closest(".archive .area"); if (!sec) return false;
     if (!isOpen(sec)) setOpen(sec, true, false);
     requestAnimationFrame(() => el.scrollIntoView({ behavior: smooth && !reduce ? "smooth" : "auto", block: "start" }));
@@ -73,6 +73,7 @@
   d.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.hasAttribute("data-wa") || a.hasAttribute("data-wab")) return;
     const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    if (window.Hoja && window.Hoja.abre(id)) { e.preventDefault(); return; }
     if (goTo(id, true)) { e.preventDefault(); history.pushState(null, "", "#" + id); }
   });
   addEventListener("hashchange", () => goTo(hashId(), false));

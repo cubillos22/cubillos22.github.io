@@ -8,7 +8,7 @@
   var N = "#0b0b0b", B = "#f6f6f4", R = "#E2231A", FUENTE = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/", KMS = [6, 10, 16, 25, 40, 65, 100, 160, 260, 420, 700];
   var ESTILOS = { curvas: ["curvas de nivel", "contour lines"], perfiles: ["perfiles", "ridgelines"], tinta: ["una sola tinta", "single ink"], color: ["relieve a color", "colour relief"] };
   var cv = $("canvas"), cx = cv.getContext("2d"), W = cv.width, H = cv.height, chico = matchMedia("(max-width:700px)").matches, dice = $(".ar-dice"), campo = $("[name=donde]"), tit = $("[name=titulo]"), lista = $(".ar-lista");
-  var E = EN() ? { t: "Mount Rainier", la: 46.853, lo: -121.76, km: 40, e: "curvas" } : { t: "Salento", la: 4.655, lo: -75.49, km: 40, e: "curvas" }, vez = 0, vista = null, puesto = false, inicio = true;
+  var E = EN() ? { t: "Mount Rainier", la: 46.853, lo: -121.76, km: 40, e: "curvas" } : { t: "Salento", la: 4.655, lo: -75.49, km: 40, e: "curvas" }, vez = 0, vista = null, puesto = false, inicio = true, malla3 = null, H3 = null, alza = false;
 
   /* lo que venga en la dirección: ?m=lat,lon,km,estilo&t=título */
   (function () { var q = new URLSearchParams(location.search), m = (q.get("m") || "").split(","); if (m.length < 4) return; var a = +m[0], o = +m[1], k = +m[2]; if (!(Math.abs(a) <= 80 && Math.abs(o) <= 180 && k >= 4 && k <= 900 && ESTILOS[m[3]])) return; E = { t: (q.get("t") || "").slice(0, 26), la: a, lo: o, km: k, e: m[3] }; puesto = true; inicio = false; })();
@@ -76,11 +76,34 @@
     cx.fillStyle = f[1]; cx.textBaseline = "alphabetic"; do { cx.font = "800 " + px + "px Jost, Arial, sans-serif"; px -= 4; } while (px > 36 && cx.measureText(t).width > W * .85); cx.fillText(t, W * .075 - 3, H * .93);
     cx.font = "500 25px Archivo, Arial, sans-serif"; cx.fillText((vista ? vista.nota + ". " : "") + grados(), W * .077, H * .9655);
   }
+  /* ---------- la misma lámina, levantada con sus alturas (assets/terreno.js, se pide solo si hace falta) ---------- */
+  var bz = $("[data-alza]"), cz = $(".ar-z"), luz = $("[name=luz]"), motor = null, zx = null, zy = 0;
+  function trae3() { return motor || (motor = new Promise(function (si, no) { var s = d.createElement("script"); s.src = raiz.dataset.motor; s.onload = si; s.onerror = function () { motor = null; no(new Error("motor")); }; d.head.appendChild(s); })); }
+  function levanta(otra) {
+    if (!malla3) return; trae3().then(function () {
+      if (!alza) return; if (!H3) { cz.hidden = false; H3 = window.Terreno(cz, { chico: chico, plana: true, fov: 30, quieto: quieta }); if (!H3) throw new Error("sin WebGL2"); var e = H3.e; e.ds = 5.2; e.dst = 5.9; e.el = 80; e.elt = 47; e.az = 0; e.azt = -20; }
+      cz.hidden = false; var m = malla3, v = m[3], n = new Float32Array(m[0].length), r = rango(m[0]); for (var i = 0; i < n.length; i++) n[i] = Math.max(0, m[0][i]);
+      if (otra) { H3.e.K = 0; } H3.alturas(suave(n, m[1], m[2], 1), m[1], m[2], E.km, { hoja: [1, H / W], marco: [v[0] / W * 2 - 1, (H - 2 * (v[1] + v[3])) / W, (v[0] + v[2]) / W * 2 - 1, (H - 2 * v[1]) / W], alto: .2, base: r[0] }); H3.papel(cv); H3.relieve(1); H3.tarde(+luz.value / 100); H3.activo(true); raiz.classList.add("alzada"); raiz.dataset.alzada = E.t; di2();
+    }).catch(function (x) { alza = false; cz.hidden = true; marca3(); di(T("Este navegador no puede mostrar el relieve en 3D. La lámina plana sí funciona.", "This browser cannot show the relief in 3D. The flat print still works.")); });
+  }
+  function baja3() { if (H3) { H3.relieve(0); H3.e.elt = 88; H3.e.azt = 0; H3.e.dst = 5.2; H3.pide(); setTimeout(function () { if (!alza) { cz.hidden = true; H3.activo(false); raiz.classList.remove("alzada"); H3.e.elt = 47; H3.e.azt = -20; H3.e.dst = 5.9; } }, quieta() ? 0 : 650); } }
+  function quieta() { return html.classList.contains("calm") || matchMedia("(prefers-reduced-motion:reduce)").matches && localStorage.getItem("motion") !== "1"; }
+  function marca3() { bz.setAttribute("aria-pressed", String(alza)); $(".ar-luz").hidden = !alza; }
+  function di2() { cz.setAttribute("aria-label", T("La misma lámina con el relieve levantado: ", "The same print with its relief raised: ") + (E.t || grados())); }
+  bz.addEventListener("click", function () { alza = !alza; bz.dataset.tocado = "1"; marca3(); alza ? levanta() : baja3(); });
+  luz.addEventListener("input", function () { if (H3) H3.tarde(+luz.value / 100); });
+  cz.addEventListener("pointerdown", function (e) { if (e.button) return; zx = e.clientX; zy = e.clientY; try { cz.setPointerCapture(e.pointerId); } catch (x) {} });
+  cz.addEventListener("pointermove", function (e) { if (zx === null || !H3) return; H3.e.azt -= (e.clientX - zx) * .35; if (e.pointerType !== "touch") H3.e.elt = Math.max(16, Math.min(88, H3.e.elt + (e.clientY - zy) * .25)); zx = e.clientX; zy = e.clientY; H3.pide(); });
+  ["pointerup", "pointercancel"].forEach(function (n) { cz.addEventListener(n, function () { zx = null; }); });
+  cz.addEventListener("keydown", function (e) { var m = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, 6], ArrowDown: [0, -6] }[e.key]; if (!m || !H3) return; e.preventDefault(); H3.e.azt += m[0]; H3.e.elt = Math.max(16, Math.min(88, H3.e.elt + m[1])); H3.pide(); });
+  new IntersectionObserver(function (es) { if (H3) H3.activo(es[0].isIntersecting && alza); }).observe(cv);
+  // la primera vez se levanta sola, para que se vea que se puede
+  var ob3 = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; ob3.disconnect(); if (quieta() || (navigator.connection || {}).saveData) return; var n = 0; (function mira() { if (bz.dataset.tocado) return; if (vista) setTimeout(function () { if (!bz.dataset.tocado) { alza = true; marca3(); levanta(); } }, 1100); else if (n++ < 80) setTimeout(mira, 150); })(); }, { threshold: .5 }); ob3.observe(cv);
   function di(x) { dice.textContent = x; }
   function hacer() {
     var yo = ++vez, v = ventana(), gw = chico ? 340 : 500, gh = Math.round(gw * v[3] / v[2]); raiz.classList.add("pide"); di(T("Dibujando…", "Drawing…"));
     return Promise.all([malla(E.la, E.lo, E.km, gw, gh), d.fonts ? Promise.all([d.fonts.load("800 60px Jost"), d.fonts.load("500 25px Archivo")]).catch(function () {}) : 0]).then(function (x) {
-      if (yo !== vez) return; var z = x[0], r = rango(z), dif = Math.round(r[1] - r[0]); vista = E.e === "curvas" ? curvas(z, gw, gh, v[2], v[3], r) : E.e === "perfiles" ? perfiles(z, gw, gh, v[2], v[3], r) : sombra(z, gw, gh, v[2], v[3], r, E.e === "color"); pinta(); raiz.classList.remove("pide");
+      if (yo !== vez) return; var z = x[0], r = rango(z), dif = Math.round(r[1] - r[0]); vista = E.e === "curvas" ? curvas(z, gw, gh, v[2], v[3], r) : E.e === "perfiles" ? perfiles(z, gw, gh, v[2], v[3], r) : sombra(z, gw, gh, v[2], v[3], r, E.e === "color"); malla3 = [z, gw, gh, v]; pinta(); raiz.classList.remove("pide"); avisa(); if (alza) levanta(true);
       cv.setAttribute("aria-label", T("Lámina de ", "Print of ") + (E.t || grados()) + ", " + ESTILOS[E.e][EN() ? 1 : 0]); var nf = new Intl.NumberFormat(EN() ? "en-US" : "es-CO");
       di(dif < 60 ? T("Aquí el terreno es casi plano: solo cambia " + dif + " m. Para este lugar queda mejor un mapa de calles; pídelo igual y te digo cómo se vería.", "The ground here is almost flat: it only changes by " + dif + " m. A street map suits this place better; ask anyway and I will tell you how it would look.") : T("Se ven " + ancho() + " de lado a lado. El terreno va de " + nf.format(Math.round(r[0])) + " a " + nf.format(Math.round(r[1])) + " metros.", "You are looking at " + ancho() + " from side to side. The ground goes from " + nf.format(Math.round(r[0])) + " to " + nf.format(Math.round(r[1])) + " metres."));
       raiz.dataset.listo = E.e + "|" + E.la.toFixed(3) + "|" + E.km;
@@ -96,7 +119,7 @@
   $$("[data-km]").forEach(function (b) { b.addEventListener("click", function () { acerca(+b.dataset.km); }); });
   $$("[data-m]").forEach(function (b) { b.addEventListener("click", function () { var m = b.dataset.m.split(","); mueve(m[0] * .22, m[1] * .22); }); });
   $$("[data-l]").forEach(function (b) { b.addEventListener("click", function () { var l = JSON.parse(EN() ? b.dataset.lEn : b.dataset.l); campo.value = ""; ir(l); }); });
-  tit.addEventListener("input", function () { E.t = tit.value; inicio = false; pinta(); });
+  tit.addEventListener("input", function () { E.t = tit.value; inicio = false; pinta(); avisa(); if (H3 && alza) H3.papel(cv); });
   cv.addEventListener("keydown", function (e) { var m = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .12], ArrowDown: [0, -.12] }[e.key]; if (m) { e.preventDefault(); mueve(m[0], m[1]); } else if (e.key === "+" || e.key === "=") acerca(-1); else if (e.key === "-") acerca(1); });
   var x0 = null, y0 = 0, dx = 0, dy = 0;
   cv.addEventListener("pointerdown", function (e) { if (e.button || !vista) return; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
@@ -128,7 +151,10 @@
 
   /* ---------- pedido: el mensaje lleva un enlace que abre esta misma lámina ---------- */
   function enlace() { return "https://cubillos22.github.io/mapas.html?" + (EN() ? "lang=en&" : "") + "m=" + E.la.toFixed(4) + "," + E.lo.toFixed(4) + "," + E.km + "," + E.e + "&t=" + encodeURIComponent((E.t || "").trim()) + "#arma"; }
-  $$("[data-pide]").forEach(function (b) { b.addEventListener("click", function () { if (window.Mapas) window.Mapas.pide({ t: (E.t || "").trim(), es: "lámina en " + ESTILOS[E.e][0].replace("perfiles", "perfiles de montaña") + ", " + ancho() + " de ancho", en: ESTILOS[E.e][1] + " print, " + ancho() + " wide", u: enlace }); }); });
+  function avisa() { d.dispatchEvent(new Event("mapas:lamina")); }
+  function que(en) { return en ? ESTILOS[E.e][1] + " print, " + ancho() + " wide" : "lámina en " + ESTILOS[E.e][0].replace("perfiles", "perfiles de montaña") + ", " + ancho() + " de ancho"; }
+  window.Arma = { titulo: function () { return (E.t || "").trim() || grados(); }, que: que, enlace: enlace };     // lo usa pared.js
+  $$("[data-pide]").forEach(function (b) { b.addEventListener("click", function () { if (window.Mapas) window.Mapas.pide({ t: (E.t || "").trim(), es: que(), en: que(1), u: enlace }); }); });
   d.addEventListener("mapas:lang", function () { if (inicio) { E = EN() ? { t: "Mount Rainier", la: 46.853, lo: -121.76, km: 40, e: E.e } : { t: "Salento", la: 4.655, lo: -75.49, km: 40, e: E.e }; } marca(); if (vista) hacer(); });
   marca(); pinta(); var ob = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { ob.disconnect(); hacer(); } }, { rootMargin: "500px 0px" }); ob.observe(raiz); if (puesto) addEventListener("load", function () { setTimeout(function () { raiz.scrollIntoView(); }, 60); }, { once: true });
 })();

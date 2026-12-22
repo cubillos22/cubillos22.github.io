@@ -100,7 +100,7 @@ html.calm :is(.ay-inv,.float-cta){transition:none}
 @media(max-width:640px){
  .float-cta.float-cta{left:auto;width:52px;padding:0;justify-content:center}
  .float-cta svg{margin:0}
- .float-cta.float-cta span{display:none}
+ .float-cta.float-cta.float-cta.float-cta.float-cta span{max-width:none;margin-left:0;opacity:1}
 }
 @keyframes ay-sube{from{transform:translateY(100%)}}
 @media print{.ay,.ay-inv,.busca,.find-btn{display:none}}

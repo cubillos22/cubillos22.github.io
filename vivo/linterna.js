@@ -20,7 +20,7 @@ async function binario(u) {
   for (;;) { const { done, value } = await rd.read(); if (done) break; partes.push(value); n += value.length; $("barra").style.width = Math.min(96, 96 * n / PESO) + "%"; }
   const o = new Uint8Array(n); let k = 0; for (const p of partes) { o.set(p, k); k += p.length; } return o.buffer;
 }
-const [M, buf, D] = await Promise.all([fetch(P + "colegio-bim.json?v=11").then(r => r.json()), binario(P + "colegio-bim.bin?v=11"), fetch(P + "linterna.json?v=4").then(r => r.json())]);
+const [M, buf, D] = await Promise.all([fetch(P + "colegio-bim.json?v=12").then(r => r.json()), binario(P + "colegio-bim.bin?v=12"), fetch(P + "linterna.json?v=4").then(r => r.json())]);
 
 /* ---------- 3D ---------- */
 let R; try { R = new THREE.WebGLRenderer({ canvas: $("gl"), antialias: true, alpha: true, powerPreference: "high-performance" }); } catch (e) { falla(t("Este navegador no tiene 3D activo.", "This browser has no 3D support turned on.")); }

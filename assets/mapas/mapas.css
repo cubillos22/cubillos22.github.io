@@ -7,7 +7,7 @@ body{margin:0;background:#fff;color:var(--n);font:500 clamp(1.02rem,1.1vw,1.18re
 a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:3px solid var(--n);outline-offset:3px}.negro :focus-visible,.rojo :focus-visible{outline-color:#fff}
 .salta{position:absolute;left:-999px}.salta:focus{left:12px;top:12px;background:#fff;padding:.6em 1em;z-index:99}
-.caja{display:inline-block;background:var(--red);color:#fff;font:italic 900 1.45rem/1 var(--f);letter-spacing:-.03em;padding:.32em .5em .36em;text-decoration:none}
+.caja{display:inline-block;background:var(--red);color:#fff;font:italic 900 1.45rem/1 var(--f);letter-spacing:-.03em;padding:.42em .5em .46em;text-decoration:none}
 .b{display:inline-flex;align-items:center;gap:.5em;min-height:52px;padding:.6em 1.2em;background:var(--red);color:#fff;border:2px solid var(--red);font:700 1.06rem/1.1 "Archivo",Arial,sans-serif;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
 .b svg{width:22px;height:22px;flex:none}
 @media(hover:hover){.b:hover{background:var(--n);border-color:var(--n);color:#fff}}
@@ -32,7 +32,7 @@ h1{margin:0;font:900 clamp(3.5rem,8.4vw,9.4rem)/.86 var(--f);letter-spacing:-.05
 section:not(.tapa){padding:clamp(54px,7.4vw,118px) var(--m)}
 h2{margin:0;font:800 clamp(2.1rem,4.6vw,4.5rem)/.98 var(--f);letter-spacing:-.035em;text-wrap:balance;max-width:13em}
 .negro{background:var(--n);color:#fff}.rojo{background:var(--red);color:#fff}
-.nota{max-width:46em;font-size:.98rem;color:#565656}.negro .nota{color:#c4c4c4}
+.nota{max-width:40em;text-wrap:pretty;font-size:.98rem;color:#565656}.negro .nota{color:#c4c4c4}
 .cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:22px 40px;margin-bottom:clamp(26px,3.4vw,54px)}
 .fil{display:flex;border:2px solid var(--n)}.fil button{min-height:46px;padding:0 1.05em;border:0;background:#fff;font-weight:600}.fil button+button{border-left:2px solid var(--n)}.fil [aria-pressed=true]{background:var(--n);color:#fff}
 
@@ -43,7 +43,7 @@ h2{margin:0;font:800 clamp(2.1rem,4.6vw,4.5rem)/.98 var(--f);letter-spacing:-.03
 .obra button::before{content:none}.obra img{width:100%;aspect-ratio:5/7;object-fit:cover;background:#e4e4e4;transition:transform .6s var(--sale)}.o-3d img{aspect-ratio:auto;height:calc((100vw - 2*var(--m) - 11*clamp(14px,1.8vw,30px))/12*3*1.4 + 2*clamp(14px,1.8vw,30px)*1.4);object-position:50% 46%}
 .obra button{overflow:hidden}.ob-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;position:relative;background:#fff;padding-top:12px}.ob-t b{font:700 clamp(1.12rem,1.4vw,1.4rem)/1.15 var(--f);letter-spacing:-.01em}.ob-t small{font-size:.95rem;color:#565656}
 @media(hover:hover){.obra button:hover img{transform:scale(1.035)}.obra button:hover b{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.2em}}
-.tuyo{grid-column:span 6}.tuyo a{display:flex;flex-direction:column;justify-content:space-between;gap:30px;height:calc(100% - 38px);min-height:230px;padding:clamp(20px,2.4vw,38px);background:var(--red);color:#fff;text-decoration:none;transition:background .2s}.tuyo b{font:800 clamp(2.3rem,4.4vw,4.4rem)/.95 var(--f);letter-spacing:-.04em;max-width:7em}.tuyo span[lang]{font-weight:600}.tuyo b span[lang]{font-weight:800}.tuyo a>span{font-size:1.1rem;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+.tuyo{grid-column:1/-1}.tuyo a{display:flex;flex-direction:column;justify-content:space-between;gap:30px;height:calc(100% - 38px);min-height:230px;padding:clamp(20px,2.4vw,38px);background:var(--red);color:#fff;text-decoration:none;transition:background .2s}.tuyo b{font:800 clamp(2.3rem,4.4vw,4.4rem)/.95 var(--f);letter-spacing:-.04em}.tuyo span[lang]{font-weight:600}.tuyo b span[lang]{font-weight:800}.tuyo a>span{font-size:1.1rem;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
 @media(hover:hover){.tuyo a:hover{background:var(--n)}}
 .obra[hidden]{display:none}.muro.solo-lam .obra{grid-column:span 3}.muro.solo-3d .obra{grid-column:span 4}.muro.solo-lam .tuyo,.muro.solo-3d .tuyo{grid-column:1/-1}.muro.solo-lam .tuyo a,.muro.solo-3d .tuyo a{min-height:0}.muro.solo-3d img{height:auto;aspect-ratio:5/4}
 

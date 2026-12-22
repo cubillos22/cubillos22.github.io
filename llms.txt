@@ -33,7 +33,7 @@
 - [How long is one centimetre?](https://cubillos22.github.io/vivo/escala.html?lang=en): Bogotá at true scale on your screen, with a ruler. Zoom in and see why 1:25,000 stops being true.
 - [The flashlight](https://cubillos22.github.io/vivo/linterna.html?lang=en): A school in the dark and five questions that only light can answer. Move the lamp and come in.
 - [How much sun does each flat get?](https://cubillos22.github.io/vivo/edificio.html?lang=en): Pick a flat in a sample building, see its sun and its view by floor, and step inside.
-- [A school in BIM, with its city](https://cubillos22.github.io/vivo/colegio-bim.html?lang=en): 18,886 parts. Tap any of them to open its record.
+- [A school in BIM, with its city](https://cubillos22.github.io/vivo/colegio-bim.html?lang=en): 18,967 parts. Tap any of them to open its record.
 - [A studio flat you can walk through](https://cubillos22.github.io/vivo/apartaestudio.html?lang=en): Open doors, change walls and floors.
 - [Take the trees away](https://cubillos22.github.io/vivo/lidar.html?lang=en): A LiDAR cloud: keep only the ground.
 - [The university campus in 3D](https://cubillos22.github.io/vivo/campus3d.html?lang=en): 700,000 points from open data.

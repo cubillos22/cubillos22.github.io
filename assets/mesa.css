@@ -51,10 +51,10 @@ html:not(.js) :is(.mesa-fl,.mesa-pie){display:none}
  .mesa-lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,380px);column-gap:clamp(18px,1.8vw,32px)}
  .mesa-lab>.mesa-i{grid-column:2;grid-row:1;display:flex;flex-direction:column;height:min(74svh,760px);min-height:460px}
  .mesa-lab .mesa-l{flex:1;min-height:0;overflow-y:auto;padding-bottom:44px;-webkit-mask:linear-gradient(#000 calc(100% - 56px),transparent);mask:linear-gradient(#000 calc(100% - 56px),transparent);scrollbar-width:thin;scrollbar-color:#6b6b6b transparent}
- .mesa-lab .mesa-l a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px;padding:7px 10px 7px 0;border-left:4px solid transparent;transition:background-color .2s,border-color .2s}
+ .mesa-lab .mesa-l a{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px;padding:7px 10px 7px 6px;transition:background-color .2s}
  .mesa-lab .mesa-l span.m{aspect-ratio:16/10;overflow:hidden;background:#000}
  .mesa-lab .mesa-l b{font:600 16px/1.2 var(--display);letter-spacing:-.01em;color:#c9c9c9;text-wrap:balance}
- .mesa-lab .mesa-l a[aria-current=true]{border-color:var(--red);background:#1c1c1c}
+ .mesa-lab .mesa-l a[aria-current=true]{background:#1c1c1c}.mesa-lab .mesa-l a[aria-current=true] span.m{outline:3px solid var(--red)}
  .mesa-lab .mesa-l a[aria-current=true] b{color:#fff}
  .mesa-lab .mesa-l a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 }

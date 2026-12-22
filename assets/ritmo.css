@@ -345,3 +345,9 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
 @media(hover:hover){.offer-mapas a:hover{background:#fff;color:#0b0b0b}}
 /* Pie de la portada en teléfono: dice qué países se ven (en pantalla grande ya lo dice la primera frase) */
 .cap-cel{display:none}@media(max-width:640px){.hero .hero-map figcaption>.cap-cel{display:inline}}
+
+/* ---------- reglas de lectura (auditoría: tools/lab/reglas.mjs) ---------- */
+.lang-toggle .o,.hero-map span,.cap-live span,.idea-off span,.f-src :is(span,i),.trip-note span,.foot span,.mo-on span,.cap-cel span,.hj-c span{font-size:13px}
+:is(.pin,.pin-k) :is(.pin-k,.ig-k,span){font-size:13px;letter-spacing:0;text-transform:none}
+.thesis-base,.f-what,.rights,.lab-cr,.timeline p{max-width:70ch;text-wrap:pretty}
+.wa-float,.float-cta,.lang-toggle,.light-toggle,.find-btn{-webkit-tap-highlight-color:transparent}

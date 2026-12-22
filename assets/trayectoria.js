@@ -82,8 +82,25 @@
     pie.querySelector("[data-pl-ant]").addEventListener("click", function () { parar(); ir(act - 1); }); pie.querySelector("[data-pl-sig]").addEventListener("click", function () { parar(); ir(act + 1); });
     svg.addEventListener("keydown", function (e) { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); parar(); ir(act + (e.key === "ArrowRight" ? 1 : -1)); es[act].focus({ preventScroll: true }); });
     function medir() {                                                 // la ficha más alta fija el alto: cambiar de parada no mueve la página
-      var ol = pl.querySelector(".paradas"), h = 0, on = act; ol.style.minHeight = ""; li.forEach(function (l) { l.classList.remove("is-on"); }); li.forEach(function (l) { l.classList.add("is-on"); h = Math.max(h, l.offsetHeight); l.classList.remove("is-on"); }); ol.style.minHeight = h + "px"; li[Math.max(0, on)].classList.add("is-on");
+      var ol = pl.querySelector(".paradas"), h = 0, on = act; ol.style.minHeight = ""; if (cel.matches) return; li.forEach(function (l) { l.classList.remove("is-on"); }); li.forEach(function (l) { l.classList.add("is-on"); h = Math.max(h, l.offsetHeight); l.classList.remove("is-on"); }); ol.style.minHeight = h + "px"; li[Math.max(0, on)].classList.add("is-on");
     }
+    /* En el teléfono la misma línea va de arriba abajo: se ven todas las paradas y cada una se abre al tocarla */
+    var cel = w.matchMedia("(max-width:760px)"), ol0 = pl.querySelector(".paradas"), sv = el("svg", { "class": "pv", "aria-hidden": "true", width: "76" }), rutas = [], bot = [], pt = [], tv = null;
+    li.forEach(function (l, i) {
+      var c = d.createElement("div"), a = d.createElement("div"), b = d.createElement("button"); c.className = "par-c"; a.className = "par-d"; while (l.firstChild) a.appendChild(l.firstChild); c.appendChild(a); c.id = "parada-" + i; b.type = "button"; b.className = "par-b"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", c.id); l.appendChild(b); l.appendChild(c); bot.push(b);
+      b.addEventListener("click", function () { var on = !l.classList.contains("abre"); l.classList.toggle("abre", on); b.setAttribute("aria-expanded", String(on)); tv = i; pone(); });
+    });
+    function lee() { li.forEach(function (l, i) { var t = l._t[en() ? 1 : 0].join(" "); bot[i].textContent = ""; [["b", l.dataset[en() ? "anEn" : "an"]], ["span", t]].forEach(function (q) { var x = d.createElement(q[0]); x.textContent = q[1]; bot[i].appendChild(x); }); }); }
+    function vertical() {
+      if (!cel.matches) return; if (!sv.parentNode) { ol0.appendChild(sv); [].slice.call(g.children).forEach(function (r) { var q = r.getAttribute("d").slice(1).split("L").map(function (s) { s = s.split(" "); return [(s[0] - X0) / U, +s[1]]; }); rutas.push([el("path", { "class": r.getAttribute("class") }, sv), q]); }); li.forEach(function (l) { var db = l.dataset.doble; pt.push(db ? el("rect", { "class": "pt", width: 28, height: 14, rx: 7 }, sv) : el("circle", { "class": "pt", r: 6 }, sv)); }); sv._t = el("g", { "class": "tren" }, sv); el("rect", { x: -7, y: -13, width: 14, height: 26, rx: 5 }, sv._t); el("path", { d: "M-3 -7h6M-3 0h6" }, sv._t); }
+      var ys = li.map(function (l, i) { return l.offsetTop + bot[i].offsetHeight / 2; }), cs = li.map(function (l) { return +l.dataset.c; }), LX = function (y) { return 10 + (y - 95) * .2; };
+      function V(c) { for (var i = 0; i < cs.length - 1; i++) if (c <= cs[i + 1]) return ys[i] + (ys[i + 1] - ys[i]) * (c - cs[i]) / (cs[i + 1] - cs[i]); return ys[ys.length - 1]; }
+      sv.setAttribute("height", ol0.offsetHeight); rutas.forEach(function (r) { r[0].setAttribute("d", "M" + r[1].map(function (q) { return LX(q[1]).toFixed(1) + " " + V(q[0]).toFixed(1); }).join("L")); });
+      li.forEach(function (l, i) { var x = LX(Y[l.dataset.y]), p = pt[i]; if (l.dataset.doble) { p.setAttribute("x", LX(l.dataset.doble === "a" ? 104 : 244) - 14); p.setAttribute("y", ys[i] - 7); } else { p.setAttribute("cx", x); p.setAttribute("cy", ys[i]); } l._v = [l.dataset.doble ? LX(l.dataset.doble === "a" ? 104 : 244) : x, ys[i]]; }); pone(true);
+    }
+    function pone(ya) { if (!sv._t) return; var v = li[tv == null ? 0 : tv]._v; sv._t.style.transition = ya ? "none" : ""; sv._t.style.transform = "translate(" + v[0] + "px," + v[1] + "px)"; }
+    lee(); new ResizeObserver(vertical).observe(ol0); cel.addEventListener("change", function () { medir(); vertical(); }); d.addEventListener("estudio:lang", function () { lee(); vertical(); });
+    new IntersectionObserver(function (e, io) { if (!e[0].isIntersecting || !cel.matches) return; io.disconnect(); if (calma()) { tv = +pl.dataset.inicio || 0; return pone(true); } var i = 0, fin = +pl.dataset.inicio || 0; (function va() { if (tv !== null && tv !== i - 1) return; tv = i; pone(); if (i++ < fin) setTimeout(va, 190); })(); }, { rootMargin: "0px 0px -35% 0px" }).observe(ol0);
     pl.classList.add("is-on"); pie.hidden = false; rotulos(); var ini = +pl.dataset.inicio || 0; ir(ini, 0, true); medir();
     d.addEventListener("estudio:lang", function () { rotulos(); medir(); }); var rz; w.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(medir, 200); }); w.addEventListener("load", medir);
     // al llegar, el tren hace el recorrido completo una vez y se detiene en la parada de inicio

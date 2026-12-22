@@ -1,0 +1,81 @@
+/* «Combino mis pasiones»: la hoja sobre la mesa. El lienzo llena la sección; el título, las casillas y las cifras van encima de la mesa. */
+.rutas{--bg:#101011;--ink:#f7f7f5;--muted:#c9c9c6;--line:#77777a;position:relative;isolation:isolate;background:#0b0b0c;color:var(--ink);display:grid;grid-template-rows:0 minmax(560px,calc(100svh - 146px)) auto auto;overflow:clip}
+.ru-esc{grid-area:1/1/3/2;position:relative;z-index:0;min-height:0}
+.ru-esc canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-6px}
+.rutas.gira canvas{cursor:grabbing}
+.ru-esc canvas:focus-visible{outline:3px solid #fff}
+.ru-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity .5s ease;pointer-events:none}
+.con-3d .ru-foto{opacity:0}
+html:not(.no-js) .rutas:not(.sin-3d) .ru-foto{visibility:hidden}
+.ru-cab,.ru-ctl,.ru-pie{position:relative;z-index:1;pointer-events:none;width:100%;max-width:none;margin:0;padding-inline:var(--g)}
+.ru-cab>*,.ru-ctl button,.ru-ctl input,.ru-pie>*{pointer-events:auto}
+.ru-cab{grid-area:1/1/3/2;align-self:start;display:grid;gap:22px;justify-items:start;padding-top:clamp(56px,10vh,104px)}
+.ru-cab h2{font:800 clamp(44px,6.3vw,112px)/.88 var(--display);letter-spacing:-.035em;margin:0;text-wrap:balance;text-shadow:0 2px 26px rgba(0,0,0,.45)}
+.ru-cab p{margin:0;font-size:1.0625rem;line-height:1.5;max-width:31ch;text-wrap:pretty}
+.ru-ctl{grid-area:3/1;display:grid;min-width:0;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 28px;align-items:center;padding-block:14px 16px;background:#0b0b0c;pointer-events:auto}
+.ru-ts{display:flex;gap:4px 22px;white-space:nowrap}
+.ru-t{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0;background:none;border:0;color:inherit;font:600 1.1875rem/1 var(--display);cursor:pointer;transition:transform 160ms var(--out)}
+.ru-t svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
+.ru-t rect{fill:rgba(0,0,0,.35);transition:fill 160ms ease,stroke 160ms ease}
+.ru-t path{stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset 260ms var(--out)}
+.ru-t[aria-pressed=true] rect{fill:var(--red);stroke:var(--red)}
+.ru-t[aria-pressed=true] path{stroke-dashoffset:0}
+.ru-t:active,.ru-anios button:active,.ru-cam button:active,.ru-sube:active{transform:scale(.97)}
+.ru-anios{display:flex;align-items:center;gap:6px 10px;justify-self:center;white-space:nowrap}
+.ru-anios button{min-height:44px;padding:0 8px;background:none;border:0;color:var(--muted);font:600 1rem/1 var(--display);font-variant-numeric:tabular-nums;cursor:pointer;transition:color 160ms ease,transform 160ms var(--out);position:relative}
+.ru-anios span>button::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:#fff;opacity:.22;transition:opacity 160ms ease,background-color 160ms ease}
+.ru-anios button.ya{color:#fff}.ru-anios span>button.ya::after{background:var(--red);opacity:1}
+.ru-anios.off span>button.ya::after{background:#fff;opacity:.22}
+.ru-anios .ru-ya{color:#fff;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding-left:0}
+.ru-anios span{display:flex}
+.ru-cuenta{position:absolute;left:var(--g);bottom:calc(100% + 8px);margin:0;font:600 1rem/1.3 var(--display);font-variant-numeric:tabular-nums;color:#fff}
+.ru-mas{display:flex;align-items:center;gap:14px;justify-self:end}
+.ru-sube{white-space:nowrap}.ru-b,.sube .ru-a{display:none}.sube .ru-b{display:inline}
+.ru-cam{display:flex}.ru-cam button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer;transition:transform 160ms var(--out)}
+.ru-cam svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ru-viaje{display:none;grid-column:1/-1}
+.sube .ru-viaje{display:block}.sube :is(.ru-ts,.ru-anios,.ru-cam,.ru-cuenta){display:none}.ru-cab{transition:opacity 250ms ease}.sube .ru-cab{opacity:0;visibility:hidden}.sube .ru-ctl{grid-template-columns:1fr}.sube .ru-mas{grid-row:1;justify-self:start}
+.ru-hud{margin:0 0 8px;font:600 clamp(1.0625rem,1.5vw,1.375rem)/1.35 var(--display);font-variant-numeric:tabular-nums}
+.ru-perfil{position:relative;height:74px;--p:0%}
+.ru-perfil svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ru-perfil path{fill:rgba(255,255,255,.22)}
+.ru-perfil::before{content:"";position:absolute;top:-6px;bottom:0;left:var(--p);width:3px;margin-left:-1px;background:var(--red);z-index:1}
+.ru-perfil input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ru-perfil:focus-within{outline:3px solid #fff;outline-offset:6px}
+.ru-rot span{position:absolute;left:0;top:0;opacity:0;transition:opacity 200ms ease;pointer-events:none;will-change:transform}
+.ru-rot span.ve{opacity:1}.ru-esc:not(.con-rot) .ru-rot span{opacity:0}
+.ru-rot b{position:absolute;left:0;bottom:26px;transform:translateX(-50%);white-space:nowrap;font:600 .9375rem/1 var(--display);color:#0b0b0b;background:#fff;padding:5px 8px 6px}
+.ru-rot b::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:26px;background:#fff;box-shadow:0 0 3px rgba(0,0,0,.5)}
+.ru-punto{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none}
+.ru-punto::before{content:"";position:absolute;width:14px;height:14px;left:-7px;top:-7px;border-radius:50%;background:#fff;border:4px solid var(--red);box-sizing:border-box;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.ru-dice{position:absolute;left:0;top:0;margin:0;z-index:3;padding:8px 12px 9px;background:var(--red);color:#fff;font:600 1rem/1.2 var(--display);white-space:nowrap;pointer-events:none}
+.ru-pie{grid-area:4/1;display:grid;grid-template-columns:1.4fr 1fr;gap:28px 64px;align-items:end;padding-block:34px clamp(64px,10vh,110px);background:#0b0b0c}
+.ru-pie::before{content:"";position:absolute;inset:0 -100vw;background:#0b0b0c;z-index:-1}
+.ru-cif{display:grid;grid-template-columns:repeat(3,auto);gap:20px 40px;margin:0;justify-content:start}
+.ru-cif div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+.ru-cif dd{margin:0;font:800 clamp(38px,4.6vw,76px)/.9 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ru-cif dt{font-size:.9375rem;line-height:1.4;max-width:20ch;color:var(--muted)}
+.ru-fin p{margin:0 0 12px;font-size:1rem;line-height:1.5;max-width:56ch;text-wrap:pretty}.ru-fin p:first-child{color:var(--muted)}
+.ru-fin .btn{margin-top:6px}
+.sin-3d .ru-ctl{visibility:hidden}
+@media (hover:hover) and (pointer:fine){.ru-anios button:hover{color:#fff}.ru-t:hover rect{stroke:var(--red)}.ru-cam button:hover{color:var(--red)}}
+@media (max-width:1500px){.ru-ctl{grid-template-columns:auto minmax(0,1fr);gap:4px 24px}.ru-anios{grid-column:1/-1;grid-row:2;justify-self:start}}
+@media (max-width:1180px){.ru-pie{grid-template-columns:1fr}}
+@media (min-width:761px) and (max-width:900px){.ru-ctl{gap:4px 14px}.ru-ts{gap:4px 14px}.ru-mas{gap:6px}.ru-cam button{width:40px}}
+@media (max-width:760px){
+ .rutas{grid-template-rows:auto 104vw auto auto}.ru-cab{grid-area:1/1}.ru-cab p{max-width:44ch}
+ .ru-cab{padding-top:64px;gap:14px}.ru-cab h2{font-size:clamp(46px,14vw,64px)}
+ .ru-ctl{grid-template-columns:1fr;gap:8px;padding-block:14px 8px;background:#0b0b0c}
+ .ru-ts{gap:0 20px;flex-wrap:wrap}.ru-t{font-size:1.0625rem;gap:8px}.ru-t svg{width:24px;height:24px}
+ .ru-anios{grid-row:auto;gap:0;flex-wrap:wrap}.ru-anios span{width:100%;justify-content:space-between}.ru-anios button{padding:0;flex:1;font-size:.94rem}.ru-anios .ru-ya{font-size:1rem}.ru-anios .ru-ya{flex:none}
+ .ru-cuenta{position:static;grid-row:2;font-size:.9375rem;color:var(--muted)}
+ .ru-mas{justify-self:stretch;justify-content:space-between}.ru-cam button{width:44px}
+ .ru-rot b{font-size:.8125rem;padding:4px 6px 5px;bottom:18px}.ru-rot b::after{height:18px}
+ .ru-cif{grid-template-columns:1fr 1fr;gap:26px 24px}.ru-cif div:first-child{grid-column:1/-1}.ru-cif dd{font-size:clamp(44px,13vw,60px)}
+ .ru-pie{padding-top:26px}
+}
+html.calm .ru-t path{transition:none}
+/* los botones flotantes tienen su sitio: no pisan los mandos ni la nota de privacidad */
+@media(min-width:641px){.ru-ctl,.ru-pie{padding-right:max(var(--g),100px)}}
+@media print{.rutas{min-height:0;display:block;background:none;color:#000}.ru-esc canvas,.ru-ctl{display:none}.ru-foto{position:static;height:auto;visibility:visible!important;opacity:1!important}.ru-pie,.ru-pie::before{background:none}}
+#rutas .btn{--ink:#f5f5f5;--bg:#0b0b0b;color:#f5f5f5;border-color:#f5f5f5}@media(hover:hover) and (pointer:fine){#rutas .btn:hover{color:#0b0b0b}}

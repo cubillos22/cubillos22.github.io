@@ -71,7 +71,7 @@
   cop.addEventListener("click", function () { var ok = function () { var a = $$("span", cop), b = ["Copiado", "Copied"]; clearTimeout(reloj); a.forEach(function (s, i) { if (!s.dataset.t) s.dataset.t = s.textContent; s.textContent = b[i]; }); reloj = setTimeout(function () { a.forEach(function (s) { s.textContent = s.dataset.t; }); }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(texto()).then(ok, function () {}); });
 
-  window.Mapas = { pide: function (o) {                    // lo llama «Pedir este mapa» (arma.js)
+  window.Mapas = { idea: function (k) { var b = $$("[data-idea]").filter(function (x) { return x.dataset.es === k; })[0]; $$("[data-idea]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); idea = b || null; }, pide: function (o) {   // lo llaman «Pedir este mapa» de arma.js y de pared.js
     suya = o; ref = null; if (!campo.value.trim() || campo.dataset.suyo) { campo.value = o.t; campo.dataset.suyo = "1"; } if (!sel.forma) elige("forma", 0); mensaje(); $("#pide").scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
   } };
   campo.addEventListener("input", function () { delete campo.dataset.suyo; });
