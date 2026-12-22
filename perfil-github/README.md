@@ -1,6 +1,6 @@
-### Miguel Cubillos · Independent GIS specialist · Bogotá (GMT-5)
+### Miguel Cubillos · Cadastral and geodetic engineer · GIS · Bogotá
 
-I join a team when a project is bigger than it can cover. I do the technical work to the team's standard and I leave when it is done.
+I turn BIM models, drone images and field data into maps and apps people use. The demos open in the browser.
 
 **Portfolio:** [cubillos22.github.io](https://cubillos22.github.io) · [Español](https://cubillos22.github.io) · [English](https://cubillos22.github.io/en.html)
 

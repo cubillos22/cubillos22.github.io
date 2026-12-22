@@ -104,14 +104,14 @@
       if (!have.length && !need.length && !when) return out.dataset[e ? "emptyEn" : "emptyEs"];
       let s = e ? "Hi Miguel, I saw your portfolio." : "Hola Miguel, vi tu portafolio.";
       if (have.length) s += (e ? " I have " : " Tengo ") + join(have, e) + ".";
-      if (need.length) s += (e ? " I need " : " Necesito ") + join(need, e) + ".";
-      if (when) s += (e ? " Timing: " : " Plazo: ") + when + ".";
+      if (need.length) s += (e ? " I want to know about " : " Quiero saber de ") + join(need, e) + ".";
+      if (when) s += (e ? " I would like " : " Busco ") + when + ".";
       return s;
     }
     function sync() {
       const s = text(); out.textContent = s;
       if (wa) { const n = (wa.dataset.wab || "").split("").reverse().join(""); if (/^\d{10,15}$/.test(n)) wa.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(s); }
-      if (mail) mail.href = base + "?subject=" + encodeURIComponent(en() ? "GIS project" : "Proyecto SIG") + "&body=" + encodeURIComponent(s);
+      if (mail) mail.href = base + "?subject=" + encodeURIComponent(en() ? "Your portfolio" : "Tu portafolio") + "&body=" + encodeURIComponent(s);
     }
     brief.addEventListener("click", e => {
       const b = e.target.closest(".brief-chips button"); if (!b) return;
@@ -129,7 +129,7 @@
       });
     }
     d.addEventListener("estudio:lang", sync); sync();
-    // «Pedir esto»: marca en el armador lo que ese encargo necesita y lleva hasta allá
+    // «Hablemos de esto»: marca ese tema en el armador del mensaje y lleva hasta allá
     $$("[data-pide]").forEach(a => a.addEventListener("click", () => {
       const quiere = a.dataset.pide.split("|"); $$(".brief-chips button", brief).forEach(b => { const g = b.closest(".brief-g").dataset.g; if (g !== "when") b.setAttribute("aria-pressed", String(b.dataset.es === quiere[g === "have" ? 0 : 1])); }); sync();
     }));
@@ -192,7 +192,7 @@
     });
   });
 
-  /* ---------- spotlight: la luz sigue al cursor dentro de cada encargo ---------- */
+  /* ---------- spotlight: la luz sigue al cursor dentro de cada tema ---------- */
   $$(".offer-grid li").forEach(li => li.addEventListener("pointermove", e => {
     const r = li.getBoundingClientRect();
     li.style.setProperty("--sx", (e.clientX - r.left).toFixed(0) + "px"); li.style.setProperty("--sy", (e.clientY - r.top).toFixed(0) + "px");

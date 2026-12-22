@@ -10,7 +10,7 @@
   if (net && net.saveData) return;
 
   const ver = (d.currentScript && d.currentScript.src.match(/\?v=[^&]+/) || [""])[0];
-  const SRC = "assets/img/relieve-dem.webp" + ver;
+  const SRC = "assets/img/relieve-dem" + (matchMedia("(max-width:700px)").matches ? "-m" : "") + ".webp" + ver;   // en teléfono, el mismo atlas a la mitad
   const FW = 1467, FH = 1813, ASP = FH / FW;      // encuadre de la imagen fija, para calzar con ella
   const PAD = .07;                                // margen alrededor, para la sombra que cae sobre el papel
   const TOP = 6550, WIDTH_M = 1587641;            // base + altura máxima de la textura; ancho del encuadre en metros

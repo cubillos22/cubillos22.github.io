@@ -44,7 +44,7 @@
 
   /* ---------- ventana de chat: en PC flota abajo a la derecha y deja usar la página; en teléfono ocupa toda la pantalla ---------- */
   var chica = w.matchMedia("(max-width:700px)"), fino = w.matchMedia("(hover:hover) and (pointer:fine)"), calma = function () { return html.classList.contains("calm"); };
-  var INICIO = ["servicios", "precio", "contratar", "datos-minimos", "datos-abiertos"];
+  var INICIO = ["servicios", "metodo", "datos-minimos", "datos-abiertos"];
   function traer() { if (!cargando) cargando = fetch("assets/buscar.json?v=" + (html.dataset.v || "")).then(function (r) { return r.json(); }).then(preparar).catch(function (e) { cargando = null; throw e; }); return cargando; }
   function cara() { var c = h("span", "ay-cara", "C"); c.setAttribute("aria-hidden", "true"); return c; }
   function equis(c) { var x = h("button", c); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; return x; }
@@ -70,7 +70,7 @@
   function whatsapp() {
     var n = wa ? (wa.dataset.wa || "").split("").reverse().join("") : ""; enlace.hidden = !/^\d{10,15}$/.test(n); if (enlace.hidden) return;
     enlace.querySelector("span").textContent = ultima ? T("Pasarle esta pregunta a Miguel", "Send this question to Miguel") : T("Hablar con Miguel por WhatsApp", "Talk to Miguel on WhatsApp");
-    enlace.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(ultima ? T("Hola Miguel, estuve en tu sitio y tengo esta pregunta: «" + ultima + "»", "Hi Miguel, I was on your site and I have this question: “" + ultima + "”") : T("Hola Miguel, vi tu portafolio y quiero hablarte de un proyecto SIG.", "Hi Miguel, I saw your portfolio and I would like to talk about a GIS project."));
+    enlace.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(ultima ? T("Hola Miguel, estuve en tu sitio y tengo esta pregunta: «" + ultima + "»", "Hi Miguel, I was on your site and I have this question: “" + ultima + "”") : T("Hola Miguel, vi tu portafolio y quiero contarte una idea.", "Hi Miguel, I saw your portfolio and I have an idea to share with you."));
   }
 
   /* ---------- piezas de la conversación ---------- */
@@ -134,16 +134,22 @@
   /* ---------- botón flotante: con texto en la portada, solo el globo al bajar; y un saludo, una vez por visita ---------- */
   var boton = d.querySelector(".float-cta"), inv = null, relojInv = 0;
   function quitarInv(visto) { clearTimeout(relojInv); if (visto) try { sessionStorage.setItem("saludo", "1"); } catch (e) {} if (!inv) return; var x = inv; inv = null; x.classList.remove("ya"); setTimeout(function () { x.remove(); }, calma() ? 0 : 320); }
+  /* el saludo solo sale donde no tapa nada: ni texto, ni fotos, ni controles */
+  function despejado() {
+    var an = Math.min(286, w.innerWidth - 24), x1 = w.innerWidth - 10, y1 = w.innerHeight - 142, x, y; for (y = y1 - 100; y <= y1; y += 20) for (x = x1 - an; x <= x1; x += 26) {
+      var e = d.elementFromPoint(x, y); if (!e) continue; if (e.closest("a,button,input,label,select,summary,img,video,canvas,iframe,svg,h1,h2,h3,h4,p,li,dt,dd,small,blockquote,[role=button],[role=tab]")) return false;
+    } return true;
+  }
   function invitar() {
     var k = null; try { k = sessionStorage.getItem("saludo"); } catch (e) {} if (k || chica.matches || html.classList.contains("ay-open") || d.querySelector("dialog[open]")) return;
-    inv = h("div", "ay-inv"); var b = h("button", "ay-inv-b"), x = equis("ay-inv-x"); b.type = "button"; b.appendChild(h("b", "", T("Hola. ¿Buscas algo?", "Hi. Looking for something?"))); b.appendChild(h("span", "", T("Pregúntame por un tema, un precio o una demo.", "Ask me about a topic, a price or a demo.")));
+    inv = h("div", "ay-inv"); var b = h("button", "ay-inv-b"), x = equis("ay-inv-x"); b.type = "button"; b.appendChild(h("b", "", T("Hola. ¿Buscas algo?", "Hi. Looking for something?"))); b.appendChild(h("span", "", T("Pregúntame por un tema, una demo o un mapa.", "Ask me about a topic, a demo or a map.")));
     x.setAttribute("aria-label", T("Cerrar el saludo", "Close the greeting")); b.addEventListener("click", function () { origen = boton; abrir("", fino.matches); }); x.addEventListener("click", function () { quitarInv(true); }); inv.appendChild(b); inv.appendChild(x); d.body.appendChild(inv);
     void inv.offsetWidth; inv.classList.add("ya"); relojInv = setTimeout(function () { quitarInv(true); }, 9000); var y0 = w.scrollY; w.addEventListener("scroll", function f() { if (Math.abs(w.scrollY - y0) > 160) { w.removeEventListener("scroll", f); quitarInv(true); } }, { passive: true });
   }
   if (boton) {
     var corta = function () { boton.classList.toggle("es-corta", w.scrollY > w.innerHeight * .3); }; w.addEventListener("scroll", corta, { passive: true }); corta(); rotular();
     setTimeout(function () { boton.classList.add("is-shown"); }, calma() ? 0 : 1100);
-    var quieto = 0, espera = function () { clearTimeout(quieto); if (w.scrollY < w.innerHeight * .9) return; var zm = d.querySelector(".zoom"), zr = zm && zm.getBoundingClientRect(); if (zr && zr.top < 0 && zr.bottom > w.innerHeight * .5) return; if ([].some.call(d.querySelectorAll("[data-mesa], .blanca"), function (m) { var r = m.getBoundingClientRect(); return r.top < w.innerHeight * .8 && r.bottom > w.innerHeight * .3; })) return; quieto = setTimeout(function () { w.removeEventListener("scroll", espera); invitar(); }, 900); }; w.addEventListener("scroll", espera, { passive: true });
+    var quieto = 0, espera = function () { clearTimeout(quieto); if (w.scrollY < w.innerHeight * .9) return; var zm = d.querySelector(".zoom"), zr = zm && zm.getBoundingClientRect(); if (zr && zr.top < 0 && zr.bottom > w.innerHeight * .5) return; if ([].some.call(d.querySelectorAll("[data-mesa], .blanca"), function (m) { var r = m.getBoundingClientRect(); return r.top < w.innerHeight * .8 && r.bottom > w.innerHeight * .3; })) return; quieto = setTimeout(function () { if (!despejado()) return; w.removeEventListener("scroll", espera); invitar(); }, 900); }; w.addEventListener("scroll", espera, { passive: true });
   }
 
   /* ---------- campo de la portada: los ejemplos se escriben solos ---------- */

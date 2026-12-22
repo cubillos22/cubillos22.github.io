@@ -149,7 +149,7 @@
     e.preventDefault(); en = (en + (e.key === "ArrowDown" ? 1 : -1) + op.length) % op.length; [].forEach.call(lista.children, function (li, i) { li.setAttribute("aria-selected", String(i === en)); }); campo.setAttribute("aria-activedescendant", "ar-o" + en);
   });
 
-  /* ---------- pedido: el mensaje lleva un enlace que abre esta misma lámina ---------- */
+  /* ---------- el mensaje lleva un enlace que abre esta misma lámina ---------- */
   function enlace() { return "https://cubillos22.github.io/mapas.html?" + (EN() ? "lang=en&" : "") + "m=" + E.la.toFixed(4) + "," + E.lo.toFixed(4) + "," + E.km + "," + E.e + "&t=" + encodeURIComponent((E.t || "").trim()) + "#arma"; }
   function avisa() { d.dispatchEvent(new Event("mapas:lamina")); }
   function que(en) { return en ? ESTILOS[E.e][1] + " print, " + ancho() + " wide" : "lámina en " + ESTILOS[E.e][0].replace("perfiles", "perfiles de montaña") + ", " + ancho() + " de ancho"; }

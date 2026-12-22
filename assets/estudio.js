@@ -1,6 +1,6 @@
 /* Estudio: idioma, tema, cordón, linterna, índice y scroll. */
 (() => {
-  const d = document, html = d.documentElement;
+  const d = document, html = d.documentElement; html.classList.remove("frio");   // la portada ya se vio: el resto de la página se mide desde aquí
   const reduce = document.documentElement.classList.contains("calm");   // lo fija el script del <head>: sistema + eleccion guardada
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const store = {
@@ -138,6 +138,8 @@
   });
 
   /* ---------- videos: solo corren a la vista ---------- */
+  const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pio.unobserve(e.target); e.target.poster = e.target.dataset.poster; } }), { rootMargin: "700px 0px" });
+  d.querySelectorAll("video[data-poster]").forEach(v => pio.observe(v));
   const vio = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting && !reduce) { if (v.preload === "none") v.preload = "auto"; const p = v.play(); p && p.catch(() => {}); } else v.pause();

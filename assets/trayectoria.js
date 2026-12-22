@@ -127,6 +127,10 @@
         b.style.left = q[0] + "%"; b.style.top = q[1] / R + "%"; b.style.width = q[2] + "%"; b.style.height = q[3] / R + "%"; if (q[2] * m.clientWidth / 100 < 120 || q[3] / R * m.clientHeight / 100 < 100) b.className = "es-chico"; b.style.setProperty("--i", i); b.addEventListener("click", function () { ver(i); }); m.appendChild(b); return b;
       }); ver(sel);
     }
+    fs.forEach(function (f) {   // en teléfono las listas largas muestran cinco cursos y un botón
+      var u = f.querySelector("ul"), n = u ? u.children.length : 0; if (n < 8) return; u.classList.add("corta"); var b = d.createElement("button"); b.type = "button"; b.className = "predio-mas";
+      function di() { b.textContent = en() ? "See all " + n : "Ver los " + n; } di(); d.addEventListener("estudio:lang", di); b.addEventListener("click", function () { u.classList.remove("corta"); b.remove(); }); u.after(b);
+    });
     function ver(i) { sel = i; fs.forEach(function (f, j) { f.hidden = j !== i; }); bs.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); }); }
     pr.hidden = false; pr.closest(".formacion").classList.add("con-predio"); dibujar(); alVer(m, function () { if (calma()) return; m.classList.add("va"); setTimeout(function () { m.classList.remove("va"); }, 1400); }, "-90px"); d.addEventListener("estudio:lang", dibujar); var rz; w.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(dibujar, 200); });
   }

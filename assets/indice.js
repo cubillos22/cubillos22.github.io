@@ -68,7 +68,7 @@
   function escena(h, art) {
     if (w.Mesa) w.Mesa.apaga(); V.replaceChildren(); V.className = "ho-v";
     var fr = $(".frame", art), vid = fr && $("video", fr), im = fr && $("img", fr), A = $$("a.live", art), mia = A.find(function (a) { return /^vivo\//.test(a.getAttribute("href")); }), app = !mia && A.find(function (a) { return /^https:/.test(a.getAttribute("href")); });
-    var src = h.dataset.foto || (im && im.getAttribute("src")) || (vid && vid.getAttribute("poster"));
+    var src = h.dataset.foto || (im && im.getAttribute("src")) || (vid && (vid.dataset.poster || vid.getAttribute("poster")));
     if (!src) { V.classList.add("ho-letra"); var p = d.createElement("p"); p.textContent = txt($(".hj-c", h)); V.appendChild(p); return; }
     if (vid && !mia) {
       var v = d.createElement("video"), s = $("source", vid); Object.assign(v, { src: (s && s.getAttribute("src")) || vid.getAttribute("src"), poster: src, controls: true, muted: true, loop: true, playsInline: true, autoplay: !calma() }); v.setAttribute("aria-label", vid.getAttribute("aria-label") || ""); V.appendChild(v);

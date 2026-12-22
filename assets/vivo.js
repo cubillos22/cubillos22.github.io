@@ -99,7 +99,7 @@
     html.classList.add("live-open");
     gen++;
     if (!dlg.open) dlg.showModal();
-    load(url, title, img && (img.currentSrc || img.getAttribute("poster")), a);
+    load(url, title, img && (img.currentSrc || img.dataset.poster || img.getAttribute("poster")), a);
   }
   window.Vivo = { abrir: open };                                     // el asistente abre sus tarjetas en esta misma hoja
   function chipText(a) { return (a.dataset.video ? S().video : S().live) + " · " + (pick(a, "kind") || "App"); }

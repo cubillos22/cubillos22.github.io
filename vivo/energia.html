@@ -137,7 +137,7 @@ footer p{max-width:90ch}
 .v3p .fold{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:0;background:#000;border:1px solid var(--line);cursor:pointer}
 .v3p.min>*:not(.fold):not(h3){display:none!important}.v3p.min{width:auto;padding-right:44px}
 .cls{list-style:none;margin:6px 0 10px;padding:0;font-size:.8rem}.cls li{display:flex;align-items:center;gap:7px;margin:3px 0}
-.cls input{accent-color:var(--terra)}.cls i{width:12px;height:12px;display:inline-block;flex:none}.cls small{color:var(--hint);margin-left:auto}
+.cls input{accent-color:var(--terra)}.cls i{width:12px;height:12px;display:inline-block;flex:none}.cls small{color:var(--hint);margin-left:auto;font-size:max(12px,.76rem)}
 .ramp{height:9px;border:1px solid var(--line);margin:4px 0 2px}.ticks{display:flex;justify-content:space-between;font-size:max(12px,.7rem);color:var(--hint)}
 .v3 .pick{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.88);border:1px solid var(--line);padding:8px 10px;font-size:max(12px,.78rem);max-width:250px}
 .v3 .tag{position:absolute;z-index:1;font:italic 800 max(12px,.78rem) var(--serif);color:#000;background:#ffd60a;padding:1px 5px;transform:translate(-50%,-150%);pointer-events:none;white-space:nowrap}
@@ -184,7 +184,7 @@ footer p{max-width:90ch}
  <a class="brand" href="../index.html">Miguel Cubillos · SIG</a>
  <nav class="idx" aria-label="Secciones">
   <a href="#suministro">1 · Suministro</a><a href="#corredor">2 · Corredor LiDAR</a><a href="#nube3d">2b · Nube 3D</a><a href="#inspeccion">3 · Inspección</a><a href="#flujos">3b · Flujos</a>
-  <a href="#geografia">4 · SIG en su industria</a><a href="#mejoras">5 · Mejoras</a><a href="#piloto">6 · Piloto</a>
+  <a href="#geografia">4 · SIG en su industria</a><a href="#mejoras">5 · Mejoras</a><a href="#piloto">6 · Con otros datos</a>
  </nav>
 </div></header>
 
@@ -321,22 +321,22 @@ footer p{max-width:90ch}
 <!-- 5 · MEJORAS -->
 <section class="blk" id="mejoras"><div class="wrap">
  <p class="num">05 / Mejoras</p>
- <h2>Qué se puede mejorar y qué gana usted</h2>
+ <h2>Qué se puede mejorar</h2>
  <p class="sub">Esta demo usa datos públicos y supuestos honestos. Con insumos reales del proyecto, cada pieza sube de nivel:</p>
  <ol class="road" id="road"></ol>
 </div></section>
 
 <!-- 6 · PILOTO -->
 <section class="blk" id="piloto"><div class="wrap">
- <p class="num">06 / Cómo arrancamos</p>
- <h2>Un piloto corto, con sus datos</h2>
+ <p class="num">06 / Con otros datos</p>
+ <h2>Cómo se vería con los datos de su línea</h2>
  <div class="steps">
-  <div><b>1</b><h3 style="font:italic 800 1rem var(--serif);text-transform:uppercase;margin:6px 0">Insumo</h3><p style="margin:0;color:#cfcfcf;font-size:.9rem">Un listado real de paquetes (anonimizado si hace falta) o un tramo de LiDAR o de dron de uno de sus proyectos.</p></div>
-  <div><b>2</b><h3 style="font:italic 800 1rem var(--serif);text-transform:uppercase;margin:6px 0">Entrega</h3><p style="margin:0;color:#cfcfcf;font-size:.9rem">Este mismo tablero y este visor con sus datos, más el Excel de inventario, las capas SIG y el formulario de campo configurado.</p></div>
-  <div><b>3</b><h3 style="font:italic 800 1rem var(--serif);text-transform:uppercase;margin:6px 0">Tiempo</h3><p style="margin:0;color:#cfcfcf;font-size:.9rem">Del orden de 3 a 5 días hábiles para el piloto. El alcance completo se cotiza después, según los kilómetros y los paquetes.</p></div>
-  <div><b>4</b><h3 style="font:italic 800 1rem var(--serif);text-transform:uppercase;margin:6px 0">Forma</h3><p style="margin:0;color:#cfcfcf;font-size:.9rem">Trabajo remoto desde Bogotá (GMT-5), en español o inglés, por contrato con alcance y entregable definidos.</p></div>
+  <div><b>1</b><h3 style="font:italic 800 1rem var(--serif);text-transform:uppercase;margin:6px 0">Insumo</h3><p style="margin:0;color:#cfcfcf;font-size:.9rem">Un listado real de paquetes (anonimizado si hace falta) o un tramo de LiDAR o de dron de una línea.</p></div>
+  <div><b>2</b><h3 style="font:italic 800 1rem var(--serif);text-transform:uppercase;margin:6px 0">Resultado</h3><p style="margin:0;color:#cfcfcf;font-size:.9rem">Este mismo tablero y este visor con esos datos, más el Excel de inventario, las capas SIG y el formulario de campo configurado.</p></div>
+  <div><b>3</b><h3 style="font:italic 800 1rem var(--serif);text-transform:uppercase;margin:6px 0">Orden</h3><p style="margin:0;color:#cfcfcf;font-size:.9rem">Primero un tramo corto, para revisar el método. Después, el resto del corredor.</p></div>
+  <div><b>4</b><h3 style="font:italic 800 1rem var(--serif);text-transform:uppercase;margin:6px 0">Límite</h3><p style="margin:0;color:#cfcfcf;font-size:.9rem">No reemplaza la inspección ni la ingeniería de la línea: muestra dónde conviene mirar primero.</p></div>
  </div>
- <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn r" href="mailto:cubillosmiguel__@hotmail.com?subject=Piloto%20SIG%20suministro%20energ%C3%ADa">Escribirme</a><a class="btn" href="https://www.linkedin.com/in/miguel-cubillos/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="../index.html">Ver el portafolio</a></p>
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn r" href="mailto:cubillosmiguel__@hotmail.com?subject=Demo%20de%20energ%C3%ADa">Escribirme</a><a class="btn" href="https://www.linkedin.com/in/miguel-cubillos/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="../index.html">Ver el portafolio</a></p>
 </div></section>
 </main>
 

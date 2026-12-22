@@ -1,6 +1,6 @@
-# Miguel Cubillos · GIS engineer (independent studio, Bogotá)
+# Miguel Cubillos · GIS engineer, Bogotá
 
-> Cadastral and geodetic engineer. I turn BIM models, drone and satellite images and field data into maps, digital twins and apps that a team can use and maintain. Remote, project by project, from Bogotá (GMT-5). Site in Spanish and English: https://cubillos22.github.io/ (English: https://cubillos22.github.io/?lang=en).
+> Cadastral and geodetic engineer. I turn BIM models, drone and satellite images and field data into maps, digital twins and apps that a team can use and maintain. Site in Spanish and English: https://cubillos22.github.io/ (English: https://cubillos22.github.io/?lang=en).
 
 ## Three inputs, one result
 
@@ -8,9 +8,9 @@
 - Drone and satellite images: 3D models, orthophotos, radar and local-scale climate. Point clouds, InSAR, LiDAR, weather stations.
 - Field and live data: Field capture, emergencies and real-time transport. Surveys, databases you can check, moving buses.
 
-## Maps made to order
+## Maps
 
-- [Map gallery](https://cubillos22.github.io/mapas.html?lang=en): wall prints and reliefs ready for 3D printing, made in Blender from real elevation data. Type any place and preview your print in the browser (contours, ridgelines, single ink or colour); quoted per order.
+- [Map gallery](https://cubillos22.github.io/mapas.html?lang=en): wall prints and reliefs ready for 3D printing, made in Blender from real elevation data. Type any place and preview your print in the browser (contours, ridgelines, single ink or colour).
 
 ## Six cases, each with a measured number and a written limit
 
@@ -44,11 +44,11 @@
 - [El Niño at local scale](https://cubillos22.github.io/vivo/nino.html?lang=en): Four maps from the same analysis.
 - [A 230 kV line and the nearest tree](https://cubillos22.github.io/vivo/energia.html?lang=en): Of 14.8 million points, only 10 hit the cable. Heat it up and see how far it drops and what gets close.
 
-## For real estate developers and builders
+## Buildings
 
-- Before construction: Show the project on its real site. The plot, the neighbours with their cadastre height, the streets, the parks and the sun on each facade, in a viewer that opens in the browser and on a phone in the sales room. Deliverables: Web 3D viewer with the city around it, Furnished 3D interior, by style, Sun and shadows by date and time, Neighbouring lots with cadastre area and height.
-- During construction: From BIM or CAD to data you can query. Every wall, door, device and network run with its own unique ID, placed by floor. It helps you count, search and coordinate without opening Revit, and document the site with a drone. Deliverables: Model with a unique ID per part, Clean, checked IFC, Floor layers for ArcGIS, Drone orthophoto at centimetre level.
-- After handover: A building the facility manager can query. Rooms with their name and use, walking and wheelchair routes from the entrance, an inventory of furniture and equipment, occupancy by hour and sensors ready for real-time data. Deliverables: Indoor map with accessible routes, Inventory dashboard, Occupancy dashboard, Sensors (IoT) with their ID.
+- Before construction: See the building on its real site. The plot, the neighbours with their cadastre height, the streets, the parks and the sun on each facade, in a viewer that opens in the browser and on a phone. Includes: Web 3D viewer with the city around it, Furnished 3D interior, by style, Sun and shadows by date and time, Neighbouring lots with cadastre area and height.
+- During construction: From BIM or CAD to data you can query. Every wall, door, device and network run with its own unique ID, placed by floor. It helps you count, search and coordinate without opening Revit, and document the site with a drone. Includes: Model with a unique ID per part, Clean, checked IFC, Floor layers for ArcGIS, Drone orthophoto at centimetre level.
+- After handover: A building the facility manager can query. Rooms with their name and use, walking and wheelchair routes from the entrance, an inventory of furniture and equipment, occupancy by hour and sensors ready for real-time data. Includes: Indoor map with accessible routes, Inventory dashboard, Occupancy dashboard, Sensors (IoT) with their ID.
 - Try it: public app of a school taken from BIM to GIS (https://arcgis.esri.co/portal/apps/instant/portfolio/index.html?appid=dbd90ea902e34a318dfe1a590b117faf). Training exercise: occupancy is simulated; networks and sensors are a design proposal.
 
 Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy or republish the content of this site without written permission.
@@ -57,23 +57,23 @@ Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy o
 
 - [Un predio, tres oficinas](https://cubillos22.github.io/catastro.html): what to do in Colombia when the deed, the cadastre and the land registry disagree, or when the owner has died. Tool to compare areas, deadline calculator and a letter to copy. In Spanish, with an English summary.
 
-## Services
+## Topics I can help with
 
-- BIM to indoor maps with routes: Revit or CAD models to floor-aware maps, walking and accessible network, 2D/3D viewer. Deliverable: services, viewer and documented network.
-- Map series with Python: ArcPy and ModelBuilder for large map production, data loads and publishing. Deliverable: scripts, templates and user guide.
-- GIS portals and apps: Set up or organise ArcGIS Enterprise or Online: services, permissions, dashboards, Experience Builder, Survey123 and QuickCapture. Deliverable: configured platform and handover.
-- Radar, InSAR and imagery with clear limits: Sentinel-1, multispectral and Planet; maps that keep measured and modelled apart. Deliverable: maps and a scope report.
-- Risk and emergencies: Event and damage databases you can check, public dashboards and layers to decide fast. Deliverable: database with sources, dashboard and written limits.
-- GIS workshops and labs: Hands-on courses for teams that receive a solution and must maintain it. Deliverable: guides, exercises and sessions.
+- BIM to indoor maps with routes: Revit or CAD models to floor-aware maps, walking and accessible network, 2D/3D viewer. Services, viewer and documented network.
+- Map series with Python: ArcPy and ModelBuilder for large map production, data loads and publishing. Scripts, templates and user guide.
+- GIS portals and apps: Set up or organise ArcGIS Enterprise or Online: services, permissions, dashboards, Experience Builder, Survey123 and QuickCapture. A tidy, documented portal.
+- Radar, InSAR and imagery with clear limits: Sentinel-1, multispectral and Planet; maps that keep measured and modelled apart. Maps with their limit in writing.
+- Risk and emergencies: Event and damage databases you can check, public dashboards and layers to decide fast. Database with sources, and a dashboard.
+- GIS workshops and labs: Exercises so that people who use a GIS can also maintain it. Guides and exercises.
 
 ## Frequent questions
 
-- Where do you work from, and at what hours? From Bogotá, GMT-5: within an hour of New York all year, and my mornings overlap with the afternoon in Europe. I work remotely and we meet by video call.
-- How do we start? Project by project. With one call and a sample of the data we agree on scope, deliverable and end date, and I quote per batch before starting.
-- Which software and licences? I work on the client's platform and licences, or with open source: QGIS, PostGIS and Python. I do not resell licences.
-- What about confidentiality? I sign a non-disclosure agreement when the project needs it. What you see on this site is my own demos, open data or material that is already public.
-- Which language do we work in? Native Spanish and conversational English (B1), with three years of daily work in English for teams in the UK and Ireland. I deliver the documentation in Spanish or in English.
-- What do you not do? I do not sign drawings or certify measurements: I do not replace the locally licensed surveyor or engineer. I prepare the data, the models and the maps so that professional can review and sign them.
+- Where are you? In Bogotá, Colombia. You can write to me in Spanish or in English.
+- What can you help me with? Thinking the problem through: which data is useful, which method holds up and where the result stops. Tell me what you are building and I will tell you where I would start.
+- Which software do you use? ArcGIS Pro, Enterprise and Online, Revit and, in open source, QGIS, PostGIS and Python. They are behind the cases on this site.
+- Where does the data come from? What you see on this site is my own demos, open data or material that is already public. Private data stays out.
+- Which languages do you speak? Native Spanish and conversational English (B1), with three years of daily work in English for teams in the UK and Ireland.
+- What do you not do? I do not sign drawings or certify measurements: I do not replace the locally licensed surveyor or engineer. I prepare the data, the models and the maps so that professional can review them.
 
 ## Work archive
 
@@ -82,9 +82,9 @@ Copyright 2026 Miguel Angel Cubillos Cohecha. All rights reserved: do not copy o
 - [Universidad Nacional: from floor plan to a route between floors](https://cubillos22.github.io/#unal): Indoor pilot I presented at the CUE 2026 plenary. The pilot is private to the client, so it is shown here as video.
 - [A second campus from two Revit models that did not match](https://cubillos22.github.io/#revit-unidades): When I put the two models together, one block was in feet and the other in metres. I found it from the door sizes and the floor heights, before migrating anything.
 - [A whole school: from five CAD drawings to a BIM with building systems and sensors](https://cubillos22.github.io/#colegio): I took the five CAD drawings of a four-level school, from a training exercise, and built the model in Revit by reading the drawings with Python: walls, doors, columns and rooms. Then I added the building systems as native MEP and 589 sensor devices, each with its ID, ready for an indoor map and for real-time data.
-- [The school on its site, with the real city around it](https://cubillos22.github.io/#colegio-ciudad): The same BIM model placed at 1:1 scale on a free plot in Suba (Bogotá), with the neighbours from the cadastre, the orthophoto, streets, parks and trees out to 800 m. It is the view a sales room needs: the project where it will stand.
+- [The school on its site, with the real city around it](https://cubillos22.github.io/#colegio-ciudad): The same BIM model placed at 1:1 scale on a free plot in Suba (Bogotá), with the neighbours from the cadastre, the orthophoto, streets, parks and trees out to 800 m. You see the project where it will stand, with what surrounds it.
 - [A school on the portal: one public app with 3D, floors, inventory and occupancy](https://cubillos22.github.io/#colegio-portal): I took the school BIM to the ArcGIS portal: 3D scenes, floor maps, routes from the entrance on foot and by wheelchair, and two dashboards, all behind one entry app that opens with no login.
-- [A sample building in its city: pick a flat and step inside](https://cubillos22.github.io/#edificio-ciudad): A 3D viewer made for a sales room: an invented building with 10 floors and 82 flats, placed on a real plot in Bogotá among its cadastre neighbours. Each flat has its status, its plan, its hours of sun and the view from its balcony. Status and prices are fictional.
+- [A sample building in its city: pick a flat and step inside](https://cubillos22.github.io/#edificio-ciudad): A 3D viewer for choosing a flat: an invented building with 10 floors and 82 flats, placed on a real plot in Bogotá among its cadastre neighbours. Each flat has its status, its plan, its hours of sun and the view from its balcony. Status and prices are fictional.
 - [A sample studio flat you can walk through before furnishing it](https://cubillos22.github.io/#apto-interior): Interior design of a studio flat with a mezzanine in a 3D viewer that opens in the browser: you open doors and drawers, change the wall colour and the floor, and see it by day or by night. The project name and the details that identified it have been changed.
 
 ### Risk management
