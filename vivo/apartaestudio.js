@@ -15,16 +15,17 @@ const T = EN ? {
   kicker: 'Sample project · 2026', title: 'A studio flat you can walk through before furnishing it',
   lead: 'Drag to rotate, scroll or pinch to zoom. Tap a part to see what it is.',
   aviso: 'The project name and the details that identified it have been changed. This is my own design, not sales material from a builder.',
-  abrir: 'Open doors and drawers', sVistas: 'Views', sLuz: 'Light and layers', dia: 'Day', noche: 'Night', medidas: 'Measurements', mezz: 'Mezzanine', sMuro: 'Wall colour, lower half', sAlta: 'Upper walls and ceiling', sPiso: 'Floor',
+  sVistas: 'Views', sLuz: 'Light and layers', dia: 'Day', noche: 'Night', medidas: 'Measurements', mezz: 'Mezzanine', sMuro: 'Wall colour, lower half', sAlta: 'Upper walls and ceiling', sPiso: 'Floor',
   lim: 'Measurements are approximate: they are not for construction or for selling a unit. Walls, doors and services are checked on site.',
-  cred: 'Furniture credits', credTxt: 'The design, the built-in furniture and the viewer are mine. These models are by other people, under CC BY 4.0; I adapted their scale, colour and weight.',
+  cred: 'Furniture credits', credTxt: 'The design, the built-in furniture and the viewer are mine. These models are by other people, under CC BY 4.0; I adapted their scale, colour, parts and weight.',
   cc0: 'There are also models and woods from Poly Haven, concrete from ambientCG, and two works from the Cleveland Museum of Art: Portrait Head of a Youth (1st century) and Twilight in the Wilderness, by F. E. Church (1860). All CC0.' } : {};
 if (EN) {
   document.documentElement.lang = 'en'; document.title = 'Studio flat in 3D, sample project · Miguel Cubillos'; $('msg').textContent = 'Loading the studio flat…';
   document.querySelectorAll('[data-t]').forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
   $('fold').setAttribute('aria-label', 'Fold panel'); $('fichaX').setAttribute('aria-label', 'Close'); $('stage').setAttribute('aria-label', 'Studio flat in 3D');
 }
-const ABRIR = ['Abrir puertas y cajones', 'Open doors and drawers'], CERRAR = ['Cerrar puertas y cajones', 'Close doors and drawers'];
+const TECLA = matchMedia('(any-pointer: fine)').matches ? ' (X)' : '';                                  // en teléfono no hay teclado: sin la letra
+const ABRIR = ['Abrir todo' + TECLA, 'Open everything' + TECLA], CERRAR = ['Cerrar todo' + TECLA, 'Close everything' + TECLA];
 const CREDITOS = [
   [['Sofá cama, silla, colgante del salón, tapete y butacos', 'Sofa bed, chair, living room pendant, rug and bar stools'], 'Amazon Berkeley Objects (Amazon.com)', 'https://amazon-berkeley-objects.s3.amazonaws.com/index.html'],
   [['Microondas', 'Microwave'], '«Micro-ondes», boitaloran', 'https://sketchfab.com/3d-models/3e4e78ea50844879a87064c6ee021762'],
@@ -40,10 +41,11 @@ renglon(enlace(EN ? 'CC BY 4.0 licence' : 'Licencia CC BY 4.0', 'https://creativ
 
 // ---------- qué es cada pieza (manda el primer prefijo que coincide) ----------
 const INFO = [
-  ['N1_bici', ['Bici detrás de puertas ocultas', 'Bike behind hidden doors'], ['Cuelga en vertical de un gancho y gira contra el muro: ocupa el fondo de un clóset.', 'It hangs upright from a hook and turns against the wall: it takes up the depth of a wardrobe.']],
+  ['N1_bici', ['Bici detrás de puertas ocultas', 'Bike behind hidden doors'], ['Cuelga en vertical de un gancho, contra el muro: ocupa el fondo de un clóset.', 'It hangs upright from a hook, against the wall: it takes up the depth of a wardrobe.']],
   ['N1_locker', ['Locker ventilado', 'Ventilated locker'], ['Para casco y chaqueta, cerca de la puerta y con ranuras de ventilación ocultas.', 'For a helmet and jacket, near the door, with hidden ventilation slots.']],
   ['N1_ropas', ['Zona de ropas', 'Laundry'], ['Lavadora y secadora en torre, detrás de una puerta del color del muro.', 'Stacked washer and dryer behind a door in the wall colour.']],
   ['N1_lavadora', ['Lavadora', 'Washer']], ['N1_secadora', ['Secadora', 'Dryer']],
+  ['N1_nevera_puerta_congelador', ['Puerta del congelador', 'Freezer door']], ['N1_nevera_puerta', ['Puerta de la nevera', 'Fridge door']],
   ['N1_nevera', ['Nevera y microondas', 'Fridge and microwave'], ['Apilados en un nicho, con un gabinete arriba que abre con pistón.', 'Stacked in a niche, with a lift-up cabinet above.']],
   ['N1_microondas', ['Microondas', 'Microwave']],
   ['N1_puerta_oculta', ['Puerta oculta', 'Hidden door'], ['Hoja lisa del color del muro, sin manija: se abre empujando.', 'Flat panel in the wall colour with no handle: push to open.']],
@@ -67,7 +69,7 @@ const INFO = [
   ['N1_sofa', ['Sofá cama', 'Sofa bed'], ['Abre hacia el televisor sin mover la barra.', 'It opens towards the TV without moving the bar.']],
   ['N1_cojin', ['Cojines', 'Cushions']],
   ['N1_sillon', ['Sillón con otomana', 'Armchair with ottoman'], ['En la esquina de la ventana.', 'In the window corner.']],
-  ['N1_mesa', ['Mesa de centro', 'Coffee table']], ['N1_tapete', ['Tapete', 'Rug']], ['N1_planta', ['Planta', 'Plant']], ['N1_libros', ['Libros', 'Books']],
+  ['N1_mesa', ['Mesa de centro', 'Coffee table'], ['64 cm de diámetro: deja 59 cm de paso frente al televisor.', '64 cm across: it leaves a 59 cm walkway in front of the TV.']], ['N1_tapete', ['Tapete', 'Rug']], ['N1_planta', ['Planta', 'Plant']], ['N1_libros', ['Libros', 'Books']],
   ['N1_mueble_tv', ['Mueble flotante', 'Floating unit'], ['Flota a 22 cm del piso, con dos frentes que bajan.', 'It floats 22 cm above the floor, with two drop-down fronts.']],
   ['N1_muro_tv_tablas', ['Muro en roble negro', 'Black oak wall'], ['Tablas verticales de 18 cm. Detrás van los cables, y el televisor queda a ras.', 'Vertical 18 cm boards. The cables run behind them and the TV sits flush.']],
   ['N1_muro_tv', ['Muro técnico', 'Service wall'], ['Esconde los cables y deja el televisor a ras.', 'It hides the cables and sets the TV flush.']],
@@ -159,7 +161,7 @@ const VISTAS = [['axo', ['General', 'Overview']], ['axo_primer_piso', ['Primer p
   ['estudio', ['Estudio', 'Study']], ['mezzanine', ['Mezzanine', 'Mezzanine']], ['mezz_tv', ['Cama', 'Bed']], ['bano', ['Baño', 'Bathroom']], ['salon_tv', ['Televisor', 'TV wall']]];
 
 // ---------- carga ----------
-const V = '20261222a';
+const V = '20261222b';
 async function bajar(url, total) {
   const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
   const lector = r.body.getReader(), partes = []; let n = 0;
@@ -243,13 +245,16 @@ function posar(k) { mov.piezas.forEach(p => { p.pv.position.copy(p.P).addScaledV
 function abrir(si) {
   preparar(); mov.abierto = si; $('abrir').setAttribute('aria-pressed', si); $('abrir').textContent = (si ? CERRAR : ABRIR)[I];
   mov.anim = { t0: performance.now(), k0: mov.k, k1: si ? 1 : 0, d: CALMA ? 1 : 750 * Math.max(.01, Math.abs((si ? 1 : 0) - mov.k)) };
+  if (!tocado && datos.cams[vista + '_abierta']) ir(vista);
 }
 const suave = f => f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
 function rotulosMov() {                                           // solo los más cercanos, para que no se encimen
   const ver = mov.k > .5, cerca = mov.rot.map(r => {
     const v = r.position.clone().project(camera);
-    return { r, d: r.position.distanceTo(camera.position), ok: ver && v.z < 1 && Math.abs(v.x) < .85 && Math.abs(v.y) < .85 && mov.piezas.some(p => p.g === r.userData.g && aLaVista(p.o)) };
-  }).filter(x => x.ok && x.d < 4).sort((a, b) => a.d - b.d).slice(0, MOVIL ? 2 : 3).map(x => x.r);
+    return { r, v, d: r.position.distanceTo(camera.position), ok: ver && v.z < 1 && Math.abs(v.x) < .85 && Math.abs(v.y) < .85 && mov.piezas.some(p => p.g === r.userData.g && aLaVista(p.o)) };
+  }).filter(x => x.ok && x.d < 4).sort((a, b) => a.d - b.d).reduce((q, x) => {
+    if (q.length < (MOVIL ? 2 : 3) && !q.some(k => Math.abs(k.v.x - x.v.x) < 400 / stage.clientWidth && Math.abs(k.v.y - x.v.y) < 130 / stage.clientHeight)) q.push(x); return q;
+  }, []).map(x => x.r);
   mov.rot.forEach(r => { r.visible = cerca.includes(r); });
 }
 
@@ -262,7 +267,7 @@ function luz(noche) {
   luces.forEach(p => { p.intensity = noche ? p.userData.i * 2.7 : 0; });
 }
 function ir(v, ya) {
-  const c = datos.cams[v]; if (!c) return;
+  const c = (mov.abierto && datos.cams[v + '_abierta']) || datos.cams[v]; if (!c) return;          // con el espejo abierto, la entrada se mira desde el pasillo
   vista = v; document.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vista === v));
   est.sinMezz = c.nivel === 'n1'; capas();
   const { h, alto, aspecto } = hueco(), p1 = A3(c.pos), q1 = A3(c.mira);
@@ -285,7 +290,7 @@ $('dia').onclick = () => luz(false);
 $('noche').onclick = () => luz(true);
 $('medidas').onclick = () => { est.medidas = !est.medidas; $('medidas').setAttribute('aria-pressed', est.medidas); capas(); };
 $('mezz').onclick = () => { est.mezz = !(est.mezz && !est.sinMezz); est.sinMezz = false; capas(); };
-$('abrir').onclick = () => abrir(!mov.abierto);
+$('abrir').onclick = () => abrir(!mov.abierto); $('abrir').textContent = ABRIR[I]; $('abrir').setAttribute('aria-keyshortcuts', 'X');
 $('fold').onclick = () => { const p = $('panel'); p.classList.toggle('min'); $('fold').textContent = p.classList.contains('min') ? '+' : '–'; medir(); };
 $('fichaX').onclick = () => { $('ficha').hidden = true; };
 
@@ -300,6 +305,11 @@ canvas.addEventListener('pointerup', e => {
   if (!it) { $('ficha').hidden = true; return; }
   $('ft').textContent = it[1][I]; $('fd').textContent = it[2] ? it[2][I] : ''; $('ficha').hidden = false;
 });
+addEventListener('keydown', e => {                                // X abre y cierra todo
+  if ((e.key !== 'x' && e.key !== 'X') || e.ctrlKey || e.metaKey || e.altKey || e.repeat || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
+  e.preventDefault(); abrir(!mov.abierto);
+});
+$('stage').addEventListener('pointerenter', () => { if (parent !== window && !document.hasFocus()) window.focus(); });   // dentro de la portada: que la tecla llegue aquí
 addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage('vivo:cerrar', location.origin); });
 controls.addEventListener('start', () => { tween = null; tocado = true; document.querySelectorAll('[data-vista]').forEach(b => b.setAttribute('aria-pressed', 'false')); });
 
