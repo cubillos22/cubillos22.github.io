@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Mis 5 minutos de fama, 2026</title>
+<meta name="description" content="El 2026 de Miguel Cubillos contado en cinco minutos, volando sobre el mapa de Colombia.">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/guardia.css">
+<link rel="stylesheet" href="fama.css">
+<link rel="preload" href="../assets/fuentes/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/guardia.js"></script>
+<script type="module" src="fama.js"></script>
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div id="velo" aria-hidden="true"></div>
+
+<header id="marco">
+  <p id="reloj" role="timer" aria-label="Tiempo que queda"><span>5:00</span></p>
+</header>
+
+<main id="relato">
+  <section id="inicio" data-s="12" data-lugar="Colombia" data-corto="Inicio">
+    <h1>Mis 5 minutos de fama</h1>
+    <p>Dicen que a cada quien le tocan quince. A mí me alcanzó con cinco para contar el 2026.</p>
+    <div class="botones" id="arranque">
+      <button type="button" class="b fuerte" data-hace="tocar">Reproducir</button>
+      <button type="button" class="b" data-hace="ritmo">Ir a mi ritmo</button>
+    </div>
+  </section>
+
+  <section id="cue" data-s="42" data-lugar="Bogotá" data-corto="La CUE">
+    <h2>Me presenté en la CUE</h2>
+    <p data-en="0">1 de octubre, en la plenaria de la Conferencia de Usuarios Esri. La charla se llamó «Del espacio al detalle: una universidad conectada con ArcGIS Indoors».</p>
+    <p data-en="14">Mostré una universidad completa en una sola escena: los edificios, los salones y hasta los pupitres.</p>
+    <p data-en="27">Así terminó: «…hacer que ellos tengan un territorio mucho más inteligente. Muchas gracias».</p>
+    <div class="botones" data-en="27"><button type="button" class="b" data-hace="charla">Ver el final con sonido</button></div>
+    <figure><img loading="lazy" src="fotos/titulo.webp" width="1280" height="960" alt="Miguel en la tarima de la CUE, con el título de su charla en una pantalla gigante de luz magenta y el auditorio lleno"></figure>
+    <figure><img loading="lazy" src="fotos/tarima.webp" width="1600" height="901" alt="Miguel habla en la tarima de la CUE"></figure>
+    <figure><img loading="lazy" src="fotos/demo.webp" width="1500" height="1000" alt="Miguel muestra el mapa 3D de la universidad en la pantalla de la CUE"></figure>
+    <figure><img loading="lazy" src="fotos/auditorio.webp" width="1600" height="1067" alt="El auditorio de la CUE durante la plenaria"></figure>
+    <figure><video src="fotos/charla.mp4" preload="none" controls playsinline width="1280" height="720" aria-label="Final de la charla en la CUE: Miguel cierra y recibe el aplauso"></video></figure>
+  </section>
+
+  <section id="proyeccion" data-s="16" data-lugar="Colombia" data-corto="Mi proyección">
+    <h2>Mi proyección</h2>
+    <p>En diciembre quedé en proyección a Ingeniero de Solución. De proyecciones algo sé: aquí va un país pasando de globo a mapa.</p>
+  </section>
+
+  <section id="certificacion" data-s="16" data-lugar="Nevado del Ruiz" data-corto="La certificación">
+    <h2>Pasé la certificación</h2>
+    <p>30 de junio. ArcGIS Online Administration Associate, la certificación técnica de Esri.</p>
+  </section>
+
+  <section id="regalos" data-s="40" data-lugar="Bogotá" data-corto="Los regalos">
+    <h2>Dos monedas y un águila</h2>
+    <p data-en="0">Me los regalaron mis estudiantes, como agradecimiento por la clase.</p>
+    <p data-en="9">La primera moneda. Las hice en 3D a partir de las fotos, para que se puedan girar y mirar de cerca.</p>
+    <p data-en="19.5">La segunda trae un águila de dos cabezas que se sale del borde.</p>
+    <p data-en="29.5">Y el águila de bronce. Hice la tarea de buscar qué significa: «ve más allá de donde los otros ven». La placa dice que el profe es muy pilo. Me quedé sin palabras.</p>
+    <div class="botones" data-en="9"><button type="button" class="b" data-hace="regalo">Girarla y acercarla</button></div>
+    <figure><img loading="lazy" src="fotos/clase.webp" width="1500" height="790" alt="Los estudiantes trabajan con mapas en el salón, de espaldas y con los rostros difuminados"></figure>
+  </section>
+
+  <section id="horizonte" data-s="20" data-lugar="Colombia" data-corto="Horizonte">
+    <h2>Proyecto Horizonte</h2>
+    <p>Mirar lejos, con los datos en la mano.</p>
+  </section>
+
+  <section id="hermana" data-s="14" data-lugar="Bogotá" data-corto="Mi hermana">
+    <h2>Vino mi hermana</h2>
+    <p>Ningún mapa acorta la distancia como un abrazo.</p>
+  </section>
+
+  <section id="papas" data-s="22" data-lugar="Sabana de Bogotá" data-corto="Mamá y papá">
+    <h2>Monté bici con mi mamá y mi papá</h2>
+    <p>El mejor pelotón que me ha tocado.</p>
+    <figure><img loading="lazy" src="fotos/papas.webp" width="1500" height="1310" alt="Miguel en bicicleta por una carretera de montaña con su mamá y su papá"></figure>
+    <figure><img loading="lazy" src="fotos/mama.webp" width="1500" height="1354" alt="Miguel y su mamá pedalean juntos y sonríen"></figure>
+  </section>
+
+  <section id="conciertos" data-s="22" data-lugar="Colombia" data-corto="5 conciertos">
+    <h2>Fui a 5 conciertos</h2>
+    <p>Cinco noches cantando duro. Las líneas son las montañas de Colombia, que también se saben las canciones.</p>
+  </section>
+
+  <section id="campus" data-s="28" data-lugar="Ciudad Universitaria, Bogotá" data-corto="Smart campus">
+    <h2>Creé mi primer smart campus, jaja</h2>
+    <p data-en="0">La Ciudad Universitaria, armada punto por punto: aquí hay doscientos mil.</p>
+    <p data-en="14">Edificios, salones y muebles en un mismo mapa, para saber qué hay, dónde está y en qué estado.</p>
+    <p class="fuente" data-en="14">Datos del campus: Catastro Bogotá e IDECA.</p>
+  </section>
+
+  <section id="viajes" data-s="34" data-lugar="Colombia" data-corto="Los viajes">
+    <h2>Manizales, Pereira, Medellín y Pasto</h2>
+    <p data-en="0" data-lugar="Manizales">Manizales, 11 y 12 de mayo. Arrancó la gira.</p>
+    <p data-en="8" data-lugar="Pereira">Pereira, 13 y 14 de mayo. Hablé en Planeta Esri, en la Universidad Tecnológica.</p>
+    <p data-en="17" data-lugar="Medellín">Medellín, 29 de octubre. Otra parada de Planeta Esri, esta vez en el ITM.</p>
+    <p data-en="24.5" data-lugar="Ipiales, Nariño">Pasto, 1 y 2 de diciembre. Y ya que estaba tan al sur, pasé a saludar a Las Lajas.</p>
+    <figure><img loading="lazy" src="fotos/pereira.webp" width="1400" height="1296" alt="Miguel habla en la tarima de Planeta Esri en Pereira"></figure>
+    <figure><img loading="lazy" src="fotos/lajas.webp" width="1125" height="1500" alt="Miguel sonríe frente al Santuario de Las Lajas, en Ipiales"></figure>
+  </section>
+
+  <section id="bici" data-s="18" data-lugar="Sabana de Bogotá" data-corto="Mi año en bici">
+    <h2>Mi año en bici</h2>
+    <p data-en="0">26 salidas y 84 horas de pedal. La más larga fue de 100,5 km.</p>
+    <p data-en="9">Subí 14.374 metros: es como ir dos veces y media del mar a la punta más alta de Colombia.</p>
+    <figure><img loading="lazy" src="fotos/bici.webp" width="933" height="1400" alt="Miguel sube en su bicicleta de ruta, concentrado"></figure>
+  </section>
+
+  <section id="napa" data-s="10" data-lugar="Guayabetal, Cundinamarca" data-corto="La ñapa">
+    <h2>Y de ñapa</h2>
+    <p>Mi simulación de una inundación en Guayabetal salió en el calendario de Esri Colombia.</p>
+    <figure><img loading="lazy" src="fotos/calendario.webp" width="787" height="1400" alt="Hoja del calendario de Esri Colombia con el mapa de inundación de Guayabetal hecho por Miguel Cubillos"></figure>
+  </section>
+
+  <section id="cierre" data-s="6" data-lugar="Colombia" data-corto="Gracias">
+    <h2>Se acabó el tiempo</h2>
+    <p>Gracias por mirar mi 2026.</p>
+    <div class="botones"><button type="button" class="b fuerte" data-hace="otra">Verlo otra vez</button></div>
+  </section>
+</main>
+
+<nav id="linea" aria-label="Momentos del año">
+  <button type="button" id="play" data-hace="alternar" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4.5v15l12-7.5z"/><path class="alto" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+  <ol id="tramos"></ol>
+  <p id="escala" aria-hidden="true"><span id="lugar"></span><i></i><b></b></p>
+</nav>
+
+<div id="vitrina" role="dialog" aria-modal="true" aria-labelledby="v-nombre" hidden>
+  <div class="v-pie">
+    <h2 id="v-nombre"></h2>
+    <p id="v-texto"></p>
+    <div class="v-cuales" role="group" aria-label="Elegir regalo">
+      <button type="button" data-regalo="moneda">Moneda dorada</button>
+      <button type="button" data-regalo="medalla">Moneda del águila</button>
+      <button type="button" data-regalo="aguila">Águila de bronce</button>
+    </div>
+  </div>
+  <div class="v-mandos">
+    <button type="button" data-v="voltear">Voltear</button>
+    <button type="button" data-v="mas" aria-label="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button type="button" data-v="menos" aria-label="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  </div>
+  <p class="v-ayuda"></p>
+  <button type="button" class="cerrar" data-v="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<dialog id="visor"><button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div></div></dialog>
+</body>
+</html>
