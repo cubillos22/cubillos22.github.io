@@ -2,7 +2,7 @@
 // Marco propio: X = a lo largo (azimut 26,6°), Y = arriba, Z = hacia el oriente (azimut 116,6°). Los balcones ondulan distinto en cada piso.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { U, mulb, arbol } from './edificio-ciudad.js?v=1';
+import { U, mulb, arbol } from './edificio-ciudad.js?v=2';
 
 export const AZ = 26.6, B = 3.2, FACH = 8.9, LADO = 11.4, PB = 5.2, EP = 4.5, ALTO = 4.2, NP = 9, BANDA = .3;
 export const nivel = k => PB + EP * k;                                        // piso terminado de la planta k (0 = piso 2)
@@ -63,8 +63,8 @@ flat varying vec4 vV; flat varying vec4 vTi; varying vec2 vU; varying vec3 vWP; 
  vec3 N0 = normalize(vWN), T0 = normalize(cross(vec3(0, 1, 0), N0)), V0 = normalize(cameraPosition - vWP); vec3 d = vec3(-dot(V0, T0), -V0.y, max(dot(V0, N0), .06)); float W = vV.x, sem = vV.y, HA = 4.2;
  vec2 p = vU; float pf = 4.4; vec2 tl = (step(0., d.xy) * vec2(W, HA) - p) / (abs(d.xy) + 1e-4) * sign(d.xy + 1e-6); float tz = pf / d.z, tx = abs(tl.x), ty = abs(tl.y), t = min(min(tx, ty), tz); bool fon = tz <= tx && tz <= ty; vec3 hp = vec3(p + d.xy * t, d.z * t);
  float bahia = floor(hp.x / 3.2), gira = step(.5, fract(sem * 7.1 + bahia * .5)); vec2 ui = vec2(fract(hp.x / 3.2), hp.y / HA); ui.x = mix(ui.x, 1. - ui.x, gira); ui = clamp(ui, .015, .985);
- vec3 inn; if (fon) inn = textureLod(uInt, ui, clamp(log2(length(fwidth(p)) * 180.), 0., 6.)).rgb; else if (ty < tx) inn = d.y > 0. ? vec3(.62, .6, .57) * (1. - .08 * hp.z) : vec3(.24, .16, .1) * (.8 + .3 * vn(vec2(hp.x * 8., hp.z * .7))); else inn = mix(vec3(.6, .59, .57), vec3(.3, .27, .255), step(hp.y, 2.35));
- float cae = mix(.34, 1., exp(-hp.z * .33)); float q = h1(vec2(sem * 31., 3.)), bx = fract(p.x / 3.2), an = .06 + .2 * h1(vec2(sem, 9.)); float cor = step(min(bx, 1. - bx), an) * step(.35, q); vec3 tela = vec3(.66, .64, .6) * (.74 + .26 * sin(p.x * 46.));
+ vec3 inn; if (fon) inn = textureLod(uInt, ui, clamp(log2(length(fwidth(p)) * 180.), 0., 6.)).rgb; else if (ty < tx) inn = d.y > 0. ? vec3(.05, .049, .047) * (1. - .08 * hp.z) : vec3(.24, .16, .1) * (.8 + .3 * vn(vec2(hp.x * 8., hp.z * .7))); else inn = (d.x > 0.) == (gira < .5) ? vec3(.36, .35, .335) : vec3(.07, .068, .066);
+ float cae = mix(.34, 1., exp(-hp.z * .33)); float q = h1(vec2(sem * 31., 3.)), bx = fract(p.x / 3.2), an = .06 + .2 * h1(vec2(sem, 9.)); float cor = step(min(bx, 1. - bx), an) * step(.35, q); vec3 tela = mix(vec3(.66, .64, .6), vec3(.07, .2, .14), step(.5, h1(vec2(sem * 23., 7.)))) * (.74 + .26 * sin(p.x * 46.));
  vec3 dentro = mix(inn * cae * .62, tela * .5, cor * .94); float on = uNoche * step(h1(vec2(sem * 17., 5.)), .72);
  gEm = (inn * (.35 + .65 * cae) * vec3(1.15, .84, .56) * 1.5 * (1. - cor) + tela * vec3(1., .74, .48) * .62 * cor) * on;
  diffuseColor.rgb = mix(dentro, vTi.rgb * .9, vTi.a); gEm = mix(gEm, vTi.rgb * (.1 + .5 * uNoche), vTi.a);`)

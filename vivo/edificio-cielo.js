@@ -1,6 +1,6 @@
 // edificio-cielo.js — cielo con nubes, color del sol y luz ambiente según la altura del sol. Se dibuja una vez por hora elegida, no en cada cuadro.
 import * as THREE from 'three';
-import { U } from './edificio-ciudad.js?v=1';
+import { U } from './edificio-ciudad.js?v=2';
 const K = [                                                                    // altura del sol: cenit, horizonte, resplandor, sol, fuerza del sol, fuerza del ambiente, exposición
   [-14, '#05070d', '#0d131f', '#141a28', '#000000', 0, .34, 1.75], [-6, '#111d3a', '#3c4560', '#8a5a4e', '#000000', 0, .5, 1.6], [-1.5, '#24406f', '#a58a86', '#ff9a4d', '#ff6a2a', .05, .7, 1.2], [2, '#2f5688', '#d3b095', '#ffb163', '#ff8a42', 2.2, .75, .95],
   [8, '#3566a0', '#dccdb8', '#ffd29a', '#ffc48a', 4.3, .95, .84], [22, '#2c66ae', '#ccd4d8', '#ffeccb', '#ffe6cb', 5.4, 1, .76], [60, '#1f5cb3', '#b3cde2', '#ffffff', '#fff3e3', 5.6, 1, .7]];

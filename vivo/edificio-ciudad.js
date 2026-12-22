@@ -2,7 +2,7 @@
 // Las fachadas son una ficción calculada en el sombreador (ventanas con fondo, cortinas y luz de noche): de los vecinos solo son reales la huella y los pisos.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Muros } from './edificio-sol.js?v=1';
+import { Muros } from './edificio-sol.js?v=2';
 
 export const mulb = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 export const PISO = 2.8, REMATE = .9;

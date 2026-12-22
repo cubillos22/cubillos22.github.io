@@ -2,11 +2,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { sol, dirSol, diaDelAnio, horizonte, horizonteCerros, libreDeLaTorre, RAD, NB, PASO } from './edificio-sol.js?v=1';
-import { cargarCiudad, U } from './edificio-ciudad.js?v=1';
-import { construirTorre, unidades, contorno, tBorde, nivel, torreAMundo, AZ, FACH, ALTO, NP, B } from './edificio-torre.js?v=1';
-import { crearCielo } from './edificio-cielo.js?v=1';
-import { EN, I, tt, MES, hhmm, hym, coma, EST, htmlFicha, rayoPlano, htmlSobre } from './edificio-ficha.js?v=1';
+import { sol, dirSol, diaDelAnio, horizonte, horizonteCerros, libreDeLaTorre, RAD, NB, PASO } from './edificio-sol.js?v=2';
+import { cargarCiudad, U } from './edificio-ciudad.js?v=2';
+import { construirTorre, unidades, contorno, tBorde, nivel, torreAMundo, AZ, FACH, ALTO, NP, B } from './edificio-torre.js?v=2';
+import { crearCielo } from './edificio-cielo.js?v=2';
+import { EN, I, tt, MES, hhmm, hym, coma, EST, htmlFicha, rayoPlano, htmlSobre } from './edificio-ficha.js?v=2';
 
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 if (EN) { document.documentElement.lang = 'en'; const mk = document.querySelector('.marca'); mk.href = mk.getAttribute('href').replace('index.html', 'index.html?lang=en'); const T = { titulo: 'Sample building', aviso: 'Invented project: status and prices are fictional', filtrar: 'Filter', cargando: 'Loading the city' }; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[e.dataset.t]; }); }
@@ -201,7 +201,7 @@ const balcon = (u, ya) => { if (est.sel !== u) elegir(u, false); return ya ? irB
 let gInt = null, motorInt = null;
 async function abrirInterior() {
   const K = $('carga'); K.classList.remove('ya'); K.querySelector('b').textContent = tt('Abriendo el interior', 'Opening the interior'); prog(5);
-  try { const m = await import('./edificio-interior.js?v=1'); motorInt = await m.cargarInterior({ base: BASE, renderer, movil: MOVIL, prog, giro: torre.g.rotation.y }); gInt = motorInt.g; motorInt.medir(stage.clientWidth, stage.clientHeight); motorInt.luces(U.noche.value); await motorInt.preparar(); K.classList.add('ya'); return true; }
+  try { const m = await import('./edificio-interior.js?v=2'); motorInt = await m.cargarInterior({ base: BASE, renderer, movil: MOVIL, prog, giro: torre.g.rotation.y }); gInt = motorInt.g; motorInt.medir(stage.clientWidth, stage.clientHeight); motorInt.luces(U.noche.value); await motorInt.preparar(); K.classList.add('ya'); return true; }
   catch (e) { console.error(e); K.querySelector('b').textContent = tt('No se pudo abrir el interior', 'The interior could not be opened'); setTimeout(() => K.classList.add('ya'), 1800); return false; }
 }
 function irInterior(u, sitio) {
