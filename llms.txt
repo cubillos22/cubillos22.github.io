@@ -10,7 +10,7 @@
 
 ## Maps made to order
 
-- [Map gallery](https://cubillos22.github.io/mapas.html?lang=en): wall prints and reliefs ready for 3D printing, made in Blender from real elevation data. Tell me the place and what it is for; quoted per order.
+- [Map gallery](https://cubillos22.github.io/mapas.html?lang=en): wall prints and reliefs ready for 3D printing, made in Blender from real elevation data. Type any place and preview your print in the browser (contours, ridgelines, single ink or colour); quoted per order.
 
 ## Six cases, each with a measured number and a written limit
 

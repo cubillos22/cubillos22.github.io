@@ -13,7 +13,7 @@
     $$("[data-casa]").forEach(function (e) { e.href = l === "en" ? "./?lang=en" : "./"; });
     d.title = l === "en" ? "Maps made to order · Miguel Cubillos" : "Mapas a pedido · Miguel Cubillos";
     if (guarda) { try { localStorage.setItem("lang", l); } catch (e) {} var u = new URL(location.href); l === "en" ? u.searchParams.set("lang", "en") : u.searchParams.delete("lang"); history.replaceState(null, "", u); }
-    if (listo) { mensaje(); if (hoja.open) muestra(cual); }
+    d.dispatchEvent(new Event("mapas:lang")); if (listo) { mensaje(); if (hoja.open) muestra(cual); }
   }
 
   /* ---------- volcán: 36 vistas del mismo render ---------- */
@@ -54,7 +54,7 @@
   });
 
   /* ---------- pedido ---------- */
-  var campo = $("[name=lugar]"), wa = $(".wa"), sale = $(".msj-t"), ref = null, idea = null, sel = {};
+  var campo = $("[name=lugar]"), wa = $(".wa"), sale = $(".msj-t"), ref = null, idea = null, suya = null, sel = {};
   function elige(n, i) { $$('[data-pil="' + n + '"] button').forEach(function (b, k) { var on = k === i; b.setAttribute("aria-pressed", String(on)); if (on) sel[n] = b; }); if (i < 0) sel[n] = null; }
   $$("[data-pil]").forEach(function (p) { $$("button", p).forEach(function (b, i) { b.addEventListener("click", function () { elige(p.dataset.pil, b.getAttribute("aria-pressed") === "true" ? -1 : i); mensaje(); }); }); });
   $$("[data-idea]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { var on = b.getAttribute("aria-pressed") !== "true"; $$("[data-idea]").forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", String(on)); idea = on ? b : null; mensaje(); if (on) campo.focus({ preventScroll: true }); }); });
@@ -62,6 +62,7 @@
     var L = EN() ? "en" : "es", s = [T("Hola Miguel, quiero un mapa.", "Hi Miguel, I would like a map.")], q = campo.value.trim();
     if (idea) s.push(T("Idea: ", "Idea: ") + idea.dataset[L] + "."); if (q) s.push(T("Lugar: ", "Place: ") + q.replace(/[.\s]+$/, "") + ".");
     if (sel.forma) s.push(T("Lo quiero como ", "I want ") + sel.forma.dataset[L] + "."); if (sel.para) s.push(T("Es para ", "It is for ") + sel.para.dataset[L] + "."); if (ref) s.push(T("Me gustó el de ", "I liked the one of ") + ref[EN() ? 1 : 0] + ".");
+    if (suya) s.push(T("Lo armé en tu página: ", "I made it on your page: ") + (suya.t ? "«" + suya.t + "», " : "") + suya[L] + ". " + suya.u());
     return s.join(" ");
   }
   function mensaje() { var x = texto(); sale.textContent = x; wa.href = "https://wa.me/" + wa.dataset.n.split("").reverse().join("") + "?text=" + encodeURIComponent(x); }
@@ -70,6 +71,10 @@
   cop.addEventListener("click", function () { var ok = function () { var a = $$("span", cop), b = ["Copiado", "Copied"]; clearTimeout(reloj); a.forEach(function (s, i) { if (!s.dataset.t) s.dataset.t = s.textContent; s.textContent = b[i]; }); reloj = setTimeout(function () { a.forEach(function (s) { s.textContent = s.dataset.t; }); }, 1800); };
     if (navigator.clipboard) navigator.clipboard.writeText(texto()).then(ok, function () {}); });
 
+  window.Mapas = { pide: function (o) {                    // lo llama «Pedir este mapa» (arma.js)
+    suya = o; ref = null; if (!campo.value.trim() || campo.dataset.suyo) { campo.value = o.t; campo.dataset.suyo = "1"; } if (!sel.forma) elige("forma", 0); mensaje(); $("#pide").scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
+  } };
+  campo.addEventListener("input", function () { delete campo.dataset.suyo; });
   var listo = true, q = new URLSearchParams(location.search).get("lang"), nav = (navigator.languages || [navigator.language || "es"])[0] || "es";
   $(".len").addEventListener("click", function () { idioma(EN() ? "es" : "en", true); });
   idioma(q || lee("lang") || (/^es/i.test(nav) ? "es" : "en")); mensaje();
