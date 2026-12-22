@@ -15,10 +15,10 @@ const T = EN ? {
   kicker: 'Sample project · 2026', title: 'A studio flat you can walk through before furnishing it',
   lead: 'Drag to rotate, scroll or pinch to zoom. Tap a part to see what it is.',
   aviso: 'The project name and the details that identified it have been changed. This is my own design, not sales material from a builder.',
-  abrir: 'Open doors and drawers', sVistas: 'Views', sLuz: 'Light and layers', dia: 'Day', noche: 'Night', medidas: 'Measurements', mezz: 'Mezzanine', sMuro: 'Wall colour', sPiso: 'Floor',
+  abrir: 'Open doors and drawers', sVistas: 'Views', sLuz: 'Light and layers', dia: 'Day', noche: 'Night', medidas: 'Measurements', mezz: 'Mezzanine', sMuro: 'Wall colour, lower half', sAlta: 'Upper walls and ceiling', sPiso: 'Floor',
   lim: 'Measurements are approximate: they are not for construction or for selling a unit. Walls, doors and services are checked on site.',
   cred: 'Furniture credits', credTxt: 'The design, the built-in furniture and the viewer are mine. These models are by other people, under CC BY 4.0; I adapted their scale, colour and weight.',
-  cc0: 'There are also models from Poly Haven and textures from ambientCG (CC0).' } : {};
+  cc0: 'There are also models and woods from Poly Haven, concrete from ambientCG, and two works from the Cleveland Museum of Art: Portrait Head of a Youth (1st century) and Twilight in the Wilderness, by F. E. Church (1860). All CC0.' } : {};
 if (EN) {
   document.documentElement.lang = 'en'; document.title = 'Studio flat in 3D, sample project · Miguel Cubillos'; $('msg').textContent = 'Loading the studio flat…';
   document.querySelectorAll('[data-t]').forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
@@ -56,7 +56,7 @@ const INFO = [
   ['N1_barra', ['Barra conectada', 'Kitchen bar'], ['Al mismo nivel del mesón, para que también sirva de mesón. Seis cajones hacia la cocina.', 'At worktop height, so it works as a worktop too. Six drawers face the kitchen.']],
   ['N1_cafe', ['Estación de café', 'Coffee station'], ['En fila contra el muro, al lado de la cocina.', 'In a row against the wall, next to the kitchen.']],
   ['N1_lavavajillas', ['Lavavajillas de 45 cm', '45 cm dishwasher'], ['Panelado: cerrado se ve como un mueble más.', 'Panelled: when closed it looks like another cabinet.']],
-  ['N1_cocina', ['Cocina', 'Kitchen'], ['Inducción de dos zonas, mesón en piedra negra y azulejo grafito en vertical.', 'Two-zone induction hob, black stone worktop and vertical graphite tiles.']],
+  ['N1_cocina', ['Cocina', 'Kitchen'], ['Inducción de dos zonas, mesón en piedra negra, roble claro y azulejo hexagonal en negro, café y arena.', 'Two-zone induction hob, black stone worktop, light oak and hexagonal tiles in black, brown and sand.']],
   ['N1_colgante_salon', ['Lámpara de la doble altura', 'Double-height pendant']],
   ['N1_colgante', ['Tres lámparas colgantes', 'Three pendant lamps'], ['A distinta altura sobre la barra.', 'At different heights above the bar.']],
   ['N1_hongo', ['Lámpara de mesa', 'Table lamp']],
@@ -69,17 +69,19 @@ const INFO = [
   ['N1_sillon', ['Sillón con otomana', 'Armchair with ottoman'], ['En la esquina de la ventana.', 'In the window corner.']],
   ['N1_mesa', ['Mesa de centro', 'Coffee table']], ['N1_tapete', ['Tapete', 'Rug']], ['N1_planta', ['Planta', 'Plant']], ['N1_libros', ['Libros', 'Books']],
   ['N1_mueble_tv', ['Mueble flotante', 'Floating unit'], ['Flota a 22 cm del piso, con dos frentes que bajan.', 'It floats 22 cm above the floor, with two drop-down fronts.']],
+  ['N1_muro_tv_tablas', ['Muro en roble negro', 'Black oak wall'], ['Tablas verticales de 18 cm. Detrás van los cables, y el televisor queda a ras.', 'Vertical 18 cm boards. The cables run behind them and the TV sits flush.']],
   ['N1_muro_tv', ['Muro técnico', 'Service wall'], ['Esconde los cables y deja el televisor a ras.', 'It hides the cables and sets the TV flush.']],
-  ['N1_tv', ['Televisor tipo cuadro', 'Picture-frame TV'], ['Apagado muestra una lámina.', 'When it is off it shows a print.']],
+  ['N1_tv', ['Televisor tipo cuadro', 'Picture-frame TV'], ['Apagado muestra un paisaje de F. E. Church, de 1860.', 'When it is off it shows a landscape by F. E. Church from 1860.']],
   ['N1_consola', ['Consola', 'Console']], ['N1_control', ['Control', 'Controller']], ['N1_subwoofer', ['Subwoofer', 'Subwoofer']], ['N1_router', ['Router', 'Router']],
-  ['N1_cortina', ['Cortina de lino', 'Linen curtain']],
+  ['N1_cortina', ['Cortinas verde botella', 'Bottle green curtains'], ['De piso a techo, a los dos lados de la ventana.', 'Floor to ceiling, on both sides of the window.']],
   ['N1_arte_mapa', ['Mapa con curvas de nivel', 'Contour map'], ['Arte original: el terreno es inventado.', 'Original art: the terrain is made up.']],
-  ['N1_arte', ['Afiche', 'Poster'], ['Arte original.', 'Original art.']],
+  ['N1_arte_luz', ['Luz de cuadro', 'Picture light'], ['Barra negra con luz cálida hacia abajo.', 'Black bar with warm light pointing down.']],
+  ['N1_arte', ['Escultura en blanco y negro', 'Black and white sculpture'], ['Cabeza de un joven, siglo I. Foto del Cleveland Museum of Art, de uso libre (CC0).', 'Portrait Head of a Youth, 1st century. Photo by the Cleveland Museum of Art, free to use (CC0).']],
   ['N1_bano_sanitario', ['Sanitario suspendido', 'Wall-hung toilet'], ['Pieza genérica.', 'Generic part.']],
   ['N1_bano_muro', ['Muro técnico del baño', 'Bathroom service wall'], ['Dos nichos con luz sobre el sanitario.', 'Two lit niches above the toilet.']],
   ['N1_bano', ['Baño', 'Bathroom'], ['Microcemento gris oscuro, mueble flotante y ducha con división en cuadrícula negra.', 'Dark grey microcement, a floating vanity and a black-grid shower screen.']],
   ['N1_LED', ['Luz indirecta', 'Indirect light'], ['Cinta cálida escondida.', 'Hidden warm LED strip.']],
-  ['N1_pintura', ['Pintura en bloque', 'Colour block'], ['Llega a la línea del mezzanine. Cambia el color en el panel.', 'It stops at the mezzanine line. Change the colour in the panel.']],
+  ['N1_pintura', ['Pintura en bloque', 'Colour block'], ['Negro mate hasta la línea del mezzanine. Cambia el color en el panel.', 'Matt black up to the mezzanine line. Change the colour in the panel.']],
   ['N1_tomas', ['Toma propuesta', 'Proposed socket'], ['Ubicación propuesta, sin revisar en sitio.', 'Proposed position, not checked on site.']],
   ['N2_cama_cajon', ['Cajones bajo la cama', 'Drawers under the bed'], ['Salen 45 cm hacia la zona de vestir.', 'They come out 45 cm towards the dressing area.']],
   ['N2_cama', ['Cama de 1,40 m', '1.40 m bed'], ['Con cajones debajo y cabecero tapizado.', 'With drawers below and an upholstered headboard.']],
@@ -93,7 +95,7 @@ const INFO = [
   ['N2_LED', ['Luz del dormitorio', 'Bedroom light']], ['N2_pintura', ['Pintura en bloque', 'Colour block']], ['N2_', ['Ropa de cama', 'Bedding']],
   ['MURO_S_ventana', ['Ventana de doble altura', 'Double-height window']], ['MURO_S_persiana', ['Persiana enrollable', 'Roller blind']],
   ['MURO_N_puerta', ['Puerta de entrada', 'Front door']], ['MURO_N_manija', ['Puerta de entrada', 'Front door']],
-  ['MURO_E_pintura', ['Pintura en bloque', 'Colour block']], ['MURO_N_pintura', ['Pintura en bloque', 'Colour block']], ['MURO_S_pintura', ['Pintura en bloque', 'Colour block']],
+  ['MURO_E', ['Muro en microcemento gris', 'Grey microcement wall'], ['Sube de piso a techo: aclara el espacio y descansa del negro.', 'It runs from floor to ceiling: it brightens the space and gives a rest from the black.']], ['MURO_N_pintura', ['Pintura en bloque', 'Colour block']], ['MURO_S_pintura', ['Pintura en bloque', 'Colour block']],
   ['ARQ_piso_bano', ['Piso del baño', 'Bathroom floor']], ['ARQ_piso', ['Piso en tablas', 'Plank floor'], ['Cambia el tono en el panel.', 'Change the tone in the panel.']],
   ['TECHO_LED', ['Luz indirecta del cielo raso', 'Indirect ceiling light']],
   ['TECHO_cielo', ['Cielo raso', 'Ceiling'], ['Una ranura alrededor lleva la luz indirecta.', 'A gap around the edge holds the indirect light.']],
@@ -143,42 +145,21 @@ function medir() {
   if (vista && !tocado) ir(vista, true);
 }
 
-// ---------- texturas de piso ----------
-let sem = 62; const rnd = () => (sem = sem * 16807 % 2147483647) / 2147483647;
-function piso(tonos, osc) {
-  const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d');
-  for (let k = 0; k < 8; k++) {
-    const off = (k % 2) * 512 + rnd() * 204;
-    for (let s = -1; s < 2; s++) {
-      const x = k * 128, y = off + s * 512; g.save(); g.beginPath(); g.rect(x, y, 128, 512); g.clip();
-      g.fillStyle = tonos[Math.floor(rnd() * tonos.length)]; g.fillRect(x, 0, 128, 1024);
-      for (let i = 0; i < 115; i++) {
-        const u = x + rnd() * 128; g.strokeStyle = `rgba(${osc},${.05 + rnd() * .12})`; g.lineWidth = .6 + rnd() * 1.6; g.beginPath(); g.moveTo(u, 0);
-        for (let v = 0; v <= 1024; v += 128) g.lineTo(u + Math.sin(v / 1024 * 6.28 * (1 + rnd()) + i) * 3.8, v);
-        g.stroke();
-      }
-      g.restore(); g.fillStyle = 'rgba(60,40,25,.55)'; g.fillRect(x, y, 128, 1.5);
-    }
-    g.fillRect(k * 128, 0, 1.5, 1024);
-  }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.repeat.set(1 / 1.52, 1 / 2.4); return t;
-}
+// ---------- acabados ----------
 const malla = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#000'; for (let i = 0; i < 16; i++) g.fillRect(i % 4 * 16 + 4, (i >> 2) * 16 + 4, 9, 9);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / .048, 1 / .048); return t;
 })();
-const PISOS = [
-  ['claro', ['Roble claro', 'Light oak'], '#c49c70', ['#c69f74', '#bf966a', '#c9a57c', '#b98f63', '#c39b6f'], '90,60,35'],
-  ['medio', ['Roble medio', 'Medium oak'], '#7e5b3c', ['#8a6542', '#7e5b3c', '#85613f', '#765539', '#6f4e33'], '45,28,15'],
-  ['nogal', ['Nogal', 'Walnut'], '#5e3f2a', ['#64452e', '#5a3c28', '#684a32', '#553925', '#5e3f2a'], '28,16,8']];
-const MUROS = [[['Vino', 'Wine'], '#4a1f24'], [['Grafito', 'Graphite'], '#232426'], [['Verde', 'Green'], '#1f3a2e'], [['Petróleo', 'Teal'], '#1d3a46'], [['Terracota', 'Terracotta'], '#7a3520']];
+// el piso es una foto de madera real: los otros tonos la aclaran o la oscurecen, sin perder la veta
+const PISOS = [[['Roble cálido', 'Warm oak'], '#7a563d', [.95, .7, .52]], [['Roble claro', 'Light oak'], '#b89a7a', [2, 2.1, 2.25]], [['Nogal oscuro', 'Dark walnut'], '#49352a', [.4, .33, .29]]];
+const MUROS = [[['Negro mate', 'Matt black'], '#292929'], [['Grafito', 'Graphite'], '#3d3f42'], [['Vino', 'Wine'], '#4a1f24'], [['Verde', 'Green'], '#1f3a2e'], [['Petróleo', 'Teal'], '#1d3a46'], [['Terracota', 'Terracotta'], '#7a3520']];
+const ALTAS = [[['Negro mate', 'Matt black'], '#292929'], [['Blanco', 'White'], '#e6e4de']];
 const VISTAS = [['axo', ['General', 'Overview']], ['axo_primer_piso', ['Primer piso', 'Lower level']], ['salon', ['Salón', 'Living room']], ['cocina', ['Cocina', 'Kitchen']], ['entrada', ['Entrada', 'Entrance']], ['galeria', ['Pasillo', 'Hallway']],
   ['estudio', ['Estudio', 'Study']], ['mezzanine', ['Mezzanine', 'Mezzanine']], ['mezz_tv', ['Cama', 'Bed']], ['bano', ['Baño', 'Bathroom']], ['salon_tv', ['Televisor', 'TV wall']]];
 
 // ---------- carga ----------
-const V = '20261212c';
+const V = '20261222a';
 async function bajar(url, total) {
   const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status);
   const lector = r.body.getReader(), partes = []; let n = 0;
@@ -195,9 +176,10 @@ try {
 } catch (e) { $('msg').textContent = EN ? 'The model could not be loaded. Reload the page to try again.' : 'No se pudo cargar el modelo. Recarga la página para intentar de nuevo.'; throw e; }
 const { W, L, H } = datos.medidas;
 sol.position.set(3.2, 7.5, L + 7); sol.target.position.set(1.5, 0, 3.6);
-const luces = datos.luces.map(l => { const p = new THREE.PointLight(new THREE.Color(l.c), 0, l.d, 2); p.position.copy(A3(l.p)); p.userData.i = l.i; scene.add(p); return p; });
+const NEUTRO = new THREE.Color('#fff1e2');       // sobre negro, una luz muy naranja vuelve café la pintura
+const luces = datos.luces.map(l => { const p = new THREE.PointLight(new THREE.Color(l.c).lerp(NEUTRO, .62), 0, l.d * 1.25, 2); p.position.copy(A3(l.p)); p.userData.i = l.i; scene.add(p); return p; });
 scene.add(raiz);
-const grupos = { N: [], S: [], E: [], O: [], TECHO: [], N2: [] }, tocables = [], emisivos = new Set(), franja = new Set(), maderas = new Set(), todos = new Set();
+const grupos = { N: [], S: [], E: [], O: [], TECHO: [], N2: [] }, tocables = [], emisivos = new Set(), franja = new Set(), alta = new Set(), maderas = new Set(), todos = new Set();
 const nombre = o => { let p = o; while (p && !/^(N1_|N2_|ARQ_|MURO_|TECHO_)/.test(p.name || '')) p = p.parent; return p ? p.name : ''; };
 raiz.traverse(o => {
   if (!o.isMesh) return;
@@ -205,10 +187,11 @@ raiz.traverse(o => {
   ms.forEach(m => {
     if (todos.has(m)) return; todos.add(m); const q = m.name || '';
     if (q === 'Vidrio') { Object.assign(m, { transparent: true, opacity: .16, roughness: .05, metalness: 0, depthWrite: false }); m.color.set('#dfeaea'); }
-    else if (q === 'Persiana') Object.assign(m, { transparent: true, opacity: .55, depthWrite: false });
+    else if (q.startsWith('Persiana')) Object.assign(m, { transparent: true, opacity: .55, depthWrite: false });
     else if (q === 'Malla_perforada') { m.color.set('#141414'); Object.assign(m, { alphaMap: malla, transparent: true, side: THREE.DoubleSide, depthWrite: false }); }
     else if (q === 'Espejo') { m.metalness = 1; m.roughness = .03; m.color.set('#dddddd'); }
-    if (q === 'Pintura_franja') franja.add(m);
+    if (m.sheen) m.sheenColor.multiplyScalar(.12);                // el brillo de tela del modelo, completo, blanquea las telas oscuras
+    if (q === 'Pintura_franja') franja.add(m); else if (q === 'Pintura_alta') alta.add(m);
     if (q.startsWith('Roble_piso')) maderas.add(m);
     if (m.emissive && m.emissive.r + m.emissive.g + m.emissive.b > .01 && m.emissiveIntensity > .02) { m.userData.e0 = m.emissiveIntensity; emisivos.add(m); }
   });
@@ -273,10 +256,10 @@ function rotulosMov() {                                           // solo los m�
 // ---------- luz, vistas y acabados ----------
 function luz(noche) {
   $('dia').setAttribute('aria-pressed', !noche); $('noche').setAttribute('aria-pressed', noche); stage.classList.toggle('noche', noche);
-  scene.background.copy(noche ? NOCHE : DIA); hemi.intensity = noche ? .04 : .55; sol.intensity = noche ? 0 : 2.4; renderer.toneMappingExposure = noche ? 1.25 : 1.05;
-  todos.forEach(m => { if ('envMapIntensity' in m) m.envMapIntensity = noche ? .06 : .9; });
+  scene.background.copy(noche ? NOCHE : DIA); hemi.intensity = noche ? .05 : .4; sol.intensity = noche ? 0 : 3.4; renderer.toneMappingExposure = noche ? 1.18 : 1.12;
+  todos.forEach(m => { if ('envMapIntensity' in m) m.envMapIntensity = noche ? .09 : .55; });
   emisivos.forEach(m => { m.emissiveIntensity = m.userData.e0 * (noche ? 1 : .4); });
-  luces.forEach(p => { p.intensity = noche ? p.userData.i * 4 : 0; });
+  luces.forEach(p => { p.intensity = noche ? p.userData.i * 2.7 : 0; });
 }
 function ir(v, ya) {
   const c = datos.cams[v]; if (!c) return;
@@ -295,12 +278,9 @@ function boton(caja, txt, fn, color) {
 }
 const uno = (caja, b) => $(caja).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
 VISTAS.forEach(([v, t]) => { boton('vistas', t[I], () => { tocado = false; ir(v); }).dataset.vista = v; });
-MUROS.forEach(([t, c], i) => { const f = b => { uno('muros', b); franja.forEach(m => m.color.set(c)); }, b = boton('muros', t[I], f, c); if (!i) f(b); });
-const tex = {};
-PISOS.forEach(([k, t, c, tonos, osc]) => {
-  const f = b => { uno('pisos', b); const x = tex[k] || (tex[k] = piso(tonos, osc)); maderas.forEach(m => { m.map = x; m.color.set('#fff'); m.needsUpdate = true; }); };
-  const b = boton('pisos', t[I], f, c); if (k === 'medio') f(b);
-});
+const colores = (caja, lista, mats) => lista.forEach(([t, c], i) => { const f = b => { uno(caja, b); mats.forEach(m => m.color.set(c)); }, b = boton(caja, t[I], f, c); if (!i) uno(caja, b); });
+colores('muros', MUROS, franja); colores('altas', ALTAS, alta);
+PISOS.forEach(([t, c, k], i) => { const f = b => { uno('pisos', b); maderas.forEach(m => m.color.setRGB(...k)); }, b = boton('pisos', t[I], f, c); if (!i) f(b); });
 $('dia').onclick = () => luz(false);
 $('noche').onclick = () => luz(true);
 $('medidas').onclick = () => { est.medidas = !est.medidas; $('medidas').setAttribute('aria-pressed', est.medidas); capas(); };
