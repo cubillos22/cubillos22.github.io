@@ -2,6 +2,8 @@
 .demo-cta{position:fixed;z-index:2147483000;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;align-items:stretch;min-height:44px;
   font:500 14px/1.1 "Archivo",system-ui,sans-serif;color:#fff;text-decoration:none;background:rgba(12,12,12,.86);border:1px solid rgba(255,255,255,.28);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.demo-cta{transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}.demo-cta.va:not(:focus-visible){transform:translateY(-90px);visibility:hidden}.demo-cta.baja.va:not(:focus-visible),.demo-cta.abajo.va:not(:focus-visible){transform:translateY(90px)}
+@media(prefers-reduced-motion:reduce){.demo-cta{transition:none}}
 .demo-cta span{display:flex;align-items:center;padding:0 14px}
 .demo-cta b{display:flex;align-items:center;padding:0 16px;background:#E2231A;font:italic 800 15px/1 "Jost",system-ui,sans-serif;letter-spacing:-.01em}
 .demo-cta:hover b,.demo-cta:focus-visible b{background:#fff;color:#000}

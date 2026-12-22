@@ -1,16 +1,16 @@
 <!doctype html>
 <html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-MQEO4vR0AxovHqInn52LPN7Kl/vf/kBVUO75Kd+4Hl4=' 'sha256-PHCPIAZzXh1souIKiGx+e+yI7/dN9s8DFjvoBYdpm54=' 'sha256-XPreOdGGHsEAg2jU/y7YwFwGz+N1NNhCnM0x86Coec8='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Yik15R0cA83B5j+8+bCDHRuGLPnnX4DmUaC2l3Cd8h4=' 'sha256-lwQp59OoXuqtMtXd8EvvlYFSPJLe1CJwdepbf05lCkM=' 'sha256-BkUI3UorX3l1oc5QXmY9kmMj7RJ8GSIqPsn3fuAdkfM=' 'sha256-XPreOdGGHsEAg2jU/y7YwFwGz+N1NNhCnM0x86Coec8='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
 <script src="../assets/guardia.js?v=0bdac4d5"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>De la fábrica a la torre · SIG para suministro de energía · Miguel Cubillos</title>
 <!-- compartir -->
-<link rel="stylesheet" href="../assets/demo.css?v=441e6e6f">
-<script src="../assets/demo.js?v=38643244" data-cta="abajo"></script>
+<link rel="stylesheet" href="../assets/demo.css?v=9c8352b5">
+<script src="../assets/demo.js?v=c1d1a157" data-cta="abajo"></script>
 <!-- /compartir -->
-<script src="../assets/traduce.js?v=e7fefb64" data-dic="../assets/en/energia.json?v=5b742337"></script>
+<script src="../assets/traduce.js?v=e7fefb64" data-dic="../assets/en/energia.json?v=38c5dda6"></script>
 <style>.trad body{visibility:hidden}</style>
 <link rel="canonical" href="https://cubillos22.github.io/vivo/energia.html">
 <meta name="description" content="Demo interactiva: seguimiento de suministro fábrica → obra, inventario LiDAR de un corredor eléctrico e inspecciones de campo en un solo mapa.">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous" referrerpolicy="no-referrer">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js":"sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js":"sha384-qlO/ZugKPxAQUAvTlQoo0QECzxJIJySZmCF/DHdb2Xn/hHndFwX/vfUAC9Hbk6LP","https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-jHGXS4+FuVOBnZkNme2ury3Ccg5DWDLYK22xX/WGdZCZsjRM4J+3n6Qc4CXx1Hjf"}}</script>
 <style>
-:root{color-scheme:dark;--ink:#fff;--paper:#000;--p2:#0e0e0e;--p3:#161616;--line:#2f2f2f;--terra:#E2231A;--hint:#a3a3a3;
+:root{color-scheme:dark;--ink:#fff;--paper:#000;--p2:#0e0e0e;--p3:#161616;--line:#2f2f2f;--terra:#E2231A;--terra-t:#f2483e;--hint:#a3a3a3;
 --ok:#3fb27f;--warn:#f2b632;--bad:#ff5a4e;--watch:#5fb4ff;--cab:#38c6ff;
 --serif:"Jost",Arial,sans-serif;--sans:"Archivo",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -41,14 +41,15 @@ nav.idx a{font:.82rem var(--sans);color:var(--hint);text-decoration:none;padding
 nav.idx a:hover,nav.idx a.on{color:#fff;border-color:var(--line)}
 .hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
 .kick{font:.84rem var(--sans);color:var(--hint);margin:0 0 10px;letter-spacing:.02em}
-.kick b{color:var(--terra);font-weight:600}
+.kick b{color:var(--terra-t);font-weight:600}
 h1{font:italic 800 clamp(2.2rem,6vw,4.6rem)/.98 var(--serif);text-transform:uppercase;margin:0 0 18px;letter-spacing:-.02em;max-width:15ch}
 .lead{font-size:1.12rem;color:#d6d6d6;max-width:62ch;margin:0 0 26px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:900px}
 .stats div{background:var(--paper);padding:14px 16px}.stats b{display:block;font:italic 800 1.8rem/1.1 var(--serif)}.stats span{font-size:.82rem;color:var(--hint)}
 .howto{margin-top:26px;font-size:.9rem;color:var(--hint);max-width:70ch}
 section.blk{padding:64px 0;border-bottom:1px solid var(--line)}
-.num{font:italic 800 .9rem var(--serif);color:var(--terra);margin:0 0 6px}
+.num{font:italic 800 .9rem var(--serif);color:var(--terra-t);margin:0 0 6px}
+.kv{text-transform:none}
 h2{font:italic 800 clamp(1.6rem,3.6vw,2.6rem)/1.02 var(--serif);text-transform:uppercase;margin:0 0 12px;letter-spacing:-.01em}
 .sub{color:#cfcfcf;max-width:70ch;margin:0 0 24px}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 380px;border:1px solid var(--line);background:var(--p2);min-height:560px}
@@ -56,19 +57,19 @@ h2{font:italic 800 clamp(1.6rem,3.6vw,2.6rem)/1.02 var(--serif);text-transform:u
 .side{border-left:1px solid var(--line);padding:16px;overflow:auto;max-height:640px}
 .side h3{font:italic 800 1.05rem var(--serif);text-transform:uppercase;margin:0 0 8px}
 .ctl{margin:0 0 14px}.ctl label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--hint);margin-bottom:4px}
-.ctl-n{display:block;font-size:.78rem;color:#cfcfcf;margin-top:4px}
+.ctl-n{display:block;font-size:max(12px,.78rem);color:#cfcfcf;margin-top:4px}
 .ctl label output{color:#fff;font-weight:600}
-input[type=range]{width:100%;accent-color:var(--terra)}
+input[type=range]{width:100%;min-height:24px;accent-color:var(--terra)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .chip{background:transparent;border:1px solid var(--line);padding:4px 10px;font-size:.8rem;cursor:pointer}
 .chip[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}
-.kpis div{background:var(--p3);padding:8px 10px}.kpis b{display:block;font:italic 800 1.35rem/1.15 var(--serif)}.kpis span{font-size:.74rem;color:var(--hint)}
+.kpis div{background:var(--p3);padding:8px 10px}.kpis b{display:block;font:italic 800 1.35rem/1.15 var(--serif)}.kpis span{font-size:max(12px,.74rem);color:var(--hint)}
 .list{list-style:none;margin:0;padding:0}
 .list li{border-top:1px solid var(--line);padding:9px 2px;cursor:pointer}
 .list li:hover,.list li.sel{background:var(--p3)}
 .list .t{display:flex;justify-content:space-between;gap:8px;font-size:.88rem}
-.list small{color:var(--hint);font-size:.76rem}
+.list small{color:var(--hint);font-size:max(12px,.76rem)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .hitos{display:flex;gap:2px;margin:5px 0 2px}.hitos i{flex:1;height:6px;background:#333}
 table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{padding:4px 3px;border-top:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--hint);font-weight:500}
@@ -78,11 +79,11 @@ table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{padding:4px 3px;
 .under{display:grid;grid-template-columns:minmax(0,1fr) 380px;border:1px solid var(--line);border-top:0;background:var(--p2)}
 .under .cv{padding:10px 12px}.under canvas{width:100%;height:260px;display:block}
 .under .vt{border-left:1px solid var(--line);padding:12px 16px}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.76rem;color:var(--hint);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:max(12px,.76rem);color:var(--hint);margin-top:6px}
 .legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:12px;height:3px;display:inline-block}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .card{background:var(--paper);padding:20px}
-.card .n{font:italic 800 .8rem var(--serif);color:var(--terra)}
+.card .n{font:italic 800 .8rem var(--serif);color:var(--terra-t)}
 .card h3{font:italic 800 1.12rem/1.15 var(--serif);text-transform:uppercase;margin:4px 0 10px}
 .card p{margin:0 0 8px;font-size:.9rem;color:#cfcfcf}.card p b{color:#fff}
 .card .gain{color:var(--ok);font-size:.86rem;margin:0}
@@ -98,7 +99,7 @@ table{width:100%;border-collapse:collapse;font-size:.8rem}td,th{padding:4px 3px;
 .road .w{font:italic 800 .95rem var(--serif);text-transform:uppercase}
 .road p{margin:0;font-size:.9rem;color:#cfcfcf}.road .g{color:var(--ok)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
-.steps div{background:var(--paper);padding:18px}.steps b{font:italic 800 1.4rem var(--serif);color:var(--terra)}
+.steps div{background:var(--paper);padding:18px}.steps b{font:italic 800 1.4rem var(--serif);color:var(--terra-t)}
 footer{padding:40px 0 60px;color:var(--hint);font-size:.84rem}
 footer p{max-width:90ch}
 .leaflet-container{background:#111;font:inherit}
@@ -106,10 +107,10 @@ footer p{max-width:90ch}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#000;color:#fff;border:1px solid #fff;border-radius:0}
 .leaflet-popup-content{font-size:.84rem;margin:10px 12px}.leaflet-popup-content h4{font:italic 800 1rem var(--serif);margin:0 0 4px;text-transform:uppercase}
 .leaflet-bar a,.leaflet-bar a:hover{background:#000;color:#fff;border-color:var(--line)}
-.leaflet-control-attribution{background:rgba(0,0,0,.75)!important;color:var(--hint)!important;font-size:.64rem}
+.leaflet-control-attribution{background:rgba(0,0,0,.75)!important;color:var(--hint)!important;font-size:max(12px,.64rem)}
 .leaflet-control-attribution a{color:#fff!important}
 .leaflet-control-layers{background:#000;color:#fff;border:1px solid var(--line)!important;border-radius:0}
-.tw{position:absolute;z-index:500;left:10px;bottom:24px;background:rgba(0,0,0,.85);border:1px solid var(--line);padding:6px 10px;font-size:.76rem;color:var(--hint);pointer-events:none}
+.tw{position:absolute;z-index:500;left:10px;bottom:24px;background:rgba(0,0,0,.85);border:1px solid var(--line);padding:6px 10px;font-size:max(12px,.76rem);color:var(--hint);pointer-events:none}
 @media(max-width:900px){.app,.under{grid-template-columns:1fr}.side,.under .vt{border-left:0;border-top:1px solid var(--line);max-height:none}.app .map{min-height:420px;height:420px}
  .road li{grid-template-columns:1fr;gap:6px}.form{grid-template-columns:1fr}}
 
@@ -117,12 +118,12 @@ footer p{max-width:90ch}
 /* ---- tablero ---- */
 .tb{border:1px solid var(--line);border-bottom:0;background:var(--p2);padding:14px 16px;display:grid;gap:12px}
 .tb-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.tb-f .chips{margin:0}
-.tb-l{font-size:.78rem;color:var(--hint);text-transform:none}
+.tb-l{font-size:max(12px,.78rem);color:var(--hint);text-transform:none}
 .tb-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.tb-k div{background:#000;padding:10px 12px}.tb-k b{display:block;font:italic 800 1.5rem/1.1 var(--serif)}.tb-k span{font-size:.76rem;color:var(--hint)}
+.tb-k div{background:#000;padding:10px 12px}.tb-k b{display:block;font:italic 800 1.5rem/1.1 var(--serif)}.tb-k span{font-size:max(12px,.76rem);color:var(--hint)}
 .bars{display:grid;gap:4px}
 .bar-r{display:grid;grid-template-columns:118px minmax(0,1fr) 64px;align-items:center;gap:8px;background:transparent;border:1px solid transparent;padding:3px 4px;cursor:pointer;text-align:left;width:100%}
-.bar-r:hover,.bar-r[aria-pressed=true]{border-color:#fff}.bar-r small{color:var(--hint);font-size:.74rem}
+.bar-r:hover,.bar-r[aria-pressed=true]{border-color:#fff}.bar-r small{color:var(--hint);font-size:max(12px,.74rem)}
 .bar-t{position:relative;height:14px;background:#151515}.bar-t i{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
 .bar-t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--terra)}
 .bar-r .v{font-size:.8rem;text-align:right}
@@ -137,10 +138,10 @@ footer p{max-width:90ch}
 .v3p.min>*:not(.fold):not(h3){display:none!important}.v3p.min{width:auto;padding-right:44px}
 .cls{list-style:none;margin:6px 0 10px;padding:0;font-size:.8rem}.cls li{display:flex;align-items:center;gap:7px;margin:3px 0}
 .cls input{accent-color:var(--terra)}.cls i{width:12px;height:12px;display:inline-block;flex:none}.cls small{color:var(--hint);margin-left:auto}
-.ramp{height:9px;border:1px solid var(--line);margin:4px 0 2px}.ticks{display:flex;justify-content:space-between;font-size:.7rem;color:var(--hint)}
-.v3 .pick{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.88);border:1px solid var(--line);padding:8px 10px;font-size:.78rem;max-width:250px}
-.v3 .tag{position:absolute;z-index:1;font:italic 800 .78rem var(--serif);color:#000;background:#ffd60a;padding:1px 5px;transform:translate(-50%,-150%);pointer-events:none;white-space:nowrap}
-.v3 .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:.72rem;color:var(--hint);z-index:1;pointer-events:none;white-space:nowrap}
+.ramp{height:9px;border:1px solid var(--line);margin:4px 0 2px}.ticks{display:flex;justify-content:space-between;font-size:max(12px,.7rem);color:var(--hint)}
+.v3 .pick{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.88);border:1px solid var(--line);padding:8px 10px;font-size:max(12px,.78rem);max-width:250px}
+.v3 .tag{position:absolute;z-index:1;font:italic 800 max(12px,.78rem) var(--serif);color:#000;background:#ffd60a;padding:1px 5px;transform:translate(-50%,-150%);pointer-events:none;white-space:nowrap}
+.v3 .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:max(12px,.72rem);color:var(--hint);z-index:1;pointer-events:none;white-space:nowrap}
 @media(max-width:700px){.v3 .hint{white-space:normal;width:100%;padding:8px 14px;text-align:center;color:#d4d4d4;background:rgba(5,5,5,.82);bottom:0}}
 /* ---- diagramas interactivos ---- */
 .dg{border:1px solid var(--line);background:var(--p2);padding:16px 16px 14px;margin:0 0 22px}
@@ -153,27 +154,27 @@ footer p{max-width:90ch}
 .fl-nodes{list-style:none;margin:0;padding:0;display:grid;gap:38px 46px;position:relative}
 .fl-nodes li{display:flex}
 .fl-n{width:100%;text-align:left;background:#000;color:#fff;border:1.5px solid #fff;padding:9px 11px 11px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:opacity .25s,border-color .2s,box-shadow .2s,transform .2s}
-.fl-n .nn{background:var(--terra);font:italic 800 .78rem var(--serif);padding:1px 7px;align-self:flex-start}
+.fl-n .nn{background:var(--terra);font:italic 800 max(12px,.78rem) var(--serif);padding:1px 7px;align-self:flex-start}
 .fl-n b{font:italic 800 1rem/1.15 var(--serif)}
-.fl-n small{color:var(--ok);font-size:.78rem;line-height:1.3}
+.fl-n small{color:var(--ok);font-size:max(12px,.78rem);line-height:1.3}
 .fl-n:hover,.fl-n:focus-visible{border-color:var(--terra)}
 .fl-n[aria-pressed=true]{border-color:var(--terra);box-shadow:inset 0 0 0 2px var(--terra)}
 .fl-n.act{box-shadow:0 0 0 3px var(--cab);transform:translateY(-2px)}
 .fl-n.dim{opacity:.18}
-.fl-n .lk{font-size:.7rem;color:var(--cab)}
+.fl-n .lk{font-size:max(12px,.7rem);color:var(--cab)}
 .fl-svg .ln{fill:none;stroke:var(--terra);stroke-width:2;transition:stroke-width .15s,stroke .15s,opacity .2s}
 .fl-svg .ed.hl .ln{stroke:#fff;stroke-width:3.5}
 .fl-svg .ed.dim{opacity:.15}
 .fl-svg .hit{fill:none;stroke:transparent;stroke-width:18;pointer-events:stroke;cursor:help}
 .fl-svg .tok{fill:var(--cab)}
-.fl-tip{position:absolute;z-index:3;background:#fff;color:#000;font-size:.76rem;padding:3px 7px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-150%)}
+.fl-tip{position:absolute;z-index:3;background:#fff;color:#000;font-size:max(12px,.76rem);padding:3px 7px;pointer-events:none;white-space:nowrap;transform:translate(-50%,-150%)}
 .fl-p{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .fl-p h4{font:italic 800 1rem var(--serif);text-transform:uppercase;margin:0}
 .fl-p dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:10px 0}
-.fl-p dt{font-size:.74rem;color:var(--hint)}.fl-p dd{margin:2px 0 0;font-size:.88rem}
+.fl-p dt{font-size:max(12px,.74rem);color:var(--hint)}.fl-p dd{margin:2px 0 0;font-size:.88rem}
 .fl-p .gain dd{color:var(--ok)}
 .fl-p .acts{display:flex;flex-wrap:wrap;gap:6px}
-.fl-p .acts span{font-size:.78rem;color:var(--cab);align-self:center}
+.fl-p .acts span{font-size:max(12px,.78rem);color:var(--cab);align-self:center}
 .play{white-space:nowrap}
 @media(max-width:760px){.rol{position:static}.fl-p dl{grid-template-columns:1fr 1fr}.fl-stage{padding:6px 26px}.fl-nodes{gap:30px}}
 @media(prefers-reduced-motion:reduce){.fl-n,.fl-svg .ln{transition:none}.fl-n.act{transform:none}}
@@ -218,7 +219,7 @@ footer p{max-width:90ch}
 <!-- 2 · CORREDOR -->
 <section class="blk" id="corredor"><div class="wrap">
  <p class="num">02 / Activos en obra</p>
- <h2>Un corredor de 230 kV, medido desde el aire</h2>
+ <h2>Un corredor de 230 <span class="kv">kV</span>, medido desde el aire</h2>
  <p class="sub">Nube LiDAR pública de 14,8 millones de puntos sobre una línea real de 230 kV en las montañas de Colorado (EE. UU.). La nube no traía clasificados ni la vegetación ni los cables: las <b>estructuras se detectaron por su geometría</b> y la <b>curva del cable se calculó</b> con los 10 únicos puntos que cayeron en él. Con más corriente o más sol, el cable se calienta, se alarga y baja. Mueva la temperatura, el umbral de seguridad y el crecimiento de los árboles para ver qué tramos entran en alerta.</p>
  <div class="tb" id="tablero" aria-label="Tablero del corredor">
   <div class="tb-f"><span class="tb-l">Tramo</span><div class="chips" id="tbVano" role="group" aria-label="Filtrar por vano"></div>
@@ -261,7 +262,7 @@ footer p{max-width:90ch}
    <div id="v3leg"></div>
    <ul class="cls" id="v3cls"></ul>
    <div class="ctl"><label>Distancia de seguridad <output id="v3uo"></output></label><input type="range" id="v3u" min="1" max="15" step="0.5" value="10"></div>
-   <p style="font-size:.78rem;color:var(--hint);margin:-6px 0 10px" id="v3uc"></p>
+   <p style="font-size:max(12px,.78rem);color:var(--hint);margin:-6px 0 10px" id="v3uc"></p>
    <div class="ctl"><label>Tamaño del punto <output id="v3so"></output></label><input type="range" id="v3s" min="1" max="6" step="0.5" value="2"></div>
    <div class="ctl"><label>Exageración vertical <output id="v3eo"></output></label><input type="range" id="v3e" min="1" max="3" step="0.5" value="1"></div>
    <div class="row" style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip" type="button" id="v3home">Vista inicial</button><button class="chip" type="button" id="v3rot" aria-pressed="true">Girar solo</button></div>
@@ -279,14 +280,14 @@ footer p{max-width:90ch}
  <p class="sub">Registre una inspección de una estructura: al guardar, su color cambia en el mapa del bloque 2 y queda en el historial. En producción este mismo formulario corre en el celular del inspector (KoboToolbox, ODK o Survey123) con foto y GPS, y llega al tablero sin pasar por correo.</p>
  <form class="form" id="frm">
   <div class="f">Estructura<select id="f_id" required></select></div>
-  <div class="f">Inspector<input id="f_ins" placeholder="Nombre" maxlength="40"></div>
+  <label class="f">Inspector<input id="f_ins" placeholder="Nombre" maxlength="40"></label>
   <div class="f">Cimentación<div class="seg" data-k="cim"></div></div>
   <div class="f">Perfilería y pernos<div class="seg" data-k="per"></div></div>
   <div class="f">Cadenas de aisladores<div class="seg" data-k="ais"></div></div>
   <div class="f">Puesta a tierra<div class="seg" data-k="pat"></div></div>
   <div class="f">Prioridad<select id="f_pri"><option value="Baja">Baja</option><option value="Media" selected>Media</option><option value="Alta">Alta</option><option value="Crítica">Crítica</option></select></div>
-  <div class="f">Foto (solo vista previa, no se sube)<input type="file" id="f_foto" accept="image/*"></div>
-  <div class="f full">Observaciones<textarea id="f_obs" rows="2" maxlength="300"></textarea></div>
+  <label class="f">Foto (solo vista previa, no se sube)<input type="file" id="f_foto" accept="image/*"></label>
+  <label class="f full">Observaciones<textarea id="f_obs" rows="2" maxlength="300"></textarea></label>
   <div class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
    <button class="btn r" type="submit">Guardar inspección</button>
    <button class="btn" type="button" id="f_clr">Borrar historial</button>
@@ -408,7 +409,7 @@ function suministro(D) {
         .bindPopup(() => { const near = INSP.map(([nm, la, lo]) => [nm, hav(o[1], o[0], la, lo)]).sort((a, b) => a[1] - b[1]).slice(0, 2);
           return `<h4>${esc(it.origen)}</h4>${esc(it.id)} · ${esc(it.descripcion)}<br><b>Inspector FAT más cercano:</b><br>${near.map(([nm, d]) => `${esc(nm)} · ${nf(d, 0)} km (~${nf(d / 750 + 2, 0)} h de viaje)`).join("<br>")}<br><small style="color:#a3a3a3">Inspectores ficticios · distancia geodésica</small>`; });
     });
-    L.marker([IT[0].coords.obra[1], IT[0].coords.obra[0]]).addTo(grp).bindTooltip("Obra: corredor de 230 kV (bloque 2)");
+    L.marker([IT[0].coords.obra[1], IT[0].coords.obra[0]], {alt: "230 kV"}).addTo(grp).bindTooltip("Obra: corredor de 230 kV (bloque 2)");
     $("lst").innerHTML = vis.map(({it, e}) => `<li data-id="${it.id}" class="${sel === it.id ? "sel" : ""}"><div class="t"><span><b>${esc(it.id)}</b> ${esc(it.descripcion)}</span><span style="white-space:nowrap"><span class="dot" style="background:${col(e.st)}"></span>${e.st}</span></div>
       <div class="hitos">${H.map((h, j) => `<i title="${esc(h)}" style="background:${j < e.hecho ? col(e.st) : "#333"}"></i>`).join("")}</div><small>${it.cantidad} u · ${esc(it.origen.replace(/ \(.*/, ""))} · siguiente: ${esc(e.sig)} · ${e.ret} d</small></li>`).join("");
     $("lst").querySelectorAll("li").forEach(li => li.onclick = () => { sel = li.dataset.id; draw(); });
@@ -482,7 +483,7 @@ function corredor(D) {
       .bindPopup(`<h4>Vegetación cerca del cable</h4>Distancia 3D: <b>${nf(d, 2)} m</b><br>Umbral: ${nf(R.um)} m${R.g ? `<br>Incluye ${nf(R.g)} m de crecimiento supuesto` : ""}`).addTo(lyV));
     E.forEach((e, i) => {
       const ins = estados[e.id], c = !ins ? "#ff7a1a" : ins.pri === "Crítica" || ins.pri === "Alta" ? C.bad : ins.malo ? C.warn : C.ok;
-      L.marker([e.lat, e.lon], {icon: L.divIcon({className: "", html: `<div style="width:18px;height:18px;transform:rotate(45deg);background:${c};border:2px solid #fff;box-shadow:0 0 4px #000"></div>`, iconSize: [18, 18]})})
+      L.marker([e.lat, e.lon], {title: e.id, icon: L.divIcon({className: "", html: `<div style="width:18px;height:18px;transform:rotate(45deg);background:${c};border:2px solid #fff;box-shadow:0 0 4px #000"></div>`, iconSize: [18, 18]})})
        .bindTooltip(e.id).bindPopup(`<h4>Estructura ${e.id}</h4>Altura (LiDAR): ${nf(e.altura)} m · crucetas ${nf(e.h_fases)} m · ancho ${nf(e.ancho)} m<br>Coordenadas: ${e.lat.toFixed(6)}, ${e.lon.toFixed(6)}<br>Vano siguiente: ${D.vanos[i] ? nf(D.vanos[i].longitud_m) + " m" : "—"}<br>
         ${ins ? `<b>Última inspección:</b> ${esc(ins.fecha)} · ${esc(ins.ins || "sin nombre")}<br>Prioridad: ${esc(ins.pri)}${ins.obs ? "<br>" + esc(ins.obs) : ""}` : `<span style="color:#a3a3a3">Sin inspección registrada (bloque 3)</span>`}`).addTo(lyE);
     });
@@ -687,7 +688,7 @@ async function init() {
       $("v3leg").innerHTML = mode === "cota" ? r("#2b1a5e,#3b5ba5,#2fa39a,#9fd25b,#f6e04b", Math.round(zmin + M.lo[2]) + " m", Math.round(zmax + M.lo[2]) + " m")
         : mode === "hag" ? r("#2d2d2d,#3a6b3f,#7fbf5a,#e6f08a", "0 m", "25 m sobre el terreno") : mode === "int" ? r("#262626,#ffffff", "baja", "alta (reflectancia)")
         : mode === "dist" ? r("#ff2a1f,#ffb02e,#e8e46a,#4fae5f,#2c6e49", "0 m del cable", "25 m o más")
-        : mode === "foto" ? `<p style="font-size:.78rem;color:var(--hint);margin:0 0 10px">Color de la foto aérea pública de 2019 (NAIP), aclarado para que se lean los árboles.</p>` : "";
+        : mode === "foto" ? `<p style="font-size:max(12px,.78rem);color:var(--hint);margin:0 0 10px">Color de la foto aérea pública de 2019 (NAIP), aclarado para que se lean los árboles.</p>` : "";
       let nv = 0; const cel = new Set(); for (let i = 0; i < n; i++) if (lab[i] === 2 && dv[i] < umbral * 10) { nv++; cel.add(Math.floor(X[i] / 10) + "," + Math.floor(Y[i] / 10)); }
       const u = umbral.toLocaleString("es-CO");
       $("v3uo").textContent = u + " m";

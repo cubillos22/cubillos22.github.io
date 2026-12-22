@@ -21,6 +21,8 @@
     s.textContent = en ? "Want this with your data?" : "¿La quieres con tus datos?";
     b.textContent = en ? "Let's talk" : "Hablemos";
     a.append(s, b); d.body.appendChild(a);
+    // en una página larga se recoge a mitad de camino para no tapar controles; vuelve arriba y al final
+    var ver = function () { var y = w.scrollY, a1 = d.documentElement.scrollHeight, v = w.innerHeight; a.classList.toggle("va", a1 > v * 2.2 && y > 240 && y + v < a1 - 500); }; w.addEventListener("scroll", ver, { passive: true }); w.addEventListener("resize", ver); ver();
   }
   d.readyState === "loading" ? d.addEventListener("DOMContentLoaded", poner) : poner();
 })(document, window);

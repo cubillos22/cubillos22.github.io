@@ -17,15 +17,9 @@
 
 /* ---------- tesis: tres entradas, un resultado ---------- */
 .thesis,.cases,.pinned,.archive{padding-top:96px}
-.entry-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;padding-bottom:12px;font:500 12px var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.entry-list{border-bottom:1px solid var(--line)}
-.entry-list a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:6px 48px;align-items:start;padding:28px 0;border-top:1px solid var(--line);color:inherit}
-.entry-list a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--out)}
-@media(hover:hover){.entry-list a:hover::before{transform:scaleX(1)}}
-.entry-list a:focus-visible::before{transform:scaleX(1)}
-.en-in{grid-row:1/3;font:500 clamp(26px,3vw,40px)/1.12 var(--display);letter-spacing:-.03em}
-.en-out{grid-column:2;font:400 clamp(18px,1.7vw,22px)/1.35 var(--display)}
-.en-ex{grid-column:2;font-size:14px;line-height:1.45;color:var(--muted)}
+.en-in{font:500 clamp(26px,3vw,40px)/1.12 var(--display);letter-spacing:-.03em}
+.en-out{font:400 clamp(18px,1.7vw,22px)/1.35 var(--display)}
+.en-ex{font-size:14px;line-height:1.45;color:var(--muted)}
 .thesis-base{margin-top:24px;max-width:72ch;font-size:16px}
 .thesis-base b{font-weight:600}
 
@@ -214,8 +208,6 @@ html.fx-on [data-fx]{outline:1px dashed var(--red);outline-offset:6px}
 }
 @media(max-width:900px){
  .hero-proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;order:3}
- .entry-cols{display:none}
- .entry-list a{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 0}.en-in{grid-row:auto}.en-out,.en-ex{grid-column:1}
  .pin-grid{grid-template-columns:minmax(0,1fr)}.pin-stage{display:none}
  .pin-steps li,html.js .pin-steps li{min-height:0;opacity:1;padding:24px 0 28px}
  .pin-steps h3::before{transform:scaleX(1)}

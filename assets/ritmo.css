@@ -24,7 +24,7 @@ html.calm .tit .pal>span{transform:none}
 .thought,.offer .thought,.archive>.thought,.sector .thought{max-width:27ch;margin:clamp(72px,12vh,128px) 0 0;padding:0;border:0;font:500 clamp(24px,2.35vw,38px)/1.22 var(--display);letter-spacing:-.028em;color:var(--ink);text-wrap:balance}
 .thought.grande,.sector .thought.grande{max-width:17ch;font-size:clamp(38px,5.7vw,96px);font-weight:700;line-height:1;letter-spacing:-.05em}
 .area-top .thought{margin:0;font-size:clamp(20px,1.7vw,26px)}
-.luz .pal>span{opacity:.17;transition:opacity .32s linear}
+.luz .pal>span{opacity:.28;transition:opacity .32s linear}
 .luz .pal>span.on,html.calm .luz .pal>span{opacity:1}
 @media print{.luz .pal>span{opacity:1}.tit .pal>span{transform:none}}
 
@@ -52,11 +52,6 @@ html.calm .tit .pal>span{transform:none}
 .wa-float,.float-cta.float-cta{--mar:clamp(8px,calc((100vw - 1312px)/2 - 66px),28px)}
 .wa-float{right:var(--mar);bottom:18px;width:52px;height:52px;border-radius:0;background:var(--wa);box-shadow:none;transition:transform var(--t2) var(--sale),visibility var(--t2),scale var(--t1)}
 html.sin-wa .wa-float{transform:translateY(90px);visibility:hidden}
-.float-cta.float-cta{right:var(--mar)!important;bottom:78px;height:52px;min-height:52px;padding:0 15px;gap:0;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.float-cta svg{flex:none;width:20px;height:20px}
-.float-cta span{max-width:9em;margin-left:10px;overflow:hidden;white-space:nowrap;transition:max-width .45s var(--sale),margin .45s var(--sale),opacity .25s}
-.float-cta.es-corta:not(:hover):not(:focus-visible) span{max-width:0;margin-left:0;opacity:0}
-@media(max-width:900px){.float-cta.float-cta{display:none}}
 
 /* ---------- portada ---------- */
 .hero-kicker{letter-spacing:0;text-transform:none;font-size:15px;color:var(--ink)}
@@ -89,10 +84,6 @@ html.js:not(.calm) .hero :is(.lead,.busca,.ctas,.promesa){animation:llega .7s .2
 .cinta-b .cinta-a{font-style:normal;font-weight:700}
 .lab-n{font-style:normal;font-weight:700}
 .lab-mas{display:none}
-
-/* ---------- entradas: lo que llega y lo que sale se encuentran ---------- */
-.entry-cols span{letter-spacing:0;text-transform:none;font-size:15px;font-weight:500}
-.entry-list .en-in{font-size:clamp(28px,2.95vw,50px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
 
 /* ---------- casos ---------- */
 .biombo.is-on .case:not(.is-frente){filter:none}
@@ -250,9 +241,6 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
   html:not(.calm) .is-scroll .d-stage{animation:ventana linear both;animation-timeline:--baja;animation-range:entry 0% entry 100%}
   html:not(.calm) .pin-grid{view-timeline:--pro}
   html:not(.calm) .pin-stage{animation:ventana linear both;animation-timeline:--pro;animation-range:entry 0% entry 100%}
-  html:not(.calm) .entry-list a{view-timeline:--fila}
-  html:not(.calm) .entry-list .en-in{animation:de-izq linear both;animation-timeline:--fila;animation-range:entry 0% cover 38%}
-  html:not(.calm) .entry-list :is(.en-out,.en-ex){animation:de-der linear both;animation-timeline:--fila;animation-range:entry 0% cover 38%}
  }
  html:not(.calm) :is(.negra,.roja){animation:banda linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
  html:not(.calm) :is(.sector-shot,.piece .frame) img{animation:acerca linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
@@ -261,8 +249,6 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
 }
 @keyframes ventana{from{clip-path:inset(14vh max(var(--g),calc(50vw - 656px)) 0)}to{clip-path:inset(0)}}
 @keyframes banda{from{clip-path:inset(0 max(var(--g),calc(50vw - 656px)))}to{clip-path:inset(0)}}
-@keyframes de-izq{from{transform:translateX(-9vw);opacity:0}to{transform:none;opacity:1}}
-@keyframes de-der{from{transform:translateX(9vw);opacity:0}to{transform:none;opacity:1}}
 @keyframes acerca{from{scale:1.14}to{scale:1}}
 @keyframes cifra{from{transform:translateX(-7%);opacity:.1}to{transform:none;opacity:1}}
 @keyframes marca{from{background-size:0 100%;color:var(--ink)}to{background-size:100% 100%;color:#fff}}
@@ -286,7 +272,7 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
 @media(max-width:640px){
  .hero .promesa{display:block;order:3;margin:8px 0 0;font:500 18px/1.35 var(--display);letter-spacing:-.015em}
  .hero .hero-map{order:4}.hero .ctas{order:5}.hero .busca{order:6;margin-top:10px;max-width:none}.hero .lead{order:7}.hero .hero-proof{order:8}
- .hero .ctas .btn{flex:1 1 auto}.hero .ctas .btn.solid{flex-basis:100%;min-height:54px;font-size:16px}.hero .ctas .enlace{flex:1 1 auto;justify-content:center}
+ .hero .ctas .btn{flex:1 1 auto}.hero .ctas .btn.solid{flex-basis:100%;min-height:54px;font-size:16px}.hero .ctas .btn.wa{flex:0 0 132px;padding-inline:0}.hero .ctas .enlace{flex:0 1 auto;max-width:calc(100% - 190px);padding:0;line-height:1.5;text-underline-offset:4px}
  .hero-kicker{font-size:14px}
  .descenso.is-scroll{height:300vh}
  .d-toca{margin-top:14px}
@@ -296,7 +282,6 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
  html.js .lab-grid.es-corta>li:nth-child(n+6){display:none}
  html.js .lab-mas{display:flex;width:100%;min-height:56px;margin-top:16px;font-size:16px}
  html.js .lab-grid:not(.es-corta)+.lab-mas{display:none}
- .entry-list .en-in{font-size:30px}
  .case-n b{font-size:50px}
  .offer-grid li{padding:20px 0 24px;gap:8px}.offer-grid h3{font-size:27px}
  .offer-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
@@ -352,3 +337,11 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
 .personal span>button{position:relative}
 .personal span>button::after{content:"";position:absolute;inset:-7px -3px}
 .biombo-dots button{min-width:24px}
+
+/* Encargos: renglón que lleva a la galería de mapas */
+.offer-mapas{margin:clamp(34px,5vh,56px) 0 0;max-width:none}
+.offer-mapas a{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:20px 24px 22px;background:var(--red);color:#fff;text-decoration:none;transition:background .2s,color .2s}
+.offer-mapas b{font:700 clamp(26px,2.5vw,38px)/1.05 var(--display);letter-spacing:-.03em}.offer-mapas span[lang]{font-size:clamp(16px,1.2vw,19px);line-height:1.4}.offer-mapas b span[lang]{font:inherit}
+@media(hover:hover){.offer-mapas a:hover{background:#fff;color:#0b0b0b}}
+/* Pie de la portada en teléfono: dice qué países se ven (en pantalla grande ya lo dice la primera frase) */
+.cap-cel{display:none}@media(max-width:640px){.hero .hero-map figcaption>.cap-cel{display:inline}}

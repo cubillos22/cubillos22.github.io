@@ -1,10 +1,10 @@
-/* Buscador y asistente del sitio. No es una IA: compara lo que se escribe con respuestas escritas de antemano y con las demos y fichas del sitio
+/* Chat y buscador del sitio. No es una IA: compara lo que se escribe con respuestas escritas de antemano y con las demos y fichas del sitio
    (assets/buscar.json, que arma tools/asistente.py). Todo pasa en el navegador: nada de lo que se escribe se envía ni se guarda.
    Si no hay respuesta lo dice y ofrece WhatsApp con la pregunta ya escrita. */
 (function (d, w) {
   "use strict";
   var html = d.documentElement, wa = d.querySelector(".wa-float"); if (typeof HTMLDialogElement !== "function") return;
-  var B = null, cargando = null, dlg, caja, campo, enlace, ultima = "", vacio = true, log = [];
+  var B = null, cargando = null, dlg, caja, campo, enlace, sug, ultima = "", log = [], pendiente = null, origen = null;
   var L = function () { return html.dataset.lang === "en" ? 1 : 0; }, T = function (a, b) { return L() ? b : a; };
   function h(n, c, t) { var x = d.createElement(n); if (c) x.className = c; if (t != null) x.textContent = t; return x; }
 
@@ -42,80 +42,113 @@
     return { r: r, f: f };
   }
 
-  /* ---------- panel ---------- */
+  /* ---------- ventana de chat: en PC flota abajo a la derecha y deja usar la página; en teléfono ocupa toda la pantalla ---------- */
+  var chica = w.matchMedia("(max-width:700px)"), fino = w.matchMedia("(hover:hover) and (pointer:fine)"), calma = function () { return html.classList.contains("calm"); };
+  var INICIO = ["servicios", "precio", "contratar", "datos-minimos", "datos-abiertos"];
   function traer() { if (!cargando) cargando = fetch("assets/buscar.json?v=" + (html.dataset.v || "")).then(function (r) { return r.json(); }).then(preparar).catch(function (e) { cargando = null; throw e; }); return cargando; }
+  function cara() { var c = h("span", "ay-cara", "C"); c.setAttribute("aria-hidden", "true"); return c; }
+  function equis(c) { var x = h("button", c); x.type = "button"; x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'; return x; }
   function armar() {
     dlg = h("dialog", "ay"); dlg.setAttribute("aria-labelledby", "ay-t");
-    var c = h("div", "ay-h"), i = h("div"), x = h("button", "ay-x", "×"); i.appendChild(h("h2")).id = "ay-t"; i.appendChild(h("p")); x.type = "button"; x.addEventListener("click", function () { dlg.close(); }); c.appendChild(i); c.appendChild(x);
-    caja = h("div", "ay-c"); caja.setAttribute("role", "log"); caja.setAttribute("aria-live", "polite");
-    var pie = h("div", "ay-pie"), f = h("form"); campo = h("input"); campo.type = "text"; campo.autocomplete = "off"; campo.maxLength = 160; campo.setAttribute("enterkeyhint", "send"); var b = h("button"); b.type = "submit"; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>';
-    f.appendChild(campo); f.appendChild(b); enlace = h("a", "ay-wa"); enlace.target = "_blank"; enlace.rel = "noopener"; if (wa) { var s = wa.querySelector("svg"); if (s) enlace.appendChild(s.cloneNode(true)); } enlace.appendChild(h("span")); pie.appendChild(f); pie.appendChild(enlace);
+    var c = h("div", "ay-h"), i = h("div"), x = equis("ay-x"); c.appendChild(cara()); i.appendChild(h("h2")).id = "ay-t"; i.appendChild(h("p")); x.addEventListener("click", function () { dlg.close(); }); c.appendChild(i); c.appendChild(x);
+    caja = h("div", "ay-c"); caja.setAttribute("role", "log"); caja.setAttribute("aria-live", "polite"); caja.tabIndex = 0;
+    var pie = h("div", "ay-pie"), f = h("form"); sug = h("div", "ay-sug"); sug.hidden = true; campo = h("input"); campo.type = "text"; campo.autocomplete = "off"; campo.maxLength = 160; campo.setAttribute("enterkeyhint", "send"); var b = h("button"); b.type = "submit"; b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>';
+    f.appendChild(campo); f.appendChild(b); enlace = h("a", "ay-wa"); enlace.target = "_blank"; enlace.rel = "noopener"; if (wa) { var s = wa.querySelector("svg"); if (s) enlace.appendChild(s.cloneNode(true)); } enlace.appendChild(h("span")); pie.appendChild(sug); pie.appendChild(f); pie.appendChild(enlace);
     dlg.appendChild(c); dlg.appendChild(caja); dlg.appendChild(pie); d.body.appendChild(dlg);
     f.addEventListener("submit", function (e) { e.preventDefault(); if (campo.value.trim()) preguntar(campo.value.trim()); });
     var rl; campo.addEventListener("input", function () { clearTimeout(rl); rl = setTimeout(sugerir, 90); });
-    dlg.addEventListener("close", function () { html.classList.remove("ay-open"); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; e.preventDefault(); if (!sug.hidden) callarSug(); else dlg.close(); });
+    dlg.addEventListener("close", function () { html.classList.remove("ay-open"); dlg.style.height = dlg.style.top = ""; var o = origen; if (o && o.isConnected && o.getClientRects().length && (d.activeElement === d.body || dlg.contains(d.activeElement))) o.focus({ preventScroll: true }); });
+    var vv = w.visualViewport; if (vv) { var ajustar = function () { if (!dlg.open || !chica.matches) return; dlg.style.height = Math.round(vv.height) + "px"; dlg.style.top = Math.round(vv.offsetTop) + "px"; }; vv.addEventListener("resize", ajustar); vv.addEventListener("scroll", ajustar); }   // el teclado del teléfono no tapa el campo
     rotular();
   }
   function rotular() {
-    if (!dlg) return; dlg.querySelector("h2").textContent = T("Buscar o preguntar", "Search or ask"); dlg.querySelector(".ay-h p").textContent = T("Respuestas escritas sobre mapas y sobre este sitio. No es una IA.", "Written answers about maps and this site. It is not an AI.");
-    campo.placeholder = T("Escribe un tema o una pregunta", "Type a topic or a question"); campo.setAttribute("aria-label", campo.placeholder); dlg.querySelector(".ay-x").setAttribute("aria-label", T("Cerrar", "Close")); dlg.querySelector(".ay-pie form button").setAttribute("aria-label", T("Preguntar", "Ask")); whatsapp();
+    if (boton) boton.setAttribute("aria-label", T("Pregúntame: abrir el chat", "Ask me: open the chat"));
+    if (!dlg) return; dlg.querySelector("h2").textContent = T("Pregúntame", "Ask me"); dlg.querySelector(".ay-h p").textContent = T("Respuestas ya escritas. No es una IA.", "Pre-written answers. Not an AI.");
+    campo.placeholder = T("Escribe tu pregunta", "Type your question"); campo.setAttribute("aria-label", campo.placeholder); caja.setAttribute("aria-label", T("Conversación", "Conversation")); dlg.querySelector(".ay-x").setAttribute("aria-label", T("Cerrar el chat", "Close the chat")); dlg.querySelector(".ay-pie form button").setAttribute("aria-label", T("Enviar", "Send")); whatsapp();
   }
   function whatsapp() {
     var n = wa ? (wa.dataset.wa || "").split("").reverse().join("") : ""; enlace.hidden = !/^\d{10,15}$/.test(n); if (enlace.hidden) return;
     enlace.querySelector("span").textContent = ultima ? T("Pasarle esta pregunta a Miguel", "Send this question to Miguel") : T("Hablar con Miguel por WhatsApp", "Talk to Miguel on WhatsApp");
     enlace.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(ultima ? T("Hola Miguel, estuve en tu sitio y tengo esta pregunta: «" + ultima + "»", "Hi Miguel, I was on your site and I have this question: “" + ultima + "”") : T("Hola Miguel, vi tu portafolio y quiero hablarte de un proyecto SIG.", "Hi Miguel, I saw your portfolio and I would like to talk about a GIS project."));
   }
+
+  /* ---------- piezas de la conversación ---------- */
+  function fila(n) { var f = h("div", "ay-m"), c = h("div", "ay-mc"); n.forEach(function (x) { if (x) c.appendChild(x); }); f.appendChild(cara()); f.appendChild(c); return f; }
+  function globo(p) { var g = h("div", "ay-g"); g.appendChild(p); return g; }
   function botones(l) { var u = h("ul", "ay-chips"); l.forEach(function (x) { var li = h("li"), b = h("button", "", x[1]); b.type = "button"; b.addEventListener("click", function () { responder(B.i[x[0]], x[1]); }); li.appendChild(b); u.appendChild(li); }); return u; }
+  function preguntas(l) { return botones(l.map(function (x) { return [x, B.i[x].q[L()]]; })); }
   function tarjetas(l) {
     var u = h("ul", "ay-l"), K = [["Demo para tocar", "Demo to play with"], ["Ficha de trabajo", "Work sheet"], ["Sección", "Section"]]; l.forEach(function (f) {
       var li = h("li"), a = h("a", "ay-t"), x = h("span"); a.href = f.u; if (f.i) { var i = h("span", "ay-i"), m = h("img"); m.src = f.i; m.alt = ""; m.loading = "lazy"; i.appendChild(m); a.appendChild(i); }
       x.appendChild(h("b", "", f.t[L()])); x.appendChild(h("small", "", K[f.k][L()])); a.appendChild(x);
       a.addEventListener("click", function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        if (f.k === 0) { if (!w.Vivo) return; e.preventDefault(); a.dataset.title = f.t[0]; a.dataset.titleEn = f.t[1]; a.dataset.kind = "Demo"; w.Vivo.abrir(a); } else dlg.close();
+        if (f.k === 0) { if (!w.Vivo) return; e.preventDefault(); a.dataset.title = f.t[0]; a.dataset.titleEn = f.t[1]; a.dataset.kind = "Demo"; w.Vivo.abrir(a); } else if (f.u.charAt(0) === "#" && chica.matches) { origen = null; dlg.close(); }
       }); li.appendChild(a); u.appendChild(li);
     }); return u;
   }
   function parrafo(s) {                                                // [texto](url) se vuelve enlace; lo demás es texto plano
     var p = h("p"), re = /\[([^\]]+)\]\((https:\/\/[^)]+)\)/g, i = 0, m; while ((m = re.exec(s))) { p.appendChild(d.createTextNode(s.slice(i, m.index))); var a = h("a", "", m[1]); a.href = m[2]; a.target = "_blank"; a.rel = "noopener"; p.appendChild(a); i = re.lastIndex; } p.appendChild(d.createTextNode(s.slice(i))); return p;
   }
-  function portada() {
-    caja.textContent = ""; caja.appendChild(h("h3", "", T("Elige un tema", "Pick a topic"))); caja.appendChild(botones(B.t.map(function (x) { return [x[0], x[1 + L()]]; })));
-    caja.appendChild(h("h3", "", T("Lo que más se pregunta", "Most asked"))); caja.appendChild(botones(["servicios", "precio", "contratar", "datos-minimos", "sig", "datos-abiertos"].map(function (x) { return [x, B.i[x].q[L()]]; })));
+  function saludo() {
+    return fila([globo(h("p", "", T("Hola. Pregúntame por un tema, por una demo o por cómo trabaja Miguel. Puedes empezar por aquí:", "Hi. Ask me about a topic, a demo or how Miguel works. You can start here:"))), preguntas(INICIO),
+      h("p", "ay-o", T("O elige un tema", "Or pick a topic")), botones(B.t.map(function (x) { return [x[0], x[1 + L()]]; }))]);
   }
-  function bloque(r, txt, extra) {
-    var c = h("div", "ay-r"); if (r) { c.appendChild(parrafo(r.a[L()])); } else c.appendChild(h("p", "", extra.length ? T("No tengo una respuesta escrita para eso, pero esto se le acerca:", "I do not have a written answer for that, but this comes close:") : T("No tengo una respuesta escrita para eso. Miguel sí te la puede dar: el botón de abajo le lleva tu pregunta tal como la escribiste.", "I do not have a written answer for that. Miguel can give you one: the button below takes him your question exactly as you typed it.")));
-    if (extra.length) c.appendChild(tarjetas(extra)); c.appendChild(botones(r ? r.m.map(function (x) { return [x, B.i[x].q[L()]]; }) : [["servicios", B.i.servicios.q[L()]], ["sig", B.i.sig.q[L()]]])); return c;
+  function respuesta(r, extra) {
+    var g = r ? globo(parrafo(r.a[L()])) : globo(h("p", "", extra.length ? T("No tengo una respuesta escrita para eso, pero esto se le acerca:", "I do not have a written answer for that, but this comes close:") : T("No tengo una respuesta escrita para eso. Miguel sí te la puede dar: el botón verde le lleva tu pregunta tal como la escribiste.", "I do not have a written answer for that. Miguel can give you one: the green button takes him your question exactly as you typed it.")));
+    return fila([g, extra.length ? tarjetas(extra) : null, preguntas(r ? r.m : ["servicios", "sig"])]);
   }
-  function pintarLog() { caja.textContent = ""; if (!log.length) return portada(); log.forEach(function (x) { caja.appendChild(h("p", "ay-yo", x.t)); caja.appendChild(bloque(x.r, x.t, x.f)); }); }
+  function pintarLog() { if (pendiente) { clearTimeout(pendiente.reloj); pendiente = null; } caja.textContent = ""; caja.appendChild(saludo()); log.forEach(function (x) { caja.appendChild(h("p", "ay-yo", x.t)); caja.appendChild(respuesta(x.r, x.f)); }); }
+  function bajar(a) { caja.scrollTo({ top: Math.max(0, a.offsetTop - 14), behavior: calma() ? "auto" : "smooth" }); }
   function agregar(t, r, f) {
-    if (caja.querySelector(".ay-s") || !log.length) { log.push({ t: t, r: r, f: f }); pintarLog(); } else { log.push({ t: t, r: r, f: f }); caja.appendChild(h("p", "ay-yo", t)); caja.appendChild(bloque(r, t, f)); }
-    campo.value = ""; ultima = t; whatsapp(); var y = caja.querySelectorAll(".ay-yo"), u = y[y.length - 1]; caja.scrollTo({ top: u.offsetTop - 14, behavior: html.classList.contains("calm") ? "auto" : "smooth" });
+    if (pendiente) pendiente.ya(); log.push({ t: t, r: r, f: f }); campo.value = ""; callarSug(); ultima = t; whatsapp();
+    var yo = h("p", "ay-yo", t); caja.appendChild(yo); if (calma()) { caja.appendChild(respuesta(r, f)); return bajar(yo); }
+    var pts = h("div", "ay-g ay-pts"); pts.setAttribute("aria-hidden", "true"); for (var i = 0; i < 3; i++) pts.appendChild(h("i")); var esp = fila([pts]); caja.appendChild(esp); bajar(yo);   // tres puntos: se nota que llega una respuesta
+    var ya = function () { clearTimeout(pendiente.reloj); pendiente = null; esp.replaceWith(respuesta(r, f)); bajar(yo); }; pendiente = { ya: ya, reloj: setTimeout(ya, 520) };
   }
   function responder(r, t) { agregar(t, r, r.v.map(function (k) { return B.f[k]; })); }
   function preguntar(t) {
-    var x = buscar(t), r = x.r[0] && x.r[0].r; if (r) { var f = r.v.map(function (k) { return B.f[k]; }); x.f.slice(0, 2).forEach(function (q) { if (f.indexOf(q.f) < 0 && f.length < 4 && q.s > 2.4) f.push(q.f); }); agregar(t, r, f); } else agregar(t, null, x.f.slice(0, 3).map(function (q) { return q.f; }));
+    var x = buscar(t), r = x.r[0] && x.r[0].r; if (r) { var f = r.v.map(function (k) { return B.f[k]; }); if (r.v.some(function (k) { return B.f[k].k !== 2; })) x.f.slice(0, 2).forEach(function (q) { if (f.indexOf(q.f) < 0 && f.length < 4 && q.s > 2.4) f.push(q.f); }); agregar(t, r, f); } else agregar(t, null, x.f.slice(0, 3).map(function (q) { return q.f; }));
   }
+
+  /* ---------- lo que se le parece a lo que vas escribiendo, encima del campo ---------- */
+  function callarSug() { if (!sug) return; sug.hidden = true; sug.textContent = ""; }
   function sugerir() {
-    var t = campo.value.trim(); if (t.length < 2) return pintarLog(); var x = buscar(t, true); caja.textContent = ""; var s = h("div", "ay-s"); caja.appendChild(s);
-    if (x.r.length) { s.appendChild(h("h3", "", T("Preguntas", "Questions"))); x.r.slice(0, 3).forEach(function (q) { var b = h("button", "ay-q", q.r.q[L()]); b.type = "button"; b.addEventListener("click", function () { responder(q.r, q.r.q[L()]); }); s.appendChild(b); }); s.appendChild(h("br")); }
-    var f = x.f.slice(0, 5).map(function (q) { return q.f; }); if (!f.length && x.r[0]) f = x.r[0].r.v.map(function (k) { return B.f[k]; });
-    if (f.length) { s.appendChild(h("h3", "", T("Para ver aquí", "To see here"))); s.appendChild(tarjetas(f)); }
-    if (!f.length && !x.r.length) s.appendChild(h("p", "", T("Todavía nada con esas palabras. Escribe la pregunta completa y toca la flecha.", "Nothing with those words yet. Type the full question and tap the arrow.")));
+    var t = campo.value.trim(); callarSug(); if (t.length < 2 || !B) return; var x = buscar(t, true), q = x.r.slice(0, 3), f = x.f.slice(0, q.length ? 2 : 4); if (!q.length && !f.length) return; if (!f.length) f = q[0].r.v.map(function (k) { return { f: B.f[k] }; }).filter(function (y) { return y.f.k === 0; }).slice(0, 2);
+    q.forEach(function (y) { var b = h("button", "ay-q", y.r.q[L()]); b.type = "button"; b.addEventListener("click", function () { responder(y.r, y.r.q[L()]); if (fino.matches) campo.focus({ preventScroll: true }); }); sug.appendChild(b); });
+    if (f.length) sug.appendChild(tarjetas(f.map(function (y) { return y.f; }))); sug.hidden = false;
   }
-  function abrir(t) {
-    if (!dlg) armar(); html.classList.add("ay-open"); if (!dlg.open) dlg.showModal(); campo.focus({ preventScroll: true });
-    return traer().then(function () { if (t) preguntar(t); else if (!campo.value) pintarLog(); }).catch(function () { caja.textContent = ""; caja.appendChild(h("p", "", T("No pude cargar las respuestas. Revisa tu conexión o escríbele a Miguel con el botón de abajo.", "I could not load the answers. Check your connection or message Miguel with the button below."))); });
+
+  /* ---------- abrir y cerrar ---------- */
+  function abrir(t, escribir) {
+    if (!dlg) armar(); quitarInv(true); html.classList.add("ay-open"); if (!dlg.open) { if (chica.matches) dlg.showModal(); else dlg.show(); }
+    if (escribir !== false && !t || fino.matches) campo.focus({ preventScroll: true }); else dlg.querySelector(".ay-x").focus({ preventScroll: true });
+    return traer().then(function () { if (!caja.firstChild || caja.querySelector(".ay-falla")) pintarLog(); if (t) preguntar(t); }).catch(function () { caja.textContent = ""; caja.appendChild(h("p", "ay-falla", T("No pude cargar las respuestas. Revisa tu conexión o escríbele a Miguel con el botón de abajo.", "I could not load the answers. Check your connection or message Miguel with the button below."))); });
   }
   w.Ayuda = { abrir: abrir, buscar: function (t) { return traer().then(function () { return buscar(t); }); } };
-  d.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-ayuda]"); if (!a) return; e.preventDefault(); e.stopPropagation(); abrir(); }, true);
-  d.addEventListener("keydown", function (e) { if (e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === "/" && !e.ctrlKey && !e.metaKey || e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); abrir(); } });
-  d.addEventListener("estudio:lang", function () { rotular(); if (B && dlg) pintarLog(); });
+  d.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-ayuda]"); if (!a) return; e.preventDefault(); e.stopPropagation(); if (dlg && dlg.open) return campo.focus({ preventScroll: true }); origen = a; abrir("", a !== boton || fino.matches); }, true);
+  d.addEventListener("keydown", function (e) { if (e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === "/" && !e.ctrlKey && !e.metaKey || e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); origen = d.activeElement; abrir(); } });
+  d.addEventListener("estudio:lang", function () { rotular(); if (B && dlg) { callarSug(); pintarLog(); } });
+
+  /* ---------- botón flotante: con texto en la portada, solo el globo al bajar; y un saludo, una vez por visita ---------- */
+  var boton = d.querySelector(".float-cta"), inv = null, relojInv = 0;
+  function quitarInv(visto) { clearTimeout(relojInv); if (visto) try { sessionStorage.setItem("saludo", "1"); } catch (e) {} if (!inv) return; var x = inv; inv = null; x.classList.remove("ya"); setTimeout(function () { x.remove(); }, calma() ? 0 : 320); }
+  function invitar() {
+    var k = null; try { k = sessionStorage.getItem("saludo"); } catch (e) {} if (k || chica.matches || html.classList.contains("ay-open") || d.querySelector("dialog[open]")) return;
+    inv = h("div", "ay-inv"); var b = h("button", "ay-inv-b"), x = equis("ay-inv-x"); b.type = "button"; b.appendChild(h("b", "", T("Hola. ¿Buscas algo?", "Hi. Looking for something?"))); b.appendChild(h("span", "", T("Pregúntame por un tema, un precio o una demo.", "Ask me about a topic, a price or a demo.")));
+    x.setAttribute("aria-label", T("Cerrar el saludo", "Close the greeting")); b.addEventListener("click", function () { origen = boton; abrir("", fino.matches); }); x.addEventListener("click", function () { quitarInv(true); }); inv.appendChild(b); inv.appendChild(x); d.body.appendChild(inv);
+    void inv.offsetWidth; inv.classList.add("ya"); relojInv = setTimeout(function () { quitarInv(true); }, 9000); var y0 = w.scrollY; w.addEventListener("scroll", function f() { if (Math.abs(w.scrollY - y0) > 160) { w.removeEventListener("scroll", f); quitarInv(true); } }, { passive: true });
+  }
+  if (boton) {
+    var corta = function () { boton.classList.toggle("es-corta", w.scrollY > w.innerHeight * .3); }; w.addEventListener("scroll", corta, { passive: true }); corta(); rotular();
+    setTimeout(function () { boton.classList.add("is-shown"); }, calma() ? 0 : 1100);
+    var quieto = 0, espera = function () { clearTimeout(quieto); if (w.scrollY < w.innerHeight * .9) return; quieto = setTimeout(function () { w.removeEventListener("scroll", espera); invitar(); }, 900); }; w.addEventListener("scroll", espera, { passive: true });
+  }
 
   /* ---------- campo de la portada: los ejemplos se escriben solos ---------- */
   var b = d.querySelector("[data-busca]"); if (!b) return; var inp = b.querySelector("input"), ej = JSON.parse(b.dataset.busca), n = 0, k = 0, borra = false, vis = true, pasadas = 0;
-  b.addEventListener("submit", function (e) { e.preventDefault(); var t = inp.value.trim() || (k > 0 && !html.classList.contains("calm") ? ej[n][L()] : ""); inp.value = ""; inp.blur(); abrir(t); });
+  b.addEventListener("submit", function (e) { e.preventDefault(); var t = inp.value.trim() || (k > 0 && !html.classList.contains("calm") ? ej[n][L()] : ""); inp.value = ""; inp.blur(); origen = inp; abrir(t); });
   inp.addEventListener("focus", traer); new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(b);
   function fijo() { inp.placeholder = T("¿Qué quieres ver en un mapa?", "What do you want to see on a map?"); }
   function teclea() {

@@ -23,7 +23,7 @@ label.sl input{flex:1;accent-color:var(--terra)}
 .sw{width:14px;height:14px;border:1px solid rgba(239,231,212,.5);flex:none}
 .sw.dot{border-radius:50%}
 .ramp{height:10px;border:1px solid rgba(239,231,212,.5);margin:6px 0 2px}
-.ticks{display:flex;justify-content:space-between;font:.74rem var(--sans);color:var(--hint)}
+.ticks{display:flex;justify-content:space-between;font:max(12px,.74rem) var(--sans);color:var(--hint)}
 .lim{font:italic .86rem/1.45 var(--sans)!important;color:var(--hint);border-top:1px solid var(--line);padding-top:8px;margin-top:10px!important}
 .status{position:absolute;inset:0;display:grid;place-items:center;z-index:400;font:.8rem var(--mono);color:var(--hint);pointer-events:none;text-align:center;padding:20px}
 .bar{width:180px;height:4px;border:1px solid var(--line);margin:10px auto 0}.bar i{display:block;height:100%;width:0;background:var(--terra)}
@@ -32,7 +32,7 @@ label.sl input{flex:1;accent-color:var(--terra)}
 a.btn{text-decoration:none;display:inline-block}
 .fold{position:absolute;top:10px;right:10px;width:26px;height:26px;padding:0;line-height:1;z-index:2}
 .panel.min{width:auto}.panel.min>*:not(.fold):not(.k){display:none}.panel.min .k{padding-right:30px}
-.attr{position:absolute;right:8px;bottom:6px;font:.66rem var(--mono);color:var(--hint);z-index:500}
+.attr{position:absolute;right:8px;bottom:6px;font:max(12px,.66rem) var(--mono);color:var(--hint);z-index:500}
 /* Leaflet en tono noche */
 .leaflet-container{background:#000;font:inherit}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 var(--terra)}
@@ -41,6 +41,6 @@ a.btn{text-decoration:none;display:inline-block}
 .leaflet-popup-content .k{margin-bottom:2px}
 .leaflet-container a.leaflet-popup-close-button{color:var(--hint)}
 .leaflet-bar a,.leaflet-bar a:hover{background:var(--paper);color:var(--ink);border-color:var(--line)}
-.leaflet-control-attribution{background:rgba(15,36,33,.8)!important;color:var(--hint)!important;font:.64rem var(--mono)}
+.leaflet-control-attribution{background:rgba(15,36,33,.8)!important;color:var(--hint)!important;font:max(12px,.64rem) var(--mono)}
 .leaflet-control-attribution a{color:var(--ink)!important}
 @media(max-width:560px){.panel{top:auto;bottom:10px;left:10px;width:calc(100% - 20px);max-height:46%}}

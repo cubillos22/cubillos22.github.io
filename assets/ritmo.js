@@ -25,7 +25,7 @@
   frases.forEach(function (x) { iv.observe(x); });
   function encender() {
     pide = 0; vivas.forEach(function (x) {
-      var r = x.getBoundingClientRect(), k = calma() ? 1 : Math.min(1, Math.max(0, (innerHeight * .92 - r.top) / (innerHeight * .42 + r.height))), v = [].slice.call(x.querySelectorAll('[lang="' + html.dataset.lang + '"] .pal>span'));
+      var r = x.getBoundingClientRect(), k = calma() ? 1 : Math.min(1, Math.max(0, (innerHeight * .92 - r.top) / (innerHeight * .3 + r.height))), v = [].slice.call(x.querySelectorAll(':scope [lang="' + html.dataset.lang + '"] .pal>span'));
       v.forEach(function (p, i) { p.classList.toggle("on", i < Math.ceil(k * v.length + .001) && k > 0); });
     });
   }
@@ -53,12 +53,9 @@
     d.startViewTransition(function () { m.scrollIntoView({ behavior: "instant", block: "start" }); if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }).finished.finally(function () { html.classList.remove("vt-salto"); });
   });
 
-  /* ---------- botones flotantes: WhatsApp se esconde donde ya hay uno a la vista; «Pregúntame» se encoge después de presentarse ---------- */
+  /* ---------- botones flotantes: WhatsApp se esconde donde ya hay uno a la vista; el del chat vive en ayuda.js ---------- */
   var hay = new Set(), iw = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? hay.add(e.target) : hay.delete(e.target); }); html.classList.toggle("sin-wa", hay.size > 0); });
   $("[data-ctas], .roja, footer, .cinta-b, .cta-linea, .sector-cta, .offer-cta").forEach(function (x) { iw.observe(x); });
-  var pg = d.querySelector(".float-cta"); if (pg) { var mo = new MutationObserver(function () { if (!pg.classList.contains("is-shown")) return; mo.disconnect(); setTimeout(function () { pg.classList.add("es-corta"); }, 4200); });
-    var cp = d.querySelector(".cinta-pie"); if (cp) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { pg.classList.add("es-corta"); o.disconnect(); } }).observe(cp);
-    mo.observe(pg, { attributes: true, attributeFilter: ["class"] }); }
 
   /* ---------- laboratorio en teléfono: cinco demos y el resto a un toque ---------- */
   var mas = d.querySelector("[data-lab-mas]"); if (mas) mas.addEventListener("click", function () { var g = d.querySelector(".lab-grid"); g.classList.remove("es-corta"); var q = g.children[5]; q && q.querySelector("a").focus({ preventScroll: true }); });

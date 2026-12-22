@@ -85,7 +85,7 @@
     cases.forEach(c => c.classList.toggle("is-out", k !== "all" && c.dataset.entry !== k));
   }
   fBtns.forEach(b => b.addEventListener("click", () => setFilter(b.dataset.f)));
-  $$(".entry-list a[data-entry]").forEach(a => a.addEventListener("click", () => setFilter(a.dataset.entry)));
+  $$(".ll-go a[data-entry]").forEach(a => a.addEventListener("click", () => setFilter(a.dataset.entry)));
 
   /* ---------- proceso: scroll fijo ---------- */
   const steps = $$(".pin-steps li"), shots = $$(".pin-stage img"), count = d.querySelector(".pin-count b");

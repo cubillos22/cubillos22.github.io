@@ -32,5 +32,5 @@ html:not(.js) .cinta{display:none}
 @media(max-width:900px){.cinta{--cw:clamp(230px,44vw,340px)}.cinta-pie{grid-template-columns:auto minmax(0,1fr);align-items:start}.cinta-b{grid-column:1/-1}.cinta-n{font-size:64px}}
 @media(max-width:640px){.cinta{--cw:74vw;margin-inline:calc(var(--g)*-1)}.cinta-e{-webkit-mask:none;mask:none}
  .cinta-pie{padding-inline:var(--g);grid-template-columns:minmax(0,1fr);gap:12px}.cinta-n{font-size:54px}.cinta-t b{font-size:26px}.cinta-d{font-size:15px}
- .cinta-t li{align-self:start}.cinta-b{grid-column:auto}.cinta-b button{flex:none}.cinta-b .cinta-a{flex:1;height:50px}.cinta-como{padding-inline:var(--g);max-width:15em}}
+ .cinta-t li{align-self:start}.cinta-b{grid-column:auto;padding-right:58px}.cinta-b button{flex:none}.cinta-b .cinta-a{flex:1;height:50px}.cinta-como{padding-inline:var(--g);max-width:15em}}
 @media print{.cinta{display:none}}
