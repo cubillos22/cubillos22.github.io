@@ -1,17 +1,17 @@
 <!doctype html>
 <html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-cBN1YiJQTfrV8Xj3F64z4L7oP5p8vMGi/pYpcXZHo/Q=' 'sha256-IlsGrpp7dJSKZBPBw7WvMrHhuDhqws3gb3AbjBz8Hxc='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ 'sha256-Ec8t+0Lp96O7tpEmTmU9GQrIxkaIKRHdgl5GrOXvfhQ=' 'sha256-IlsGrpp7dJSKZBPBw7WvMrHhuDhqws3gb3AbjBz8Hxc='; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
 <script src="../assets/guardia.js?v=0bdac4d5"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sismo del 10-ago-2026 · base verificada · Miguel Cubillos</title>
 <!-- compartir -->
-<meta name="description" content="Cada punto con tres fuentes o más, leído en vivo.">
+<meta name="description" content="32 puntos con su fuente y su precisión, leídos en vivo.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Miguel Cubillos">
 <meta property="og:url" content="https://cubillos22.github.io/vivo/sismo.html">
 <meta property="og:title" content="Sismo M7,4, punto por punto">
-<meta property="og:description" content="Cada punto con tres fuentes o más, leído en vivo.">
+<meta property="og:description" content="32 puntos con su fuente y su precisión, leídos en vivo.">
 <meta property="og:image" content="https://cubillos22.github.io/assets/og/sismo.jpg?v=292695d1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/demo.css?v=abbdd97f">
@@ -34,7 +34,7 @@
  <button class="btn fold" id="fold" type="button" aria-label="Plegar panel">–</button>
  <p class="k" data-t="kicker">Caso 05 · Iniciativa propia · ago 2026</p>
  <h1 data-t="title">Sismo M7,4 del 10 de agosto</h1>
- <p data-t="lead">Datos leídos en vivo del servicio público que armé: cada punto lleva al menos tres fuentes. Toca un punto para ver la fuente y su precisión.</p>
+ <p data-t="lead">Datos leídos en vivo del servicio público que armé: cada punto lleva su fuente y su precisión. Toca uno para verlas.</p>
  <ul class="legend" id="leg"></ul>
  <p class="k" id="upd"></p>
  <div class="row">
@@ -56,7 +56,7 @@ const PR = {"Direccion exacta":["Dirección exacta","Exact address"],"Aproximada
  "Centroide de barrio":["Centroide de barrio","Neighbourhood centroid"],"Centroide urbano":["Centroide urbano","Town centroid"],"Tramo vial":["Tramo vial","Road segment"]};
 const NV = {"Critica":["#B81E2B","Crítica","Critical"],"Alta":["#EF6A32","Alta","High"],"Media":["#FDD270","Media","Medium"]};
 const T = EN ? {kicker:"Case 05 · Own initiative · Aug 2026", title:"M7.4 earthquake, 10 August",
-  lead:"Data read live from the public service I built: every point has at least three sources. Tap a point to see its source and precision.",
+  lead:"Data read live from the public service I built: every point has its source and its precision. Tap one to see them.",
   dona:"“Where to donate” dashboard ↗", con:"Connectivity map ↗", lim:"Coordinates come from press addresses and each point states its precision. It does not replace the official damage assessment.",
   load:"Reading the public service…", fail:"The public service did not answer. Try again later.", src:"Source", prec:"Precision", trap:"People trapped", org:"Agencies",
   zone:"Affected zone", n:"reports", epi:"Epicentre", depth:"depth", upd:d=>`Last edit in the service: ${d}`, rescue:"Response actions", zones:"Affected zones (level)"}

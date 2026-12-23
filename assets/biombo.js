@@ -43,7 +43,7 @@
       var frente = Math.round(o) === 0; c.classList.toggle("is-frente", frente); c.classList.toggle("is-lejos", m > 1.55);
       c.querySelectorAll("a").forEach(function (l) { frente ? l.removeAttribute("tabindex") : l.setAttribute("tabindex", "-1"); });
     });
-    num.textContent = act + 1;
+    num.textContent = act + 1; if (!dx) d.dispatchEvent(new Event("biombo:frente"));
     [].slice.call(dots.children).forEach(function (b, i) { b.setAttribute("aria-current", String(i === act)); });
   }
   function ir(i) { if (!vis.length) return; act = (i + vis.length) % vis.length; poner(0); }
@@ -75,7 +75,7 @@
     e.preventDefault(); var t = Date.now(); if (t - ultima < 450) return; ultima = t; ir(act + (e.deltaX > 0 ? 1 : -1));
   }, { passive: false });
   box.addEventListener("keydown", function (e) {
-    if (!box.classList.contains("is-on")) return;
+    if (!box.classList.contains("is-on") || e.target.closest(".cv-e")) return;                      // dentro de una pieza las flechas mueven la pieza
     if (e.key === "ArrowRight") { e.preventDefault(); ir(act + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); ir(act - 1); }
   });
   // el filtro de casos (nivel.js) cambia .is-out: solo eso rehace el biombo
@@ -89,4 +89,10 @@
   w.addEventListener("afterprint", medir);
   d.addEventListener("estudio:lang", function () { puntos(); poner(0); });
   w.addEventListener("load", medir); medir();
+})(document, window);
+/* las piezas que se tocan (assets/piezas.js) no pesan al abrir la página: se piden cuando su sección está a una pantalla de distancia */
+(function (d, w) {
+  var v = (d.currentScript || {}).src || "", q = d.querySelectorAll("[data-caso],[data-obra]"); if (!q.length || !w.IntersectionObserver || !w.fetch || !w.ResizeObserver) return;
+  var o = new IntersectionObserver(function (es) { if (!es.some(function (e) { return e.isIntersecting; })) return; o.disconnect(); var s = d.createElement("script"); s.src = "assets/piezas.js" + (v.match(/\?.*$/) || [""])[0]; d.body.appendChild(s); }, { rootMargin: "110% 0px" });
+  [].forEach.call(q, function (e) { o.observe(e); });
 })(document, window);

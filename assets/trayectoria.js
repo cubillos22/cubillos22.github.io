@@ -135,3 +135,18 @@
     pr.hidden = false; pr.closest(".formacion").classList.add("con-predio"); dibujar(); alVer(m, function () { if (calma()) return; m.classList.add("va"); setTimeout(function () { m.classList.remove("va"); }, 1400); }, "-90px"); d.addEventListener("estudio:lang", dibujar); var rz; w.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(dibujar, 200); });
   }
 })(document, window);
+
+/* «Con qué trabajo»: cada herramienta abre los trabajos del archivo donde la usé (los ids los pone contenido.py a partir de las fichas) */
+(function (d) {
+  var r = d.querySelector("[data-usos]"); if (!r) return; var dl = r.querySelector("dl"), p = d.createElement("div"), act = null; p.className = "usos-r"; p.setAttribute("aria-live", "polite");
+  function en() { return d.documentElement.dataset.lang === "en"; }
+  function nombre(id) { var e = d.getElementById(id), q = e && e.querySelector("h3,h4"); if (!q) return ""; var i = q.querySelector('[lang="' + (en() ? "en" : "es") + '"]') || q; return i.textContent.trim(); }
+  function pinta() {
+    p.textContent = ""; if (!act) return p.remove(); var ids = act.dataset.uso.split(" "), n = act.firstElementChild ? act.cloneNode(true) : null, h = d.createElement("p"), u = d.createElement("ul"); n.querySelector("i").remove(); var no = (n.querySelector('[lang="' + (en() ? "en" : "es") + '"]') || n).textContent;
+    h.textContent = en() ? no + ", in " + ids.length + (ids.length > 1 ? " pieces" : " piece") : no + ", en " + ids.length + (ids.length > 1 ? " trabajos" : " trabajo"); p.append(h, u);
+    ids.forEach(function (id) { var t = nombre(id); if (!t) return; var l = d.createElement("li"), a = d.createElement("a"); a.href = "#" + id; a.textContent = t; a.setAttribute("data-open", ""); l.appendChild(a); u.appendChild(l); });
+    var g = act.closest("dl>div"); matchMedia("(max-width:900px)").matches ? g.appendChild(p) : dl.after(p);
+  }
+  r.addEventListener("click", function (e) { var b = e.target.closest("[data-uso]"); if (!b) return; act = act === b ? null : b; r.querySelectorAll("[data-uso]").forEach(function (x) { x.setAttribute("aria-expanded", x === act); }); pinta(); var y = act ? p.getBoundingClientRect().top - innerHeight * .6 : 0; if (y > innerHeight * .2) scrollBy({ top: y, behavior: d.documentElement.classList.contains("calm") ? "auto" : "smooth" }); });
+  d.addEventListener("estudio:lang", function () { if (act) pinta(); }); r.classList.add("is-on");
+})(document);

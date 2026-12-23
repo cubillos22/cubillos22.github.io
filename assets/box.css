@@ -678,4 +678,4 @@ html.live-open .wa-float{display:none}
 @media print{.wa-float{display:none}}
 
 /* arranque: lo que está bajo la portada espera a que esta se vea; estudio.js quita la clase */
-html.frio main>:nth-child(n+3){content-visibility:auto;contain-intrinsic-size:1px 1400px}
+html.frio main>:nth-child(n+3):not(.listo){content-visibility:auto;contain-intrinsic-size:1px 1400px}

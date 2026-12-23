@@ -1,6 +1,15 @@
 /* Estudio: idioma, tema, cordón, linterna, índice y scroll. */
 (() => {
-  const d = document, html = d.documentElement; html.classList.remove("frio");   // la portada ya se vio: el resto de la página se mide desde aquí
+  const d = document, html = d.documentElement; 
+  /* ---------- la portada ya se vio: el resto se acomoda sección por sección, no todo en un tirón ---------- */
+  const cola = [...d.querySelectorAll("main>:nth-child(n+3)")];
+  const suelta = () => { if (!html.classList.contains("frio")) return; html.classList.remove("frio"); cola.length = 0; dispatchEvent(new Event("resize")); };
+  if (location.hash.length > 1 || scrollY > 120 || !("contentVisibility" in html.style)) html.classList.remove("frio");
+  else {
+    const paso = () => { const s = cola.shift(); if (!s) return suelta(); s.classList.add("listo"); requestAnimationFrame(() => setTimeout(paso, 0)); };
+    requestAnimationFrame(() => setTimeout(paso, 0)); addEventListener("beforeprint", suelta);
+    d.addEventListener("click", e => { if (e.target.closest && e.target.closest('a[href^="#"]')) suelta(); }, true);   // un salto necesita las alturas de verdad
+  }
   const reduce = document.documentElement.classList.contains("calm");   // lo fija el script del <head>: sistema + eleccion guardada
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const store = {
