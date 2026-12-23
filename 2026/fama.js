@@ -1,7 +1,7 @@
 // Mis 5 minutos de fama: 300 segundos sobre un mapa de Colombia hecho en papel recortado.
 // Sin librerías. El texto vive en el HTML, el guion en guion.js y las maquetas en piezas.js; aquí se arma, se ilumina y se mueve la cámara.
 import { descomprime, programa, textura, Regalos } from "./regalos.js";
-import { montajes, Malla, pos, mulM, lim, mez, suave, sale, rebote } from "./piezas.js?v=7";
+import { montajes, Malla, pos, mulM, lim, mez, suave, sale, rebote } from "./piezas.js?v=8";
 import { GUION, FICHAS } from "./guion.js?v=6";
 import * as S from "./sombras.js?v=2";
 const D = document, RAIZ = D.documentElement, $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
