@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
@@ -11,10 +11,10 @@
 <meta name="theme-color" content="#e10600">
 <link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/guardia.css">
-<link rel="stylesheet" href="fama.css?v=3">
+<link rel="stylesheet" href="fama.css?v=4">
 <link rel="preload" href="../assets/fuentes/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../assets/guardia.js"></script>
-<script type="module" src="fama.js?v=5"></script>
+<script type="module" src="fama.js?v=6"></script>
 </head>
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
@@ -30,6 +30,12 @@
       <button type="button" class="b fuerte" data-hace="tocar">Reproducir con música</button>
       <button type="button" class="b" data-hace="ritmo">Ir a mi ritmo</button>
     </div>
+  </section>
+
+  <section id="arranque" data-s="6" data-lugar="Tolima, 1 de enero" data-corto="Primero de enero">
+    <h2 data-en="0.3">Arranqué el 2026 a 4.149 metros</h2>
+    <p data-en="0.3">Empezar alto ayuda.</p>
+    <figure><img loading="lazy" src="recortes/sifon.webp" width="445" height="1200" alt="Miguel junto a la señal del Alto El Sifón, a 4.149 metros sobre el nivel del mar"></figure>
   </section>
 
   <section id="cue" data-s="32" data-lugar="Bogotá, 1 de octubre" data-corto="La CUE">
@@ -85,32 +91,33 @@
     <figure><img loading="lazy" src="fotos/clase.webp" width="1500" height="790" alt="Los estudiantes trabajan con mapas en el salón, de espaldas y con los rostros difuminados"></figure>
   </section>
 
-  <section id="horizonte" data-s="25" data-lugar="Escenario simulado" data-corto="Horizonte">
-    <h2 data-en="0.6" data-a="4">Proyecto Horizonte</h2>
-    <p data-en="0.6" data-a="4">Operación Umbral: un ejercicio académico para decidir bajo presión.</p>
-    <h2 data-en="4.2" data-a="16.4" class="gigante"><span class="num" data-n="39" data-d="4.2" data-h="14.8">39</span></h2>
-    <p data-en="4.2" data-a="16.4">variables sobre el mismo terreno. Sí, las 39.</p>
-    <h2 data-en="16.8">Un solo mapa para decidir</h2>
-    <p data-en="16.8">Donde más sube, por ahí se empieza.</p>
+  <section id="horizonte" data-s="19" data-lugar="Escenario simulado" data-corto="Horizonte">
+    <h2 data-en="0.5" data-a="3.1">Proyecto Horizonte</h2>
+    <p data-en="0.5" data-a="3.1">Operación Umbral: un ejercicio académico para decidir bajo presión.</p>
+    <h2 data-en="3.2" data-a="12.4" class="gigante"><span class="num" data-n="39" data-d="3.2" data-h="11.3">39</span></h2>
+    <p data-en="3.2" data-a="12.4">variables sobre el mismo terreno. Sí, las 39.</p>
+    <h2 data-en="12.8">Un solo mapa para decidir</h2>
+    <p data-en="12.8">Donde más sube, por ahí se empieza.</p>
   </section>
 
   <section id="hermana" data-s="10" data-lugar="Bogotá" data-corto="Mi hermana">
     <h2 data-en="0.4">Vino mi hermana</h2>
     <p data-en="0.4">Hubo foto, obvio.</p>
     <div class="distancia" data-en="2.4" role="img" aria-label="Distancia: cero"><i></i><span>Distancia: cero</span></div>
-    <figure><img loading="lazy" src="fotos/hermana.webp" width="682" height="962" alt="Miguel abraza a su hermana frente al edificio de la Universidad Distrital en Bogotá"></figure>
+    <figure><img loading="lazy" src="recortes/hermanos.webp" width="548" height="1100" alt="Miguel abraza a su hermana frente al edificio de la Universidad Distrital en Bogotá"></figure>
   </section>
 
   <section id="papas" data-s="14" data-lugar="Sabana de Bogotá" data-corto="Mamá y papá">
     <h2 data-en="0.4">Monté bici con mi mamá y mi papá</h2>
     <p data-en="0.4">Tocó seguirles el paso.</p>
     <figure><img loading="lazy" src="fotos/papas.webp" width="1500" height="1310" alt="Miguel en bicicleta por una carretera de montaña con su mamá y su papá"></figure>
-    <figure><img loading="lazy" src="fotos/mama.webp" width="1500" height="1354" alt="Miguel y su mamá pedalean juntos y sonríen"></figure>
+    <figure><img loading="lazy" src="recortes/mama2.webp" width="741" height="1000" alt="Miguel y su mamá pedalean juntos y sonríen"></figure>
   </section>
 
   <section id="conciertos" data-s="14" data-lugar="Colombia" data-corto="5 conciertos">
     <h2 data-en="0.4">Fui a 5 conciertos</h2>
-    <p data-en="0.4">La voz no ha vuelto.</p>
+    <p data-en="0.4" data-a="8">Del homenaje a Yeison Jiménez en El Campín…</p>
+    <p data-en="8.4">…a AlcolirykoZ en diciembre. La voz no ha vuelto.</p>
   </section>
 
   <section id="campus" data-s="31" data-lugar="Ciudad Universitaria, Bogotá" data-corto="Smart campus">
@@ -136,10 +143,10 @@
     <p data-en="20.6" data-a="26.2">Fui a dar clase a la Universidad Libre.</p>
     <h2 data-en="27" data-a="32" data-lugar="28 y 29 de octubre">Medellín</h2>
     <p data-en="27" data-a="32">Un día de montaje y al otro, Planeta Esri en el ITM.</p>
-    <h2 data-en="32.8" data-lugar="Diciembre">Pasto</h2>
-    <p data-en="32.8">Tres días: 30 instructores del SENA y una pasada por Las Lajas.</p>
-    <figure><img loading="lazy" src="fotos/pereira.webp" width="1400" height="1296" alt="Miguel habla en la tarima de Planeta Esri en Pereira"></figure>
-    <figure><img loading="lazy" src="fotos/lajas.webp" width="1125" height="1500" alt="Miguel sonríe frente al Santuario de Las Lajas, en Ipiales"></figure>
+    <h2 data-en="32.8" data-lugar="30 de noviembre al 2 de diciembre">Pasto</h2>
+    <p data-en="32.8">Tres días: Tulcán, Las Lajas y 30 instructores del SENA.</p>
+    <figure><img loading="lazy" src="recortes/yo_pereira.webp" width="410" height="1100" alt="Miguel habla en la tarima de Planeta Esri en Pereira"></figure>
+    <figure><img loading="lazy" src="recortes/yo_lajas.webp" width="406" height="1100" alt="Miguel sonríe frente al Santuario de Las Lajas, en Ipiales"></figure>
   </section>
 
   <section id="bici" data-s="13" data-lugar="Sabana de Bogotá" data-corto="Mi año en bici">
@@ -160,15 +167,15 @@
     <h2 data-en="0.4" data-a="6.6">Hace un año pedí esto</h2>
     <p data-en="0.4" data-a="6.6" class="oculto">Crecer en Esri: sí. Ver a mi hermana: sí. Más conciertos: sí. Ganarme la rifa: sigue en la lista.</p>
     <h2 data-en="7.6" data-a="13">¿Qué se viene para el 2027?</h2>
-    <p data-en="7.6" data-a="13">Quiero ir a la UC de Esri en San Diego y al TEM en Miami.</p>
+    <p data-en="7.6" data-a="13">Ir a la UC de Esri en San Diego, al TEM en Miami y ganarme la rifa de fin de año: un viaje internacional o algo así, jaja.</p>
     <h2 data-en="14.2">Que sea mejor que el 2026</h2>
     <p data-en="15.4">Y con ustedes. Gracias totales.</p>
     <div class="botones" data-en="19"><button type="button" class="b fuerte" data-hace="otra">Verlo otra vez</button></div>
-    <p class="fuente" data-en="19">Música: «It's a Brand New Day», Airmen of Note, dominio público. Relieve: Terrain Tiles. Mapa de América: Natural Earth.</p>
+    <p class="fuente" data-en="19">Música: «Don Alirio», El Caribefunk, desde YouTube. Relieve: Terrain Tiles. Mapa de América: Natural Earth.</p>
   </section>
 </main>
 
-<audio id="musica" src="musica/es-un-nuevo-dia.m4a" preload="none"></audio>
+<aside id="tele" aria-label="La canción"><p>Don Alirio · El Caribefunk</p></aside>
 <nav id="linea" aria-label="Momentos del año">
   <button type="button" id="play" data-hace="alternar" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4.5v15l12-7.5z"/><path class="alto" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
   <button type="button" id="sonido" data-hace="mudo" aria-label="Quitar la música" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="si" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="no" d="M16 9l5 6M21 9l-5 6"/></svg></button>

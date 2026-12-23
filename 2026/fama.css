@@ -117,7 +117,16 @@ html:not(.tresd) .oculto{position:static!important;width:auto!important;height:a
 #visor :is(img,video){max-width:min(94vw,1500px);max-height:86vh;width:auto;height:auto;display:block;border:12px solid #fff}
 #aviso{position:fixed;z-index:7;right:max(1.9rem,env(safe-area-inset-right));bottom:5rem;padding:.7rem 1rem;background:#fff;color:#0a0a0a;font-weight:700;opacity:0;pointer-events:none;transition:.25s;transform:translateY(.6rem)}
 #aviso.ve{opacity:1;transform:none}
+/* la canción: el reproductor de YouTube, siempre a la vista, como un cartelito pegado bajo el reloj */
+#tele{display:none}
+.tresd.lista #tele{display:block;position:fixed;z-index:3;right:max(1.9rem,env(safe-area-inset-right));top:calc(max(1.5rem,env(safe-area-inset-top)) + 5.1rem);width:240px;background:var(--rojo);color:#fff}
+.sobrerojo #tele{background:#0a0a0a}
+#tele iframe{display:block;width:240px;height:200px;border:0;background:#0a0a0a}
+#tele p{font:italic 800 .92rem/1.15 "Jost Fama","Archivo Fama",sans-serif;padding:.45em .6em .5em}
+.vitrina #tele{visibility:hidden!important}
 @media (max-width:760px),(max-aspect-ratio:17/20){
+ .tresd.lista #tele{top:auto;bottom:4.1rem;right:.7rem;width:200px}
+ #tele iframe{width:200px}
  .tresd #marco{left:0;right:auto;top:env(safe-area-inset-top)}
  #lugar{order:0;font-size:.98rem}
  #reloj{font-size:1.75rem}
@@ -127,7 +136,7 @@ html:not(.tresd) .oculto{position:static!important;width:auto!important;height:a
  .tresd #bici>.gigante{font-size:min(14.2vw,10vh)}
  .tresd section>p{font-size:clamp(1.12rem,5vw,1.6rem);margin-top:.6rem}
  .tresd #inicio>p{font-size:clamp(1.5rem,7.4vw,2.6rem)}
- .tresd section>.fuente{left:1.15rem;bottom:4.6rem;font-size:.8rem;max-width:calc(100vw - 2.3rem)}
+ .tresd section>.fuente,.tresd #cierre>.fuente{position:fixed;left:1.15rem;bottom:4.6rem;margin:0;font-size:.8rem;line-height:1.3;padding:0;background:none;width:calc(100vw - 1.15rem - 225px);max-width:none}
  .carga,.distancia{width:calc(100vw - 2.3rem)}
  #tramos{gap:2px}#tramos span{display:none}
  .v-pie{left:1.15rem;right:1.15rem;max-width:none;bottom:max(5.4rem,calc(env(safe-area-inset-bottom) + 4.4rem))}
@@ -137,3 +146,4 @@ html:not(.tresd) .oculto{position:static!important;width:auto!important;height:a
 }
 @media (max-height:520px) and (orientation:landscape){.tresd section{top:1rem;width:52vw}.tresd section>p{font-size:1rem;margin-top:.4rem}.tresd section>.fuente{display:none}.b{padding:.6rem .9rem}#play,#sonido{width:2.9rem;height:2.9rem}}
 @media (prefers-reduced-motion:reduce){.tresd section>[data-en].ya{animation:none}.b,#tramos span,#play,#sonido{transition:none}}
+@media (max-height:520px) and (orientation:landscape){.tresd.lista #tele{top:4.2rem;width:200px;right:1rem}#tele iframe{width:200px}#tele p{display:none}}
