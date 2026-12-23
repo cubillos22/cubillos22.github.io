@@ -79,3 +79,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:30px
 @media(max-width:560px){.barra{gap:12px}.barra nav a:nth-child(-n+2){display:none}.ob-t small{display:none}.o-3d .ob-t small{display:block}.pil button,.ideas button{padding:.45em .8em}footer .lin{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.barra,.hoja,#pide{display:none}}
+/* los otros dos mapas del portafolio */
+.tocar .to-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);margin-top:clamp(20px,2.6vw,40px)}.tocar a{display:grid;align-content:start;gap:4px;text-decoration:none;color:inherit}.tocar img{display:block;width:100%;height:auto;background:#0b0b0b;margin-bottom:10px}
+.tocar b{font:800 clamp(1.4rem,2.1vw,2.1rem)/1.05 var(--f);letter-spacing:-.03em;text-wrap:balance}.tocar a>span{max-width:34em}@media(hover:hover){.tocar a:hover b{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:.16em}}
+@media(max-width:640px){.tocar .to-l{grid-template-columns:minmax(0,1fr)}}

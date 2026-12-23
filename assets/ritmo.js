@@ -66,6 +66,8 @@
 
   /* ---------- «Un mapa de tu lugar»: lleva lo escrito al armador de láminas ---------- */
   $("[data-mapa]").forEach(function (f) { var c = f.elements.q, es = c.placeholder, dice = function () { c.placeholder = html.dataset.lang === "en" ? c.dataset.phEn : es; }; dice(); d.addEventListener("estudio:lang", dice); f.addEventListener("submit", function (e) { e.preventDefault(); var q = f.elements.q.value.trim(); w.location.href = "mapas.html" + (html.dataset.lang === "en" ? "?lang=en&" : "?") + "q=" + encodeURIComponent(q) + "#arma"; }); });
+  /* «¿De qué está hecho tu barrio?»: lleva lo escrito a la página del barrio */
+  $("[data-barrio]").forEach(function (f) { f.addEventListener("submit", function (e) { e.preventDefault(); var q = f.elements.q.value.trim(), en = html.dataset.lang === "en"; w.location.href = "barrio.html" + (en ? "?lang=en" : "") + (q ? (en ? "&" : "?") + "q=" + encodeURIComponent(q) : ""); }); });
 })(document, window);
 /* el idioma en que se está leyendo pasa a las demás páginas del sitio, aunque se haya llegado con ?lang= y no con el botón */
 (function () {
