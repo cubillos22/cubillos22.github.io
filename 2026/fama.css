@@ -113,6 +113,8 @@ html:not(.tresd) .oculto{position:static!important;width:auto!important;height:a
 .v-mandos{position:absolute;right:max(2rem,env(safe-area-inset-right));bottom:max(2rem,env(safe-area-inset-bottom));display:flex;gap:.5rem}
 .v-mandos button[aria-label]{width:2.9rem;padding:0;display:grid;place-items:center}
 .v-ayuda{position:absolute;left:max(2.6rem,3.4vw);top:max(1.8rem,env(safe-area-inset-top));font-size:1rem}
+.angosto{display:none}
+@media (max-aspect-ratio:17/20){.tresd .ancho{display:none}.tresd .angosto{display:inline}} /* en celular los nombres ya van en los letreros */
 #visor{border:0;padding:0;background:none;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh}
 #visor::backdrop{background:rgb(10 10 10/.94)}
 #visor[open]{display:grid;place-items:center}
