@@ -7,129 +7,164 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Mis 5 minutos de fama, 2026</title>
-<meta name="description" content="El 2026 de Miguel Cubillos contado en cinco minutos, volando sobre el mapa de Colombia.">
-<meta name="theme-color" content="#07080c">
+<meta name="description" content="El 2026 de Miguel Cubillos contado en cinco minutos, sobre el mapa de Colombia.">
+<meta name="theme-color" content="#e10600">
 <link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/guardia.css">
-<link rel="stylesheet" href="fama.css">
+<link rel="stylesheet" href="fama.css?v=2">
 <link rel="preload" href="../assets/fuentes/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="../assets/guardia.js"></script>
-<script type="module" src="fama.js"></script>
+<script type="module" src="fama.js?v=2"></script>
 </head>
 <body>
 <canvas id="escena" aria-hidden="true"></canvas>
-<div id="velo" aria-hidden="true"></div>
 
-<header id="marco">
-  <p id="reloj" role="timer" aria-label="Tiempo que queda"><span>5:00</span></p>
-</header>
+<header id="marco"><p id="reloj" role="timer" aria-label="Tiempo que queda"><span>5:00</span></p><p id="lugar" aria-hidden="true"></p></header>
 
 <main id="relato">
-  <section id="inicio" data-s="12" data-lugar="Colombia" data-corto="Inicio">
+  <section id="inicio" data-s="9" data-lugar="Colombia" data-corto="Inicio">
     <h1>Mis 5 minutos de fama</h1>
-    <p>Dicen que a cada quien le tocan quince. A mí me alcanzó con cinco para contar el 2026.</p>
+    <p class="pie">Me dieron cinco minutos, entonces rapidito.</p>
     <div class="botones" id="arranque">
-      <button type="button" class="b fuerte" data-hace="tocar">Reproducir</button>
+      <button type="button" class="b fuerte" data-hace="tocar">Reproducir con música</button>
       <button type="button" class="b" data-hace="ritmo">Ir a mi ritmo</button>
     </div>
   </section>
 
-  <section id="cue" data-s="42" data-lugar="Bogotá" data-corto="La CUE">
-    <h2>Me presenté en la CUE</h2>
-    <p data-en="0">1 de octubre, en la plenaria de la Conferencia de Usuarios Esri. La charla se llamó «Del espacio al detalle: una universidad conectada con ArcGIS Indoors».</p>
-    <p data-en="14">Mostré una universidad completa en una sola escena: los edificios, los salones y hasta los pupitres.</p>
-    <p data-en="27">Así terminó: «…hacer que ellos tengan un territorio mucho más inteligente. Muchas gracias».</p>
-    <div class="botones" data-en="27"><button type="button" class="b" data-hace="charla">Ver el final con sonido</button></div>
-    <figure><img loading="lazy" src="fotos/titulo.webp" width="1280" height="960" alt="Miguel en la tarima de la CUE, con el título de su charla en una pantalla gigante de luz magenta y el auditorio lleno"></figure>
+  <section id="cue" data-s="32" data-lugar="Bogotá, 1 de octubre" data-corto="La CUE">
+    <h2 data-en="1.2" data-a="11">Me presenté en la CUE</h2>
+    <p data-en="1.2" data-a="11">La plenaria, la pantalla gigante y yo.</p>
+    <h2 data-en="11.4" data-a="20.4">El campus, en pantalla gigante</h2>
+    <p data-en="11.4" data-a="20.4">Edificios, salones y hasta los pupitres.</p>
+    <p data-en="27.6" data-a="30.4">Detrás había todo un equipo. Gracias.</p>
+    <figure><img loading="lazy" src="fotos/titulo.webp" width="1280" height="960" alt="Miguel en la tarima de la CUE, con el título de su charla en una pantalla gigante y el auditorio lleno"></figure>
     <figure><img loading="lazy" src="fotos/tarima.webp" width="1600" height="901" alt="Miguel habla en la tarima de la CUE"></figure>
     <figure><img loading="lazy" src="fotos/demo.webp" width="1500" height="1000" alt="Miguel muestra el mapa 3D de la universidad en la pantalla de la CUE"></figure>
     <figure><img loading="lazy" src="fotos/auditorio.webp" width="1600" height="1067" alt="El auditorio de la CUE durante la plenaria"></figure>
     <figure><video src="fotos/charla.mp4" preload="none" controls playsinline width="1280" height="720" aria-label="Final de la charla en la CUE: Miguel cierra y recibe el aplauso"></video></figure>
   </section>
 
-  <section id="proyeccion" data-s="16" data-lugar="Colombia" data-corto="Mi proyección">
-    <h2>Mi proyección</h2>
-    <p>En diciembre quedé en proyección a Ingeniero de Solución. De proyecciones algo sé: aquí va un país pasando de globo a mapa.</p>
+  <section id="proyeccion" data-s="38" data-lugar="De 2018 a hoy" data-corto="Mi proyección">
+    <h2 data-en="0.4" data-a="16.8">Mi proyección</h2>
+    <p data-en="0.4" data-a="16.8">Empecé en 2018, casa por casa. Un escalón a la vez.</p>
+    <h2 data-en="17.2" data-a="32.4">Esto pasó en 2026</h2>
+    <p data-en="17.6" data-a="19.8">287 edificios de una universidad, en un solo mapa.</p>
+    <p data-en="20" data-a="22.2">Indoors en 7 universidades de 3 países.</p>
+    <p data-en="22.4" data-a="24.6">Más de 10 demos. Ninguna se cayó en vivo, que yo recuerde.</p>
+    <p data-en="24.8" data-a="27">El sismo del 10 de agosto: datos públicos en tres días.</p>
+    <p data-en="27.2" data-a="29.4">Dos estaciones del Metro de Bogotá, por dentro.</p>
+    <p data-en="29.6" data-a="32.4">Un diplomado para aprender a enseñar.</p>
+    <h2 data-en="32.8">Subí un escalón</h2>
+    <div class="carga" data-en="33.6" role="img" aria-label="Barra de carga: Ingeniero de Solución, en proyección"><span>Ingeniero de Solución, en proyección</span><i><b></b></i><small>Por favor no cierren Pro.</small></div>
   </section>
 
-  <section id="certificacion" data-s="16" data-lugar="Nevado del Ruiz" data-corto="La certificación">
-    <h2>Pasé la certificación</h2>
-    <p>30 de junio. ArcGIS Online Administration Associate, la certificación técnica de Esri.</p>
+  <section id="certificacion" data-s="19" data-lugar="30 de junio" data-corto="La certificación">
+    <h2 data-en="0.6" data-a="6.8">El examen de Esri</h2>
+    <p data-en="0.6" data-a="6.8">ArcGIS Online Administration Associate.</p>
+    <h2 data-en="7.2" data-a="12.6">Mantener la casa en orden</h2>
+    <p data-en="7.2" data-a="12.6">Quién entra, qué puede hacer, con quién trabaja y qué publica.</p>
+    <h2 data-en="13.4">Pasé la certificación</h2>
+    <p data-en="13.4">Ya puedo decir «eso es de permisos» con respaldo.</p>
   </section>
 
-  <section id="regalos" data-s="40" data-lugar="Bogotá" data-corto="Los regalos">
-    <h2>Dos monedas y un águila</h2>
-    <p data-en="0">Me los regalaron mis estudiantes, como agradecimiento por la clase.</p>
-    <p data-en="9">La primera moneda. Las hice en 3D a partir de las fotos, para que se puedan girar y mirar de cerca.</p>
-    <p data-en="19.5">La segunda trae un águila de dos cabezas que se sale del borde.</p>
-    <p data-en="29.5">Y el águila de bronce. Hice la tarea de buscar qué significa: «ve más allá de donde los otros ven». La placa dice que el profe es muy pilo. Me quedé sin palabras.</p>
-    <div class="botones" data-en="9"><button type="button" class="b" data-hace="regalo">Girarla y acercarla</button></div>
+  <section id="regalos" data-s="26" data-lugar="Mis estudiantes" data-corto="Los regalos">
+    <h2 data-en="0.4" data-a="5.8">Di clase</h2>
+    <p data-en="0.4" data-a="5.8">Y al final me tenían una sorpresa.</p>
+    <h2 data-en="6">Dos monedas y un águila</h2>
+    <p data-en="6" data-a="12">La moneda dorada.</p>
+    <p data-en="12.2" data-a="18">La segunda: las alas se salen del borde.</p>
+    <p data-en="18.2">«Ve más allá de donde los otros ven». La placa dice que el profe es muy pilo. Yo no la mandé a hacer.</p>
+    <div class="botones" data-en="6"><button type="button" class="b" data-hace="regalo">Girarla y acercarla</button></div>
     <figure><img loading="lazy" src="fotos/clase.webp" width="1500" height="790" alt="Los estudiantes trabajan con mapas en el salón, de espaldas y con los rostros difuminados"></figure>
   </section>
 
-  <section id="horizonte" data-s="20" data-lugar="Colombia" data-corto="Horizonte">
-    <h2>Proyecto Horizonte</h2>
-    <p>Mirar lejos, con los datos en la mano.</p>
+  <section id="horizonte" data-s="25" data-lugar="Escenario simulado" data-corto="Horizonte">
+    <h2 data-en="0.6" data-a="4">Proyecto Horizonte</h2>
+    <p data-en="0.6" data-a="4">Operación Umbral: un ejercicio académico para decidir bajo presión.</p>
+    <h2 data-en="4.2" data-a="16.4" class="gigante"><span class="num" data-n="39" data-d="4.2" data-h="14.8">39</span></h2>
+    <p data-en="4.2" data-a="16.4">variables sobre el mismo terreno. Sí, las 39.</p>
+    <h2 data-en="16.8">Un solo mapa para decidir</h2>
+    <p data-en="16.8">Donde más sube, por ahí se empieza.</p>
   </section>
 
-  <section id="hermana" data-s="14" data-lugar="Bogotá" data-corto="Mi hermana">
-    <h2>Vino mi hermana</h2>
-    <p>Ningún mapa acorta la distancia como un abrazo.</p>
+  <section id="hermana" data-s="10" data-lugar="Bogotá" data-corto="Mi hermana">
+    <h2 data-en="0.4">Vino mi hermana</h2>
+    <p data-en="0.4">Hubo foto, obvio.</p>
+    <div class="distancia" data-en="2.4" role="img" aria-label="Distancia: cero"><i></i><span>Distancia: cero</span></div>
+    <figure><img loading="lazy" src="fotos/hermana.webp" width="682" height="962" alt="Miguel abraza a su hermana frente al edificio de la Universidad Distrital en Bogotá"></figure>
   </section>
 
-  <section id="papas" data-s="22" data-lugar="Sabana de Bogotá" data-corto="Mamá y papá">
-    <h2>Monté bici con mi mamá y mi papá</h2>
-    <p>El mejor pelotón que me ha tocado.</p>
+  <section id="papas" data-s="14" data-lugar="Sabana de Bogotá" data-corto="Mamá y papá">
+    <h2 data-en="0.4">Monté bici con mi mamá y mi papá</h2>
+    <p data-en="0.4">Tocó seguirles el paso.</p>
     <figure><img loading="lazy" src="fotos/papas.webp" width="1500" height="1310" alt="Miguel en bicicleta por una carretera de montaña con su mamá y su papá"></figure>
     <figure><img loading="lazy" src="fotos/mama.webp" width="1500" height="1354" alt="Miguel y su mamá pedalean juntos y sonríen"></figure>
   </section>
 
-  <section id="conciertos" data-s="22" data-lugar="Colombia" data-corto="5 conciertos">
-    <h2>Fui a 5 conciertos</h2>
-    <p>Cinco noches cantando duro. Las líneas son las montañas de Colombia, que también se saben las canciones.</p>
+  <section id="conciertos" data-s="14" data-lugar="Colombia" data-corto="5 conciertos">
+    <h2 data-en="0.4">Fui a 5 conciertos</h2>
+    <p data-en="0.4">La voz no ha vuelto.</p>
   </section>
 
-  <section id="campus" data-s="28" data-lugar="Ciudad Universitaria, Bogotá" data-corto="Smart campus">
-    <h2>Creé mi primer smart campus, jaja</h2>
-    <p data-en="0">La Ciudad Universitaria, armada punto por punto: aquí hay doscientos mil.</p>
-    <p data-en="14">Edificios, salones y muebles en un mismo mapa, para saber qué hay, dónde está y en qué estado.</p>
-    <p class="fuente" data-en="14">Datos del campus: Catastro Bogotá e IDECA.</p>
+  <section id="campus" data-s="31" data-lugar="Ciudad Universitaria, Bogotá" data-corto="Smart campus">
+    <h2 data-en="0.4" data-a="10">Creé mi primer smart campus, jaja</h2>
+    <p data-en="0.4" data-a="10">La Ciudad Universitaria, edificio por edificio.</p>
+    <h2 data-en="10.8" data-a="16.2">Cada edificio se abre</h2>
+    <p data-en="10.8" data-a="16.2">Piso por piso, con sus salones adentro.</p>
+    <h2 data-en="16.8" data-a="24.6">Y se desarma pieza por pieza</h2>
+    <p data-en="16.8" data-a="24.6">Así viaja un edificio en un archivo IFC.</p>
+    <h2 data-en="25.4" class="gigante"><span class="num" data-n="17322" data-d="25.6" data-h="28.6">17.322</span></h2>
+    <p data-en="25.4">espacios. Y sé dónde queda cada uno.</p>
+    <p class="fuente" data-en="2">Edificios: Catastro Bogotá e IDECA. El que se abre es un modelo de muestra.</p>
   </section>
 
-  <section id="viajes" data-s="34" data-lugar="Colombia" data-corto="Los viajes">
-    <h2>Manizales, Pereira, Medellín y Pasto</h2>
-    <p data-en="0" data-lugar="Manizales">Manizales, 11 y 12 de mayo. Arrancó la gira.</p>
-    <p data-en="8" data-lugar="Pereira">Pereira, 13 y 14 de mayo. Hablé en Planeta Esri, en la Universidad Tecnológica.</p>
-    <p data-en="17" data-lugar="Medellín">Medellín, 29 de octubre. Otra parada de Planeta Esri, esta vez en el ITM.</p>
-    <p data-en="24.5" data-lugar="Ipiales, Nariño">Pasto, 1 y 2 de diciembre. Y ya que estaba tan al sur, pasé a saludar a Las Lajas.</p>
+  <section id="viajes" data-s="42" data-lugar="Colombia" data-corto="Los viajes">
+    <h2 data-en="0.4" data-a="5.6">Cinco viajes, cinco ciudades</h2>
+    <p data-en="0.4" data-a="5.6">Todos salieron de Bogotá.</p>
+    <h2 data-en="6.4" data-a="12.4" data-lugar="11 y 12 de mayo">Manizales</h2>
+    <p data-en="6.4" data-a="12.4">Arrancó la gira.</p>
+    <h2 data-en="13.2" data-a="20" data-lugar="13 y 14 de mayo">Pereira</h2>
+    <p data-en="13.2" data-a="20">Planeta Esri, en la Universidad Tecnológica.</p>
+    <h2 data-en="20.6" data-a="29.2" data-lugar="24, 25 y 31 de julio">Cúcuta, dos veces</h2>
+    <p data-en="20.6" data-a="29.2">15 horas de clase en la Universidad Libre.</p>
+    <h2 data-en="30" data-a="35" data-lugar="29 de octubre">Medellín</h2>
+    <p data-en="30" data-a="35">Planeta Esri, en el ITM.</p>
+    <h2 data-en="35.8" data-lugar="1 y 2 de diciembre">Pasto</h2>
+    <p data-en="35.8">30 instructores del SENA y una pasada por Las Lajas.</p>
     <figure><img loading="lazy" src="fotos/pereira.webp" width="1400" height="1296" alt="Miguel habla en la tarima de Planeta Esri en Pereira"></figure>
     <figure><img loading="lazy" src="fotos/lajas.webp" width="1125" height="1500" alt="Miguel sonríe frente al Santuario de Las Lajas, en Ipiales"></figure>
   </section>
 
-  <section id="bici" data-s="18" data-lugar="Sabana de Bogotá" data-corto="Mi año en bici">
-    <h2>Mi año en bici</h2>
-    <p data-en="0">26 salidas y 84 horas de pedal. La más larga fue de 100,5 km.</p>
-    <p data-en="9">Subí 14.374 metros: es como ir dos veces y media del mar a la punta más alta de Colombia.</p>
+  <section id="bici" data-s="13" data-lugar="Sabana de Bogotá" data-corto="Mi año en bici">
+    <h2 data-en="0.4" data-a="5.8" class="gigante"><span class="num" data-n="1858" data-d="0.4" data-h="4.2">1.858</span> km</h2>
+    <p data-en="0.4" data-a="5.8">en 26 salidas y 84 horas de pedal.</p>
+    <h2 data-en="6.2" class="gigante"><span class="num" data-n="14374" data-d="6.2" data-h="10">14.374</span> m</h2>
+    <p data-en="6.2">de subida: dos veces y media del mar al pico más alto de Colombia.</p>
     <figure><img loading="lazy" src="fotos/bici.webp" width="933" height="1400" alt="Miguel sube en su bicicleta de ruta, concentrado"></figure>
   </section>
 
-  <section id="napa" data-s="10" data-lugar="Guayabetal, Cundinamarca" data-corto="La ñapa">
-    <h2>Y de ñapa</h2>
-    <p>Mi simulación de una inundación en Guayabetal salió en el calendario de Esri Colombia.</p>
+  <section id="napa" data-s="8" data-lugar="Guayabetal, Cundinamarca" data-corto="La ñapa">
+    <h2 data-en="0.4">Y de ñapa</h2>
+    <p data-en="0.4">Mi simulación de Guayabetal salió en el calendario de Esri Colombia.</p>
     <figure><img loading="lazy" src="fotos/calendario.webp" width="787" height="1400" alt="Hoja del calendario de Esri Colombia con el mapa de inundación de Guayabetal hecho por Miguel Cubillos"></figure>
   </section>
 
-  <section id="cierre" data-s="6" data-lugar="Colombia" data-corto="Gracias">
-    <h2>Se acabó el tiempo</h2>
-    <p>Gracias por mirar mi 2026.</p>
-    <div class="botones"><button type="button" class="b fuerte" data-hace="otra">Verlo otra vez</button></div>
+  <section id="cierre" data-s="19" data-lugar="Colombia" data-corto="2027">
+    <h2 data-en="0.4" data-a="8.4">Hace un año pedí esto</h2>
+    <p data-en="0.4" data-a="8.4" class="oculto">Crecer en Esri: sí. Ver a mi hermana: sí. Más conciertos: sí. El mundial y la rifa siguen en la lista.</p>
+    <h2 data-en="9.2" data-a="13.6">¿Qué se viene para el 2027?</h2>
+    <h2 data-en="13.8">Que sea mejor que el 2026</h2>
+    <p data-en="14.6">Y con ustedes. Gracias totales.</p>
+    <div class="botones" data-en="16"><button type="button" class="b fuerte" data-hace="otra">Verlo otra vez</button></div>
+    <p class="fuente" data-en="16">Música: «It's a Brand New Day», Airmen of Note, dominio público. Relieve: Terrain Tiles.</p>
   </section>
 </main>
 
+<audio id="musica" src="musica/es-un-nuevo-dia.m4a" preload="none"></audio>
 <nav id="linea" aria-label="Momentos del año">
   <button type="button" id="play" data-hace="alternar" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ir" d="M7 4.5v15l12-7.5z"/><path class="alto" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+  <button type="button" id="sonido" data-hace="mudo" aria-label="Quitar la música" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="si" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="no" d="M16 9l5 6M21 9l-5 6"/></svg></button>
   <ol id="tramos"></ol>
-  <p id="escala" aria-hidden="true"><span id="lugar"></span><i></i><b></b></p>
 </nav>
 
 <div id="vitrina" role="dialog" aria-modal="true" aria-labelledby="v-nombre" hidden>
