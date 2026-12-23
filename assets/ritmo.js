@@ -67,3 +67,8 @@
   /* ---------- «Un mapa de tu lugar»: lleva lo escrito al armador de láminas ---------- */
   $("[data-mapa]").forEach(function (f) { var c = f.elements.q, es = c.placeholder, dice = function () { c.placeholder = html.dataset.lang === "en" ? c.dataset.phEn : es; }; dice(); d.addEventListener("estudio:lang", dice); f.addEventListener("submit", function (e) { e.preventDefault(); var q = f.elements.q.value.trim(); w.location.href = "mapas.html" + (html.dataset.lang === "en" ? "?lang=en&" : "?") + "q=" + encodeURIComponent(q) + "#arma"; }); });
 })(document, window);
+/* el idioma en que se está leyendo pasa a las demás páginas del sitio, aunque se haya llegado con ?lang= y no con el botón */
+(function () {
+  function pasaIdioma(e) { var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.origin !== location.origin || !/\.html$/.test(a.pathname)) return; try { localStorage.setItem("lang", document.documentElement.dataset.lang === "en" ? "en" : "es"); } catch (x) {} }
+  document.addEventListener("pointerdown", pasaIdioma, true); document.addEventListener("click", pasaIdioma, true);
+})();
