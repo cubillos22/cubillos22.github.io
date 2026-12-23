@@ -1,8 +1,8 @@
 // Mis 5 minutos de fama: 300 segundos sobre un mapa de Colombia hecho en papel recortado.
 // Sin librerías. El texto vive en el HTML, el guion en guion.js y las maquetas en piezas.js; aquí se arma, se ilumina y se mueve la cámara.
 import { descomprime, programa, textura, Regalos } from "./regalos.js";
-import { montajes, Malla, pos, mulM, lim, mez, suave, sale, rebote } from "./piezas.js";
-import { GUION, FICHAS } from "./guion.js";
+import { montajes, Malla, pos, mulM, lim, mez, suave, sale, rebote } from "./piezas.js?v=4";
+import { GUION, FICHAS } from "./guion.js?v=4";
 import * as S from "./sombras.js?v=2";
 const D = document, RAIZ = D.documentElement, $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
 const TOTAL = 300, PXS = 60, DESDE = 11, KX = 111.195 * Math.cos(4.6 * Math.PI / 180), km = (lon, lat) => [(lon + 74) * KX, (lat - 4.6) * 111.195], RAD = Math.PI / 180, PASA = .72; // la música arranca en su segundo 11
@@ -64,7 +64,7 @@ async function arranca() {
   const comba = (a, b, u, lat) => { const dx = b[0] - a[0], dy = b[1] - a[1], q = 4 * u * (1 - u) * lat; return [a[0] + dx * u - dy * q, a[1] + dy * u + dx * q]; }, arco = (a, b, lat, n = 96) => ({ p: Array.from({ length: n }, (_, i) => { const u = i / (n - 1); return [...comba(a, b, u, lat), 4 * u * (1 - u)]; }) });
   const rutas = mapa.rutas.map(l => ({ p: pares(l) })), larga = rutas[3].p, cRed = hazCinta(mapa.red.map(l => ({ p: pares(l) }))), cRutas = hazCinta(rutas, true), cLarga = hazCinta([{ p: larga }]);
   const vuelo = (de, a, t0, t1, lat, al) => { const v = { a: CIUDADES[de], b: CIUDADES[a], t0, t1, lat, al }; v.c = hazCinta([arco(v.a, v.b, lat)]); return v; };
-  const HILOS = { gira: [["manizales", 1.0, .10], ["pereira", 1.5, -.12], ["cucuta", 2.2, .10], ["medellin", 2.9, .12], ["pasto", 3.6, -.10]].map(([n, t0, lat]) => vuelo("bogota", n, t0, t0 + .8, lat, 150)), idas: [vuelo("bogota", "cucuta", .5, 1.4, .16, 60), vuelo("cucuta", "bogota", 1.5, 2.3, .05, 40), vuelo("bogota", "cucuta", 2.5, 3.4, -.16, 60), vuelo("cucuta", "bogota", 3.5, 4.3, -.05, 40)] };
+  const HILOS = { gira: [["bogota", "pereira", 1.0, -.12], ["pereira", "manizales", 1.8, .3, 24], ["bogota", "cucuta", 2.3, .10], ["bogota", "medellin", 2.9, .12], ["bogota", "pasto", 3.6, -.10]].map(([a, n, t0, lat, al = 150]) => vuelo(a, n, t0, t0 + .8, lat, al)), idas: [vuelo("bogota", "cucuta", .4, 1.4, .16, 60), vuelo("cucuta", "bogota", 1.7, 2.7, .16, 60)] };
   const TZ = 2048, tZ = gl.createTexture(), fZ = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tZ); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, TZ, TZ); const filtro = (mi, ma) => { for (const [a, v] of [[gl.TEXTURE_MIN_FILTER, mi], [gl.TEXTURE_MAG_FILTER, ma], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, a, v); }; filtro(gl.NEAREST, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, fZ); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tZ, 0); gl.drawBuffers([gl.NONE]);
 
   // ----- lienzos intermedios -----
