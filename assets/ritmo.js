@@ -55,7 +55,7 @@
 
   /* ---------- botones flotantes: WhatsApp se esconde donde ya hay uno a la vista; el del chat vive en ayuda.js ---------- */
   var hay = new Set(), iw = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? hay.add(e.target) : hay.delete(e.target); }); html.classList.toggle("sin-wa", hay.size > 0); });
-  $(".hero-wa, .roja, footer, .cta-linea, .sector-cta, .offer-cta").forEach(function (x) { iw.observe(x); });
+  $(".hero-wa, .roja, footer").forEach(function (x) { iw.observe(x); });
 
   /* ---------- en teléfono, los botones flotantes se apartan al bajar y vuelven al subir o al quedarse quieto; sobre el rojo se pintan al revés ---------- */
   var y0 = w.scrollY, acum = 0, reposo = 0; w.addEventListener("scroll", function () { clearTimeout(reposo); reposo = setTimeout(function () { html.classList.remove("va-bajando"); acum = 0; }, 900); var y = w.scrollY, k = y - y0; y0 = y; acum = k * acum > 0 ? acum + k : k; if (Math.abs(acum) > 24) html.classList.toggle("va-bajando", acum > 0 && y > 300); }, { passive: true });
@@ -64,10 +64,8 @@
   var mb = new Set(), im = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? mb.add(e.target) : mb.delete(e.target); }); html.classList.toggle("en-mandos", mb.size > 0); }, { rootMargin: "-55% 0px 0px 0px" }); d.querySelectorAll(".mesa-b,.ru-ctl").forEach(function (m) { im.observe(m); });
   var rojo = d.querySelector(".roja"); if (rojo) new IntersectionObserver(function (es) { html.classList.toggle("sobre-rojo", es[es.length - 1].isIntersecting); }, { rootMargin: "-86% 0px -4% 0px" }).observe(rojo);
 
-  /* ---------- «Un mapa de tu lugar»: lleva lo escrito al armador de láminas ---------- */
-  $("[data-mapa]").forEach(function (f) { var c = f.elements.q, es = c.placeholder, dice = function () { c.placeholder = html.dataset.lang === "en" ? c.dataset.phEn : es; }; dice(); d.addEventListener("estudio:lang", dice); f.addEventListener("submit", function (e) { e.preventDefault(); var q = f.elements.q.value.trim(); w.location.href = "mapas.html" + (html.dataset.lang === "en" ? "?lang=en&" : "?") + "q=" + encodeURIComponent(q) + "#arma"; }); });
-  /* «¿De qué está hecho tu barrio?»: lleva lo escrito a la página del barrio */
-  $("[data-barrio]").forEach(function (f) { f.addEventListener("submit", function (e) { e.preventDefault(); var q = f.elements.q.value.trim(), en = html.dataset.lang === "en"; w.location.href = "barrio.html" + (en ? "?lang=en" : "") + (q ? (en ? "&" : "?") + "q=" + encodeURIComponent(q) : ""); }); });
+  /* ---------- «Completa la pregunta»: su motor se pide cuando la sección está a una pantalla de distancia ---------- */
+  (function () { var c = d.querySelector("[data-completa]"); if (!c || !w.IntersectionObserver || !w.fetch || !w.ResizeObserver || !w.createImageBitmap) return; var o = new IntersectionObserver(function (es) { if (!es.some(function (e) { return e.isIntersecting; })) return; o.disconnect(); var s = d.createElement("script"); s.src = c.dataset.motor; d.body.appendChild(s); }, { rootMargin: "110% 0px" }); o.observe(c); })();
 })(document, window);
 /* el idioma en que se está leyendo pasa a las demás páginas del sitio, aunque se haya llegado con ?lang= y no con el botón */
 (function () {

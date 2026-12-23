@@ -105,8 +105,6 @@ html.js:not(.calm) .hero :is(.lead,.busca,.ctas,.promesa){animation:llega .7s .2
  .biombo.is-on .case-go{padding-top:14px;margin-top:0}
 }
 .biombo-n b{font-style:normal;font-weight:800}
-.cta-linea{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:clamp(36px,6vh,64px) 0 0}
-.cta-linea>span:first-child{font:600 clamp(22px,2vw,30px)/1.15 var(--display);letter-spacing:-.03em}
 
 /* ---------- proceso: la imagen ocupa toda la pantalla y el texto pasa por encima ---------- */
 .pin-steps h3::before{display:none}
@@ -140,7 +138,6 @@ html.js:not(.calm) .hero :is(.lead,.busca,.ctas,.promesa){animation:llega .7s .2
 }
 .sector-shot .media{border:0}
 .sector-txt .note{padding-left:0;border-left:0}
-.sector-cta{border-top-width:1px}
 
 /* ---------- encargos ---------- */
 .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,88px);margin-top:clamp(40px,7vh,80px)}
@@ -285,14 +282,12 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
  .case-n b{font-size:50px}
  .offer-grid li{padding:20px 0 24px;gap:8px}.offer-grid h3{font-size:27px}
  .offer-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
- .offer-cta .btn{width:100%}
  .ar-nm{font-size:25px}
  .edu-stats{gap:0}.edu-stats>div{flex-direction:column;gap:2px;padding:12px 0}
  .trip-stats{grid-template-columns:repeat(2,auto)}
  .contact .roja h2{font-size:clamp(48px,14.6vw,66px)}
  .roja .goo{width:36vw;top:-46px;right:-8px}
  .btn.wa-blanco{width:100%;padding:0 18px}
- .cta-linea .btn{width:100%}
  /* el plano predial, en dos columnas: ningún nombre queda cortado */
  .predio-m{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;border-width:1px}
  .predio-m button,.predio-m button.es-chico{position:static;width:auto!important;height:auto!important;min-height:66px;flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px;font-size:14px}
@@ -324,15 +319,6 @@ html.vt-salto::view-transition-new(root){animation:barre-entra .5s .1s var(--va)
 }
 @media(min-width:1101px){.hero{min-height:min(100svh,1020px);align-content:center}}
 /* entrada a una página propia (catastro.html), antes del archivo: una fila de tinta con su imagen */
-.aparte-w{padding-top:clamp(56px,9vh,110px)}
-.aparte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(22px,3vw,44px) 0;border-block:1px solid var(--ink);color:var(--ink);text-decoration:none}
-.aparte .ap-t{display:grid;gap:14px;justify-items:start}
-.aparte small{font:500 15px/1.2 var(--sans)}
-.aparte b{font:800 clamp(36px,4.6vw,78px)/.98 var(--display);letter-spacing:-.045em;text-wrap:balance}
-.aparte .ap-t>span{max-width:46ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
-.aparte i{font:600 16px/1 var(--display);padding-bottom:5px;border-bottom:2px solid var(--red)}
-.aparte img{display:block;width:100%;height:auto;aspect-ratio:1200/760;object-fit:cover}
-@media(max-width:760px){.aparte{grid-template-columns:minmax(0,1fr);gap:20px}.aparte img{order:-1}}
 /* zonas de toque: las ciudades del álbum medían 20 px de alto; el texto no se mueve, crece solo lo que se puede tocar */
 .personal span>button{position:relative}
 .personal span>button::after{content:"";position:absolute;inset:-7px -3px}
