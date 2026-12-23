@@ -25,6 +25,13 @@ html:not(.tresd) .oculto{position:static!important;width:auto!important;height:a
 .tresd #escena.agarra{cursor:grabbing}
 .tresd #escena.toca{cursor:zoom-in}
 #vitrina,#escena,.tresd #marco{user-select:none;-webkit-user-select:none}
+/* mientras carga: el título sobre amarillo, sin mandos */
+.espera{display:none}
+.tresd:not(.lista) :is(#escena,#marco,#linea){visibility:hidden}
+.tresd:not(.lista) #inicio{visibility:visible}
+.tresd:not(.lista) #inicio h1{position:static;width:auto;height:auto;clip-path:none;overflow:visible;color:var(--rojo);margin-bottom:1.2rem}
+.tresd:not(.lista) #inicio .botones{display:none}
+.tresd:not(.lista) #inicio .espera{display:block;font-size:1.1rem;font-weight:600;font-stretch:100%;margin-top:1rem}
 /* reloj y lugar: una etiqueta roja y otra blanca, pegadas */
 .tresd #marco{display:flex;position:fixed;top:max(1.5rem,env(safe-area-inset-top));right:max(1.9rem,env(safe-area-inset-right));z-index:3;pointer-events:none;align-items:stretch;font-family:"Jost Fama","Archivo Fama",sans-serif;font-style:italic;font-weight:800;line-height:1}
 #reloj{background:var(--rojo);color:#fff;font-size:clamp(1.9rem,2.7vw,3rem);padding:.16em .30em .20em;font-variant-numeric:tabular-nums;min-width:2.5em;text-align:center}
