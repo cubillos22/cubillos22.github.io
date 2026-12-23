@@ -1,7 +1,7 @@
 // Mis 5 minutos de fama: 300 segundos sobre un mapa de Colombia hecho en papel recortado.
 // Sin librerías. El texto vive en el HTML, el guion en guion.js y las maquetas en piezas.js; aquí se arma, se ilumina y se mueve la cámara.
 import { descomprime, programa, textura, Regalos } from "./regalos.js";
-import { montajes, Malla, pos, mulM, lim, mez, suave, sale, rebote } from "./piezas.js?v=13";
+import { montajes, Malla, pos, mulM, lim, mez, suave, sale, rebote } from "./piezas.js?v=14";
 import { GUION, FICHAS } from "./guion.js?v=9";
 import * as S from "./sombras.js?v=2";
 const D = document, RAIZ = D.documentElement, $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
@@ -42,7 +42,7 @@ async function arranca() {
       if (d.event === "onError") { falla = d.info || 1; aviso("YouTube no dejó sonar la canción"); } const i = d.info; if (!i || typeof i !== "object") return; if (typeof i.currentTime === "number") { base = i.currentTime; marca = ya(); }
       if (typeof i.playerState === "number" && i.playerState !== est) { const v = est; est = i.playerState; if (ya() - orden > 1500) { if (est === 2 && v === 1 && sonando) toca(false); else if (est === 1 && !sonando && !vit.ab) toca(true); } } });
     $("#tele").prepend(f); const api = { get t() { return est === 1 ? base + (ya() - marca) / 1000 : base; }, get suena() { return est === 1; }, get vivo() { return vivo; }, get est() { return est; }, get falla() { return falla; }, get quieta() { return ya() - orden > 2500; }, get mudo() { return mudo; }, set mudo(v) { mudo = v; di(v ? "mute" : "unMute"); }, va: s => { orden = ya(); base = lim(s, 0, DURA - .2); marca = ya(); di("seekTo", base, true); }, toca: () => { orden = ya(); di("playVideo"); }, para: () => { orden = ya(); di("pauseVideo"); }, sube: v => { const n = Math.round(lim(v) * 100); if (n === puesto || ya() - tv < 90) return; puesto = n; tv = ya(); di("setVolume", n); } }; return api; })();
-  const ponMusica = v => tele.va(cancion(v));
+  let callada = 0, rescate = 0; const ponMusica = v => tele.va(cancion(v));
   const ve = v => { obj = lim(v, 0, TOTAL); ultScroll = Math.round(obj * PXS); scrollTo(0, ultScroll); };
   function salta(v) { v = lim(v, 0, TOTAL); if (Math.abs(v - t) < 2) { ve(v); if (sonando) ponMusica(v); } else corte = { a: v, f: 0 }; }
   function toca(si) { if (si && t > TOTAL - 1) { t = obj = 0; ve(0); } sonando = si; RAIZ.classList.toggle("sonando", si); despierto(si); $("#play").setAttribute("aria-label", si ? "Pausar" : "Reproducir"); if (si) { ponMusica(obj); vol = 0; tele.sube(0); tele.toca(); clearTimeout(toca.r); toca.r = setTimeout(() => { if (sonando && !tele.suena && !tele.falla) aviso(tele.vivo ? "Dale play a la canción en su cuadrito" : "Sin internet no suena la canción"); }, 6000); } despierta(); }
@@ -218,6 +218,7 @@ async function arranca() {
     requestAnimationFrame(cuadro); if (D.hidden) { ant = 0; if (sonando) { toca(false); tele.para(); } return; } const dt = ant ? Math.min((ms - ant) / 1000, .1) : .016; ant = ms; if (!quieto() || vit.ab) reloj += dt; if (listo && FIJO === null) entra = quieto() ? 4 : Math.min(4, entra + dt); lienzos();
     { const o = sonando && !vit.ab ? (obj > EMPALME - .5 && obj < EMPALME + .6 ? .06 : BAJITO[CAP[Math.max(capAct, 0)].id] || .85) : 0; vol += lim(o - vol, -dt * 2.2, dt * 1.1); if (tele.suena) { tele.sube(vol); if (!sonando && vol <= .01 && tele.quieta) tele.para(); } }
     if (vit.ab) { vitrina(dt); copia(0); revela(1); mide(dt); return; }
+    if (sonando && tele.est === 2 && tele.quieta && !vit.ab) { if ((callada += dt) > .6) { if (rescate++ < 1) { ponMusica(obj); tele.toca(); } else { rescate = 0; toca(false); aviso("La canción se pausó. Dale play para seguir"); } callada = 0; } } else { callada = 0; if (tele.suena && tele.quieta) rescate = 0; }
     if (sonando && !corte) { obj = Math.min(obj + dt, TOTAL); if (tele.suena) { const df = tele.t - cancion(obj); if (Math.abs(df) > .9) { if (tele.quieta || Math.abs(df) > 60 && obj - EMPALME < .3) ponMusica(obj); } else obj += df * .03; } ultScroll = Math.round(obj * PXS); scrollTo(0, ultScroll); if (obj >= TOTAL) toca(false); }
     if (corte) { corte.f += dt / .2; if (corte.f >= 1) { t = corte.a; ve(t); if (sonando) ponMusica(t); corte = null; funde = 0; } } else funde = Math.min(1, funde + dt / .3); const dif = obj - t; t = Math.abs(dif) < .004 || quieto() ? obj : t + dif * (1 - Math.exp(-dt * (sonando ? 18 : 7))); if (FIJO !== null && !window.__fama.suelta) t = obj = FIJO;
     if (!orb.ag) { const k = Math.exp(-dt * 1.5); orb.az *= k; orb.el *= k; } alista(t);

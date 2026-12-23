@@ -119,7 +119,7 @@ export function montajes(E) {
   // Pereira: el auditorio de la universidad detrás y yo adelante
   S.pereira.carteles = [{ foto: "utp", w: 7.6, h: 5.07, M: alza(.9, () => V1() ? [0, 3.4, 9.4] : [7.4, 1.6, .5], 0, 0, -.05) }, recorta("yo_pereira", 6.9, alza(1.5, () => V1() ? [2.2, -3.4, 0] : [6.3, -2.6, 0]))];
   S.cucuta.carteles = [{ foto: "cucuta", w: 6.6, h: 5.63, M: alza(.7, () => V1() ? [0, 5, 9.8] : [7.2, 1.2, .4], 0, 0, -.06) }];
-  S.medellin.carteles = [historia(["medellin1", "medellin2"], 7.6, 5.7, .5, [-7.6, 4, 3, 1, .06], [2.4, 4, 9.6, 1.25], { cada: 2.9 }), recorta("yo_medellin", 7.4, alza(.9, () => V1() ? [5.4, -5.0, 0] : [9.6, -3.6, 0]))];
+  S.medellin.carteles = [historia(["medellin1", "medellin2"], 7.6, 5.7, .5, [-7.6, 4, 3, 1, .06], [2.4, 4, 8.7, 1.15], { cada: 2.9 }), recorta("yo_medellin", 7.4, alza(.9, () => V1() ? [5.4, -5.0, 0] : [9.6, -3.6, 0]))];
   // Pasto: primero Tulcán, al otro lado de la frontera, y a la derecha Las Lajas
   S.pasto.partes = [{ m: base(27, 9), M: q => pos(1.4, .4, (rebote((q + .5) / .8) - 1) * 6) }]; S.pasto.carteles = [historia("tulcan", 3.75, 4.71, 1.3, [-3, -1, .26, 1, -.05], [-3, -1, .26, 1]), recorta("arco", 7.4, alza(.25, -8.2, 1.2, .2, .06)), letrero("TULCÁN, ECUADOR", 4.6, q => q > 2.9 ? null : salta1(1.0, -8.2, -2.4, .3)(q)), recorta("cerro", 10.4, alza(1.5, 6.6, 3.6, .2)), recorta("iglesia", 11.6, alza(1.9, 2.6, 1.0, .1)), recorta("yo_lajas", 6.4, alza(2.7, 7.4, -1.8, .26)), letrero("LAS LAJAS, IPIALES", 4.6, salta1(3.3, 2.6, -3.2, .3))]; S.pasto.golpes = [.9, 2.5, 3.3];
   // ---------- Mamá, papá y yo: la silueta recorre la ruta de verdad ----------
