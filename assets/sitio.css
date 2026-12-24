@@ -642,8 +642,9 @@ html.frio main>:nth-child(n+3):not(.listo){content-visibility:auto;contain-intri
 .en-ex{font-size:14px;line-height:1.45;color:var(--muted)}
 .thesis-base{margin-top:24px;max-width:72ch;font-size:16px}
 .thesis-base b{font-weight:600}
-.peek{opacity:1;scale:1;width:260px;margin:-286px 0 0 24px;border:0;box-shadow:none;clip-path:circle(0% at 50% 50%);transition:clip-path .5s var(--out)}
+.peek{opacity:1;scale:1;width:clamp(260px,23vw,360px);margin:0;border:0;box-shadow:none;clip-path:circle(0% at 50% 50%);transition:clip-path .5s var(--out)}
 .peek.is-on{opacity:1;clip-path:circle(72% at 50% 50%)}
+.idx-g{transition:opacity .25s var(--out),grid-template-columns .4s var(--out),grid-template-rows .4s var(--out)}.idx.is-asoma .idx-g{opacity:.24}
 .case-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .case-filter button{min-height:44px;padding:8px 16px;border:1px solid var(--soft);border-radius:999px;background:none;color:var(--ink);font:500 14px var(--text);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .case-filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}

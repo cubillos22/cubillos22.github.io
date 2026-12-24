@@ -113,9 +113,26 @@
   const lp = { lx: 55, ly: 42 };
   const peek = d.querySelector(".peek"), peekImg = peek && peek.querySelector("img");
   const pp = { x: m.x, y: m.y };
-  if (peek && fine && !reduce) d.querySelectorAll("[data-peek]").forEach(row => {
-    row.addEventListener("pointerenter", () => { if (peekImg.getAttribute("src") !== row.dataset.peek) peekImg.src = row.dataset.peek; peek.classList.add("is-on"); });
-    row.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
+  // vista previa junto al cursor: la foto del tema y, si uno se queda, sus piezas. Con menos movimiento sale igual, quieta y sin pasar fotos
+  // En la lista de temas sale al lado, sin tapar los otros nombres, y las piezas de atrás se atenúan; en las entradas sale encima del cursor
+  let peekT = 0, peekN = 0, listas = {}, donde = null;
+  const sitio = () => {
+    const w = peek.offsetWidth, L = donde; let x = m.x + 24, y = m.y - w - 26;
+    if (L) { x = L.right + 16 + (m.x - L.left) * .1; y = m.y - w / 2; } else if (y < 12) y = m.y + 28;
+    return [Math.min(x, innerWidth - w - 12), clamp(y, 12, innerHeight - w - 12)];
+  };
+  const trae = s => listas[s] || (listas[s] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(s); i.onerror = () => { delete listas[s]; no(); }; i.src = s; }));
+  const oculta = () => { peekN++; clearTimeout(peekT); peek.classList.remove("is-on"); d.querySelectorAll(".is-asoma").forEach(x => x.classList.remove("is-asoma")); };
+  if (peek && fine) d.querySelectorAll("[data-peek]").forEach(row => {
+    const F = [row.dataset.peek].concat((row.dataset.peekMas || "").split(" ").filter(Boolean));
+    row.addEventListener("pointerenter", e => {
+      if (e.pointerType === "touch" || row.getAttribute("aria-selected") === "true") return;
+      const seguia = peek.classList.contains("is-on"), idx = row.closest(".idx"); oculta(); const yo = peekN; m.x = e.clientX; m.y = e.clientY; donde = idx && row.parentNode.getBoundingClientRect(); if (!seguia) [pp.x, pp.y] = sitio();
+      row.parentNode.querySelectorAll("[data-peek]").forEach(o => trae(o.dataset.peek).catch(() => {}));   // las demás de la lista quedan listas
+      const pasa = i => trae(F[i]).then(s => { if (yo !== peekN) return; peekImg.src = s; peek.classList.add("is-on"); if (idx) idx.classList.add("is-asoma"); if (F[1] && !reduce) peekT = setTimeout(pasa, 1000, (i + 1) % F.length); }, () => {});
+      pasa(0);
+    });
+    row.addEventListener("pointerleave", oculta); row.addEventListener("click", oculta);
   });
 
   d.addEventListener("estudio:lang", measure);
@@ -131,9 +148,9 @@
       lit.style.setProperty("--lx", lp.lx.toFixed(1) + "%"); lit.style.setProperty("--ly", lp.ly.toFixed(1) + "%");
     }
     if (peek && peek.classList.contains("is-on")) {
-      const kp = 1 - Math.exp(-Math.min(50, performance.now() - (pp.h || 0)) / 75); pp.h = performance.now(); pp.x = lerp(pp.x, m.x, kp); pp.y = lerp(pp.y, m.y, kp);
+      const kp = reduce ? 1 : 1 - Math.exp(-Math.min(50, performance.now() - (pp.h || 0)) / 75); pp.h = performance.now(); const [sx, sy] = sitio(); pp.x = lerp(pp.x, sx, kp); pp.y = lerp(pp.y, sy, kp);
       peek.style.transform = `translate3d(${pp.x}px,${pp.y}px,0)`;
-    } else if (peek) { pp.x = m.x; pp.y = m.y; }
+    }
     updateScroll();
     frameId = requestAnimationFrame(frame);
   }

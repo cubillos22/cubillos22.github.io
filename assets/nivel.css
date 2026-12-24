@@ -24,8 +24,9 @@
 .thesis-base b{font-weight:600}
 
 /* ---------- hover reveal: la imagen se abre en círculo y sigue al cursor ---------- */
-.peek{opacity:1;scale:1;width:260px;margin:-286px 0 0 24px;border:0;box-shadow:none;clip-path:circle(0% at 50% 50%);transition:clip-path .5s var(--out)}
+.peek{opacity:1;scale:1;width:clamp(260px,23vw,360px);margin:0;border:0;box-shadow:none;clip-path:circle(0% at 50% 50%);transition:clip-path .5s var(--out)}
 .peek.is-on{opacity:1;clip-path:circle(72% at 50% 50%)}
+.idx-g{transition:opacity .25s var(--out),grid-template-columns .4s var(--out),grid-template-rows .4s var(--out)}.idx.is-asoma .idx-g{opacity:.24}
 
 /* ---------- seis casos ---------- */
 .case-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
