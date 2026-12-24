@@ -73,7 +73,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:26px
  .esc{margin-inline:calc(var(--m)*-1)}.nav,.bar{margin-inline:var(--m)}.tx-a .b{flex:1 1 100%;justify-content:center}.cab{padding-block:10px}
  .gri{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.fil{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--m)*-1);padding:7px var(--m);scrollbar-width:none;max-width:100vw}.fil::-webkit-scrollbar{display:none}.fil button{flex:none}footer .lin{margin-left:0}
 }
-@media(max-width:560px){.barra nav a:last-child{display:none}h1{font-size:1.08rem}.quien{font-size:.9rem}.pasa b{display:none}.meta{margin-bottom:8px}.b{font-size:1.06rem;padding-inline:1em}.pl span{width:74px;height:74px}.pl svg{width:34px;height:34px}}
+@media(max-width:560px){.bar{row-gap:4px}.bar b{flex:1 1 100%;margin:0}.barra nav a:last-child{display:none}h1{font-size:1.08rem}.quien{font-size:.9rem}.pasa b{display:none}.meta{margin-bottom:8px}.b{font-size:1.06rem;padding-inline:1em}.pl span{width:74px;height:74px}.pl svg{width:34px;height:34px}}
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 .calma,.calma *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 @media(max-width:360px){.barra nav{display:none}.len{margin-left:auto}}
