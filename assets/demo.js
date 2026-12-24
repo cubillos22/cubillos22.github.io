@@ -31,7 +31,7 @@
   function poner() {
     var a = d.createElement("a"), s = d.createElement("span"), b = d.createElement("b");
     a.className = "demo-cta" + (donde ? " " + donde : ""); a.href = "../index.html" + (en ? "?lang=en" : "") + "#contacto";
-    s.textContent = en ? "Want this with your data?" : "¿La quieres con tus datos?";
+    s.textContent = en ? "Got a similar idea?" : "¿Tienes una idea parecida?";
     b.textContent = en ? "Let's talk" : "Hablemos";
     a.append(s, b); d.body.appendChild(a);
     // en una página larga se recoge a mitad de camino para no tapar controles; vuelve arriba y al final

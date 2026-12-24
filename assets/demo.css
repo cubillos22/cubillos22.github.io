@@ -21,6 +21,6 @@ html.marco :is(.arriba>.caja,.arriba>h1,header>.caja,.marca,#cab h1,.cab .caja,.
 html.marco,html.marco :is(body,canvas,#stage,#map,#plate,.foto){touch-action:pan-y!important}
 html.marco{overscroll-behavior:auto}html.marco body{overscroll-behavior:auto}
 /* energía: de la página larga solo queda la nube 3D */
-html.marco :is(main>section:not(#nube3d),#nube3d :is(.num,h2,.sub,.note),body>footer){display:none!important}
+html.marco :is(main>section:is(.hero,.blk):not(#nube3d),#nube3d :is(.num,h2,.sub,.note),body>footer){display:none!important}
 html.marco #nube3d{padding:0!important;margin:0!important;border:0!important}html.marco #nube3d .wrap{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
 html.marco #nube3d #v3{height:100vh!important;height:100dvh!important;margin:0!important;border:0!important}

@@ -72,3 +72,16 @@
   function pasaIdioma(e) { var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.origin !== location.origin || !/\.html$/.test(a.pathname)) return; try { localStorage.setItem("lang", document.documentElement.dataset.lang === "en" ? "en" : "es"); } catch (x) {} }
   document.addEventListener("pointerdown", pasaIdioma, true); document.addEventListener("click", pasaIdioma, true);
 })();
+/* «Lo último que publiqué»: las cuatro piezas que ya salieron, según la hora de Bogotá; cambia sola el día que sale una nueva */
+(function () {
+  var d = document, s = d.querySelector("[data-ultimas]"); if (!s || !window.fetch || !window.IntersectionObserver) return;
+  var o = new IntersectionObserver(function (es) {
+    if (!es.some(function (e) { return e.isIntersecting; })) return; o.disconnect();
+    fetch(s.dataset.ultimas).then(function (r) { return r.json(); }).then(function (l) {
+      var g = s.querySelector(".ult-g"), v = l.filter(function (p) { return Date.parse(p.d.length === 7 ? p.d + "-01T00:00:00-05:00" : p.d.length === 10 ? p.d + "T00:00:00-05:00" : p.d) <= Date.now(); }).slice(0, 4);
+      if (v.map(function (p) { return p.i; }).join() === [].map.call(g.children, function (a) { return a.dataset.i; }).join()) return;
+      var dos = function (n, t) { var e = d.createElement(n); ["es", "en"].forEach(function (k, i) { var x = d.createElement("span"); x.lang = k; x.textContent = t[i]; e.appendChild(x); }); return e; };
+      g.replaceChildren.apply(g, v.map(function (p) { var a = d.createElement("a"), m = d.createElement("span"), f = d.createElement("img"); a.className = "af"; a.href = "contenido.html#" + p.i; a.dataset.i = p.i; m.className = "af-m"; f.width = 440; f.height = 550; f.alt = ""; f.decoding = "async"; f.src = "assets/contenido/" + p.m; m.appendChild(f); a.append(m, dos("b", p.n), dos("small", p.f)); return a; }));
+    }).catch(function () {});
+  }, { rootMargin: "80% 0px" }); o.observe(s);
+})();
