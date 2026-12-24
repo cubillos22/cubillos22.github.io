@@ -1,0 +1,86 @@
+<!doctype html>
+<html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
+<script src="../assets/guardia.js?v=0bdac4d5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Dónde abrirías tu próxima sede? · Miguel Cubillos</title>
+<!-- compartir -->
+<meta name="description" content="Pon una, dos o tres sedes en Bogotá y mira qué tan cerca le quedan a 813.030 lotes.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Miguel Cubillos">
+<meta property="og:url" content="https://cubillos22.github.io/vivo/sedes.html">
+<meta property="og:title" content="¿Dónde abrirías tu próxima sede?">
+<meta property="og:description" content="Pon una, dos o tres sedes en Bogotá y mira qué tan cerca le quedan a 813.030 lotes.">
+<meta property="og:image" content="https://cubillos22.github.io/assets/og/sedes.jpg?v=263e38f5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/demo.css?v=28063ba8">
+<script src="../assets/demo.js?v=3c0dcb3b" data-cta="baja"></script>
+<!-- /compartir -->
+<link rel="canonical" href="https://cubillos22.github.io/vivo/sedes.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="lab.css?v=1">
+<link rel="preload" href="data/sedes.json?v=1" as="fetch" crossorigin="anonymous"><link rel="preload" href="data/sedes-lotes.webp?v=1" as="image">
+<style>
+main{display:grid;grid-template-columns:clamp(340px,29vw,440px) minmax(0,1fr);height:100%}
+.lado{display:flex;flex-direction:column;overflow:auto;padding:calc(var(--m)*.7) var(--m) calc(var(--m)*.6);scrollbar-width:thin;scrollbar-color:#555 transparent}
+.lado>*{flex:none}.cab{margin-bottom:22px}
+/* tres sedes, tres filas: se elige la localidad aquí o se toca el mapa */
+.sedes{display:grid}.cap{display:flex;justify-content:space-between;margin:0;padding-bottom:6px;border-bottom:1px solid #3a3a3a;font-size:.88rem;line-height:1.3;color:#c4c4c4}
+.f{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:56px;border-bottom:1px solid #3a3a3a}
+.f b{display:grid;place-items:center;width:32px;height:30px;font:800 1.05rem/1 var(--f);border:2px solid #6b6b6b;color:#c4c4c4}.f.ya b{background:var(--red);border-color:var(--red);color:#fff}
+[data-ve=mejor] .f.ya b{background:#fff;border-color:#fff;color:#000}[data-ve=una] .f.ya b{background:none;border-color:#b9b9b9;color:#fff}
+.f select{appearance:none;width:100%;min-height:48px;padding:0 26px 0 0;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 6px center;color:#fff;font:600 1.18rem/1.2 var(--f);text-overflow:ellipsis;cursor:pointer}
+.f select:disabled{padding-right:0;background-image:none;opacity:1;color:#fff;cursor:default}.f:not(.ya) select:disabled{color:#a8a8a8}.f select option{background:#1a1a1a;color:#fff}.f select:focus-visible{outline:3px solid #fff;outline-offset:-2px}
+.f em{font:800 1.12rem/1.2 var(--f);font-variant-numeric:tabular-nums;text-align:right}
+#mando .fila{margin:0 0 10px;min-height:44px}#mando .b{flex:1 1 auto;min-height:44px;font-size:1rem;padding:.35em .7em}#mando:empty{display:none}
+/* las tres maneras de abrir, con la misma escala */
+.con{margin:26px 0 2px;font:700 1.18rem/1.2 var(--f)}
+.comp{display:grid;gap:4px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 12px;min-height:50px;padding:6px 0 8px;text-align:left}
+.q span{font:600 1rem/1.2 "Archivo",Arial,sans-serif}.q em{font:900 1.4rem/1 var(--f);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.q i{grid-column:1/3;grid-row:2;z-index:1;height:6px;margin-top:6px;background:#8a8a8a;transform-origin:0 50%}.q[data-c=yo] i{background:var(--red)}.q[data-c=mejor] i{background:#fff}
+.q::after{content:"";grid-column:1/3;grid-row:2;height:6px;margin-top:6px;box-shadow:inset 0 -1px #3a3a3a;pointer-events:none}
+.q:disabled{cursor:default;color:#a8a8a8}.q:not(:disabled):hover{background:#1f1f1f}.q[aria-pressed=true] span::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.5em;background:currentColor}.q[data-c=yo][aria-pressed=true] span::before{background:var(--red)}
+.lado>.lim{margin-top:auto;padding-top:18px}
+#mapa{position:relative;min-width:0;overflow:hidden;background:#060606;touch-action:pan-y}#mapa.pone{cursor:crosshair}
+#m{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#p{position:absolute;inset:0;pointer-events:none}
+.v{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;display:grid;place-items:center;pointer-events:auto;touch-action:none;cursor:grab}.v.lleva{cursor:grabbing;z-index:2}
+.v b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#000;font:800 1.02rem/1 var(--f);box-shadow:0 0 0 5px #060606;transition:transform .18s}.v.lleva b{transform:scale(1.18)}
+[data-ve=mejor] .v b{background:#060606;color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 7px #060606}[data-ve=una] .v b{background:#060606;color:#fff;box-shadow:0 0 0 3px #b9b9b9,0 0 0 7px #060606}
+[data-ve=mejor] .v,[data-ve=una] .v,.v.casi{pointer-events:none}.v.casi b{background:none;color:#fff;box-shadow:inset 0 0 0 3px #fff,0 0 0 3px rgba(6,6,6,.6)}
+.v:focus-visible{outline:0}.v:focus-visible b{outline:3px solid var(--red);outline-offset:6px}
+.v u{position:absolute;top:50%;left:48px;transform:translateY(-54%);font:700 1.06rem/1.15 var(--f);white-space:nowrap;text-decoration:none;text-shadow:0 0 5px #000,0 0 3px #000,0 1px 2px #000,0 0 9px #000,0 0 9px #000}.v.iz u{left:auto;right:48px}
+.dice{position:absolute;z-index:3;left:0;top:0;width:min(44%,450px);padding:calc(var(--m)*.6) 0 0 var(--m);pointer-events:none}
+.dice .num{font-size:clamp(3.4rem,7.4vw,7.4rem);margin:.04em 0 .2em -.04em;white-space:nowrap;text-shadow:0 0 22px #060606}.dice .txt{font-size:clamp(1rem,1.25vw,1.3rem);font-weight:500;max-width:20em;text-shadow:0 0 8px #000,0 0 4px #000}.dice .b{pointer-events:auto;min-height:44px;font-size:1.02rem}.dice .fila{margin-top:14px}.dice .b.s{background:rgba(6,6,6,.72)}.dice .b.s:hover{background:#fff}
+/* una, dos o tres: los puntos se mudan */
+.cu{display:flex;gap:0;pointer-events:auto}.cu .b{min-width:48px;padding-inline:0;justify-content:center;font-style:normal;margin-left:-2px}.cu .b[aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
+#cred{position:absolute;left:0;bottom:0;margin:0;padding:8px;font-size:.75rem;color:#c4c4c4;z-index:3;pointer-events:none}
+@media(max-height:760px) and (min-width:821px){.cab{margin-bottom:12px}.cab h1{font-size:1.45rem}.f{min-height:50px}.con{margin-top:16px}.q{min-height:44px;padding:4px 0 6px}}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(270px,58%) minmax(0,1fr)}#mapa{grid-row:1}.lado{grid-row:2;padding:10px var(--m) 14px}
+ .cab{display:flex;gap:12px;align-items:center;margin-bottom:8px}.cab h1{margin:0;font-size:1.15rem;line-height:1.1}
+ .f{min-height:50px;gap:12px}.f select{font-size:1.06rem;padding-right:20px;background-position:right 4px center}.f select:disabled{padding-right:0}.f em{font-size:1.05rem}.con{margin-top:16px}
+ .dice{width:47%;padding-top:10px}.dice .num{font-size:clamp(2.5rem,11.5vw,5rem)}.dice .txt{font-size:.93rem;line-height:1.34}
+ .v u{display:none}.v.lleva u,.v.casi u{display:block}.v b{width:28px;height:28px;box-shadow:0 0 0 4px #060606}
+ .cu{flex:1 1 auto}.demo-cta.baja{top:auto!important;bottom:max(14px,env(safe-area-inset-bottom))!important}html:not(.marco) .lado{padding-bottom:72px}
+}
+@media(max-width:359px){.dice{width:46%}.dice .num{font-size:2.2rem}.dice .txt{font-size:.82rem;line-height:1.3}#mando .b{padding:.35em .5em}.f select{font-size:1.05rem}}
+</style>
+</head><body>
+<main>
+ <section class="lado">
+  <div class="cab"><a class="caja" href="../index.html#laboratorio" target="_top">Cubillos</a><h1 id="h"></h1></div>
+  <div id="mando"></div>
+  <div class="sedes" id="l" role="group"></div>
+  <p class="con" id="con"></p>
+  <div class="comp" id="c" role="group"></div>
+  <p class="lim" id="lim"></p>
+ </section>
+ <div id="mapa"><canvas id="m" aria-hidden="true"></canvas><div id="p"></div><div class="dice"><b class="num" id="k"></b><p class="txt" id="t" role="status"></p><div class="fila" id="fila"></div></div><p id="cred">Catastro Bogotá · IDECA</p></div>
+</main>
+<script type="module" src="sedes.js?v=1"></script>
+</body></html>

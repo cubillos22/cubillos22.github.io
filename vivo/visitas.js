@@ -47,10 +47,10 @@ function dibuja(anima, solo) {                                    // anima: true
   const o = PL[ve].o; capas.otra.replaceChildren(); capas.pre.replaceChildren(); if (!solo) capas.va.replaceChildren(); g.dataset.ve = ve;
   if (ve !== "yo" && fin()) ruta(yo).forEach(q => lineas(capas.otra, trazo(q)));
   if (solo) lineas(capas.va, trazo(ruta(o).at(-1)), true, 520);
-  else if (anima && o.length > 1) { const T = largo(o); let s = 0; ruta(o).forEach((q, i) => { const m = D.m[o[i]][o[i + 1]], d = trazo(q), a = svg("path", { d, class: "bo", pathLength: 1 }), b = svg("path", { d, class: "li", pathLength: 1 }); capas.va.append(a, b); if (!calma) for (const p of [a, b]) p.animate([{ strokeDasharray: "0 1", opacity: 0 }, { strokeDasharray: "0 1", opacity: 1, offset: .001 }, { strokeDasharray: "1 1", opacity: 1 }], { delay: s / T * DUR, duration: Math.max(30, m / T * DUR), fill: "backwards" }); s += m; }); }
+  else if (anima && o.length > 1) { const T = largo(o), DU = dura(o); let s = 0; ruta(o).forEach((q, i) => { const m = D.m[o[i]][o[i + 1]], d = trazo(q), a = svg("path", { d, class: "bo", pathLength: 1 }), b = svg("path", { d, class: "li", pathLength: 1 }); capas.va.append(a, b); if (!calma) for (const p of [a, b]) p.animate([{ strokeDasharray: "0 1", opacity: 0 }, { strokeDasharray: "0 1", opacity: 1, offset: .001 }, { strokeDasharray: "1 1", opacity: 1 }], { delay: s / T * DU, duration: Math.max(30, m / T * DU), fill: "backwards" }); s += m; }); }
   else ruta(o).forEach(q => lineas(capas.va, trazo(q)));
 }
-const DUR = 2600;
+const DUR = 2600, dura = o => Math.min(DUR, 520 * (o.length - 1));   // la ruta completa se recorre en 2,6 s; el primer tramo, en medio segundo
 function previa(i) {                                              // al pasar por encima: por dónde iría y cuánto suma
   if (i === mira) return; mira = i; capas.pre.replaceChildren(); botones.forEach((b, k) => b.classList.toggle("so", k === i)); $("mas").hidden = true;
   if (i < 0 || (ve !== "yo" && ve !== "lista") || (ve === "lista" && yo.length > 1) || yo.includes(i)) return; const u = yo.at(-1);
@@ -102,9 +102,9 @@ function compara() {
 }
 function todo(anima, ultimo = null) {
   const o = PL[ve].o; mira = -1; $("mas").hidden = true; document.body.classList.toggle("fin", fin() || ve !== "yo" && vistos.size > 1); document.body.dataset.ve = ve; dibuja(anima, ultimo != null);
-  const larga = anima && ultimo == null, m = largo(o); if (larga) cuenta.v = 0; cuenta(m, larga ? DUR : ultimo != null ? 520 : 0); let s = 0;
+  const larga = anima && ultimo == null, m = largo(o); if (larga) cuenta.v = 0; cuenta(m, larga ? dura(o) : ultimo != null ? 520 : 0); let s = 0;
   botones.forEach((b, i) => { const j = o.indexOf(i); b.firstChild.textContent = j >= 0 ? j + 1 : ""; b.className = "v" + (j >= 0 ? " ya" : "") + (j === o.length - 1 && ve === "yo" && !fin() ? " aqui" : ""); b.setAttribute("aria-label", D.n[i] + (j >= 0 ? t(`, visita ${j + 1}`, `, stop ${j + 1}`) : t(", sin visitar", ", not visited"))); });
-  if (larga && !calma) o.forEach((i, j) => { if (j) s += D.m[o[j - 1]][i]; botones[i].firstChild.animate([{ transform: "scale(.4)", opacity: .3 }, { transform: "scale(1.25)", opacity: 1, offset: .6 }, { transform: "none", opacity: 1 }], { delay: s / m * DUR, duration: 260, fill: "backwards" }); });
+  if (larga && !calma) o.forEach((i, j) => { if (j) s += D.m[o[j - 1]][i]; botones[i].firstChild.animate([{ transform: "scale(.4)", opacity: .3 }, { transform: "scale(1.25)", opacity: 1, offset: .6 }, { transform: "none", opacity: 1 }], { delay: s / m * dura(o), duration: 260, fill: "backwards" }); });
   dice(); lista(); compara();
 }
 
