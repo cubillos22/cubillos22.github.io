@@ -1,0 +1,90 @@
+<!doctype html>
+<html data-guardia="estricta" lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/three@0.160.0/ https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/; font-src 'self'; img-src 'self' data: blob: https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/ https://server.arcgisonline.com https://tiles-eu1.arcgis.com https://basemap.nationalmap.gov https://tile.openstreetmap.org; media-src 'self'; connect-src 'self' https://services.arcgis.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="../assets/guardia.css?v=26b8b816">
+<script src="../assets/guardia.js?v=0bdac4d5"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Dónde cae tu lote? · Miguel Cubillos</title>
+<!-- compartir -->
+<meta name="description" content="Escribe las coordenadas de tu plano y mira a dónde van a dar según el origen con que se lean.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Miguel Cubillos">
+<meta property="og:url" content="https://cubillos22.github.io/vivo/origenes.html">
+<meta property="og:title" content="¿Dónde cae tu lote?">
+<meta property="og:description" content="Escribe las coordenadas de tu plano y mira a dónde van a dar según el origen con que se lean.">
+<meta property="og:image" content="https://cubillos22.github.io/assets/og/origenes.jpg?v=db9e8603"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/demo.css?v=28063ba8">
+<script src="../assets/demo.js?v=3c0dcb3b"></script>
+<!-- /compartir -->
+<link rel="canonical" href="https://cubillos22.github.io/vivo/origenes.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fuentes/fuentes.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="lab.css?v=1">
+<style>
+main{display:grid;grid-template-columns:clamp(360px,33vw,500px) minmax(0,1fr);height:100%}
+.lado{display:flex;flex-direction:column;overflow:auto;padding:calc(var(--m)*.7) var(--m) calc(var(--m)*.6);scrollbar-width:thin;scrollbar-color:#555 transparent}
+.lado>*{flex:none}.cab{margin-bottom:22px}
+/* los dos números son lo más grande: son lo único que no cambia */
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.nums label{display:block;min-width:0}.nums span{display:block;font-size:.86rem;color:#c4c4c4}
+.nums input{width:100%;min-width:0;height:54px;padding:0;background:none;border:0;border-bottom:3px solid #fff;border-radius:0;color:#fff;font:900 clamp(1.45rem,2.15vw,2rem)/1 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums input:focus{outline:0;border-color:var(--red)}
+.aviso{margin:12px 0 0;min-height:2.8em;font-size:.95rem;line-height:1.4}
+.aviso button,.lin{padding:0;min-height:44px;font:700 .95rem/1.2 "Archivo",Arial,sans-serif;color:#fff;border-bottom:2px solid var(--red);min-height:0}
+.lin{display:inline-block;text-decoration:none;padding:9px 0 5px}.aviso button{padding:7px 0 4px}.leaflet-control-attribution a{display:inline-block;padding:5px 2px}.aviso button:hover,.lin:hover{background:var(--red)}
+.lista{display:grid;margin:10px 0 0;border-top:1px solid #3a3a3a}
+.o{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;min-height:50px;padding:5px 10px 5px 14px;border-bottom:1px solid #3a3a3a;text-align:left;position:relative;transition:background .16s}
+.o b{font:800 1.1rem/1.15 var(--f);letter-spacing:-.01em}.o span{grid-row:2;font-size:.86rem;line-height:1.25;color:#c4c4c4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o em{grid-row:1/3;grid-column:2;font:900 1.3rem/1 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.o i{font:600 .82rem/1 "Archivo",Arial,sans-serif;letter-spacing:0;color:#c4c4c4;margin-left:.55em}.o[aria-pressed=true] i{color:#3d3d3d}
+.o:hover{background:#1f1f1f}.o[aria-pressed=true]{background:#fff;color:#000}.o[aria-pressed=true] span{color:#3d3d3d}.o[aria-pressed=true] em{color:#c81a12}
+.o.aqui em{font-style:normal;font-size:.95rem;font-weight:800;letter-spacing:0;color:#fff;background:var(--red);padding:.34em .6em .38em}.o.aqui[aria-pressed=true] em{color:#fff}
+.hoy{margin-top:18px}.hoy h2{margin:0;font:800 1.1rem/1.2 var(--f)}
+.hoy dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:8px 0 6px}.hoy dt{font-size:.86rem;color:#c4c4c4}.hoy dd{margin:0;font:800 1.25rem/1.25 var(--f);letter-spacing:-.02em;font-variant-numeric:tabular-nums;grid-row:2}
+.hoy p{margin:0 0 10px;font-size:.92rem;color:#dedede}.hoy .lk{display:flex;flex-wrap:wrap;gap:4px 20px;margin:-4px 0 0}
+.lado>.lim{margin-top:auto;padding-top:16px}
+#mapa{position:relative;min-width:0;background:#111}
+#map{position:absolute;inset:0;background:#0d1117;cursor:crosshair}
+.leaflet-tile-pane .base{filter:saturate(.3) brightness(.6);transition:filter .5s}.cerca .leaflet-tile-pane .base{filter:none}
+.leaflet-container{font:inherit}.leaflet-control-attribution{font-size:11px!important;background:rgba(0,0,0,.72)!important;color:#ddd!important}.leaflet-control-attribution a{color:#fff!important}
+.leaflet-bar a{width:40px!important;height:40px!important;line-height:40px!important;border-radius:0!important;background:#0b0b0b!important;color:#fff!important;border-color:#444!important}.leaflet-bar{border:0!important;border-radius:0!important}
+.leaflet-bar a.leaflet-disabled{color:#777!important}
+.dice{position:absolute;z-index:500;left:0;top:0;right:0;padding:calc(var(--m)*.6) var(--m) 60px;pointer-events:none;background:linear-gradient(rgba(5,5,5,.94),rgba(5,5,5,.78) 55%,transparent)}
+.dice .num{font-size:clamp(3.4rem,8.4vw,8.6rem);margin:.04em 0 .08em -.04em}.dice .num.pal{margin-bottom:.24em}
+.dice .txt{font-size:clamp(1rem,1.3vw,1.35rem);max-width:30em;font-weight:500}.dice .fila{margin-top:14px}.dice .b{pointer-events:auto;min-height:44px;font-size:1.02rem}
+.p{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;background:#0b0b0b;border:3px solid #fff;transition:background .2s,transform .2s}
+.p.es{background:var(--red);transform:scale(1.35)}.p.ve{background:#fff}.p.es.ve{background:var(--red)}
+.p u{pointer-events:none;position:absolute;left:50%;top:20px;transform:translateX(-50%);font:800 .95rem/1.1 var(--f);white-space:nowrap;text-decoration:none;color:#fff;text-shadow:0 0 6px #000,0 0 3px #000,0 1px 2px #000;opacity:0;transition:opacity .2s}
+.p.es u,.p.ve u,.p.so u,.leaflet-marker-icon:hover .p u{opacity:1}.p.so{transform:scale(1.35)}
+/* de cerca, un marco vacío: lo que importa es lo que hay adentro */
+.cerca .p,.cerca .p.es,.cerca .p.ve{width:58px;height:58px;margin:-29px 0 0 -29px;background:none;transform:none;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000}.cerca .p::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--red);box-shadow:0 0 0 2px #fff}.cerca .p u{top:62px}.leaflet-overlay-pane{transition:opacity .4s}.cerca .leaflet-overlay-pane{opacity:0}
+.leaflet-marker-icon:focus-visible{outline:0}.leaflet-marker-icon:focus-visible .p{outline:3px solid var(--red);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.o,.p,.p u,.leaflet-tile-pane .base{transition:none}}
+@media(max-height:760px) and (min-width:821px){.o{min-height:44px;padding-block:3px}.cab{margin-bottom:14px}.nums input{height:48px}.hoy{margin-top:12px}}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(230px,44%) minmax(0,1fr)}#mapa{grid-row:1}.lado{grid-row:2;padding:12px var(--m) 14px}
+ .cab{display:flex;gap:12px;align-items:center;margin-bottom:10px}.cab h1{margin:0;font-size:1.2rem}.nums input{height:44px;font-size:clamp(1.25rem,6.2vw,2rem)}
+ .aviso{margin-top:9px;min-height:0;font-size:.92rem}.lista{grid-template-columns:1fr 1fr;gap:0 10px}.o{min-height:54px;padding:6px;column-gap:4px;align-content:center;row-gap:3px}.o i{display:none}.o b{font-size:1rem;white-space:nowrap}.o span{grid-column:1/3;font-size:.82rem}.o em{grid-row:1;font-size:1rem}.o.aqui em{font-size:.82rem;padding:.2em .45em .26em}
+ .dice{padding:10px var(--m) 34px}.dice .num{font-size:clamp(2.7rem,13vw,5rem)}.dice .txt{font-size:.95rem}.dice .fila{margin-top:8px;gap:6px}.dice .b{font-size:.95rem;padding:.35em .8em}
+ .leaflet-control-zoom{display:none}.cerca .p,.cerca .p.es,.cerca .p.ve{width:46px;height:46px;margin:-23px 0 0 -23px}.cerca .p u{top:50px}
+}
+@media(max-width:359px){.lista{grid-template-columns:1fr}.dice .num{font-size:2.3rem}}
+</style>
+</head><body>
+<main>
+ <section class="lado">
+  <div class="cab"><a class="caja" href="../index.html#laboratorio" target="_top">Cubillos</a><h1 id="h"></h1></div>
+  <form class="nums" id="f" autocomplete="off" novalidate><label><span id="le"></span><input id="e" type="text" inputmode="decimal" spellcheck="false" autocomplete="off"></label><label><span id="ln"></span><input id="n" type="text" inputmode="decimal" spellcheck="false" autocomplete="off"></label></form>
+  <p class="aviso" id="av" role="status"></p>
+  <div class="lista" id="l" role="group"></div>
+  <div class="hoy" id="hoy"></div>
+  <p class="lim" id="lim"></p>
+ </section>
+ <div id="mapa"><div id="map"></div><div class="dice"><b class="num" id="k"></b><p class="txt" id="t" role="status"></p><div class="fila" id="fila"></div></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script type="module" src="origenes.js?v=1"></script>
+</body></html>
