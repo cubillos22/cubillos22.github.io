@@ -3,7 +3,7 @@
 const $ = i => document.getElementById(i), PQ = new URLSearchParams(location.search), EN = PQ.get("lang") === "en", t = (a, b) => EN ? b : a;
 const num = (v, d = 0) => v.toLocaleString(EN ? "en-US" : "es-CO", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }), mas = v => { const r = Math.round(v); return (r > 0 ? "+" : r < 0 ? "−" : "") + num(Math.abs(r)); };
 const lee = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, calma = lee("motion") === "0" || (lee("motion") !== "1" && matchMedia("(prefers-reduced-motion:reduce)").matches);
-if (EN) { document.documentElement.lang = "en"; document.title = "What happens if more homes get internet? · Miguel Cubillos"; }
+if (EN) { document.documentElement.lang = "en"; document.title = "What happens if more students get internet at home? · Miguel Cubillos"; }
 const el = (n, c, x) => { const e = document.createElement(n); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, boton = (x, fn, c) => { const b = el("button", c, x); b.type = "button"; b.onclick = fn; return b; };
 const D = await fetch("data/internet.json?v=1").then(r => r.json()), N = D.m.length, KM = D.g / 1000, A0 = D.a, B0 = D.b;
 const M = D.m.map(([n, d, p, cx, cy, x, y, b, s]) => ({ n, d: D.dp[d], p, c: [cx * 100 / D.g, cy * 100 / D.g], hay: x !== undefined, x, y, b, s })), CON = M.map((m, i) => i).filter(i => M[i].hay);
@@ -21,7 +21,7 @@ function recta(i) {
 let u = 20, modo = "cada", sel = -1, sobre = -1, W = 0, H = 0, tocado = false;
 const foco = () => sobre >= 0 ? sobre : sel, sube = i => { const m = M[i]; return !m.hay ? 0 : modo === "una" ? B0 * u : m.s ? m.b * u : 0; };
 const CL = CON.filter(i => M[i].s), bs = CL.map(i => M[i].b), BMIN = Math.min(...bs), BMAX = Math.max(...bs), TOPE = 22, FA = 58;   // FA = cuánto se levanta cada punto, en unidades del mapa
-$("h").textContent = t("¿Qué pasa si sube el internet en casa?", "What happens if more homes get internet?");
+$("h").textContent = t("¿Qué pasa si sube el internet en casa?", "What happens if more students get internet at home?");
 
 /* ---------- las piezas del mapa ---------- */
 const PA = []; {                                                  // cada parte: municipio y sus puntos, en contra de las manecillas
@@ -127,6 +127,7 @@ function ejes(c) {
 function metaRecta() { const f = foco(); if (modo === "una") return { a: A0, b: B0, x0: 3, x1: 100, xi: f >= 0 && M[f].hay ? M[f].x : 40 }; if (f < 0 || !M[f].hay) return null; const r = recta(f); return { a: r.a, b: M[f].b, x0: r.x0, x1: Math.max(r.x1, Math.min(100, M[f].x + u)), xi: M[f].x }; }
 function grafica(dt) {
   lm = metaRecta(); let q = 0; if (!lm) ln = null; else if (!ln || calma) ln = { ...lm }; else { const a = 1 - Math.exp(-dt / 80); for (const k in lm) { const d = lm[k] - ln[k]; ln[k] += d * a; if (Math.abs(d) > (k === "b" ? .002 : .05)) q = 1; else ln[k] = lm[k]; } }
+  if (!fondo.width || !fondo.height) return q;                     // aún sin tamaño: al tenerlo, mide() la vuelve a pintar
   const f = foco(), c = cg, w = f >= 0 && modo === "cada" && M[f].hay ? recta(f).w : null, claro = modo === "una" || (f >= 0 && M[f].s); c.clearRect(0, 0, GW, GH); ejes(c); c.globalAlpha = w ? .62 : 1; c.drawImage(fondo, 0, 0, GW, GH); c.globalAlpha = 1; c.lineCap = "round";
   if (modo === "cada") { if (!ln) { c.lineWidth = 1; for (const i of CON) { const r = recta(i), s = M[i].s, a = Math.max(r.x0, M[i].x - 12), b = Math.min(r.x1, M[i].x + 12); c.strokeStyle = s ? "rgba(255,60,48,.2)" : "rgba(190,190,190,.09)"; c.beginPath(); c.moveTo(gx(a), gy(r.a + M[i].b * a)); c.lineTo(gx(b), gy(r.a + M[i].b * b)); c.stroke(); } } c.setLineDash([2, 6]); c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); c.moveTo(gx(3), gy(A0 + B0 * 3)); c.lineTo(gx(100), gy(A0 + B0 * 100)); c.stroke(); c.setLineDash([]); }
   if (w) for (const [j, v] of w) if (j !== f) { c.beginPath(); c.arc(gx(M[j].x), gy(M[j].y), 2.2 + 3.2 * v, 0, 7); c.fillStyle = claro ? `rgba(255,60,48,${.45 + .55 * v})` : `rgba(214,214,214,${.35 + .5 * v})`; c.fill(); }
