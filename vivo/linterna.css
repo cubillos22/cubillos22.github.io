@@ -19,7 +19,7 @@ header{position:fixed;left:var(--m);top:calc(var(--m)*.8);pointer-events:none}
 #pista.ver{opacity:1}
 #contador{position:fixed;right:var(--m);bottom:calc(var(--m)*.8 + 4.9rem);margin:0;text-align:right;pointer-events:none;transition:color .35s,opacity .4s}
 #contador b{display:block;font:900 clamp(2.8rem,7.4vw,7rem)/.86 "Jost",Arial,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-#contador span{display:block;margin-top:.5em;opacity:.85}
+#contador span{display:block;margin-top:.5em;text-shadow:0 0 4px #000,0 0 4px #000,0 0 9px #000}
 #contador.listo b{color:var(--red)}
 body.claro #contador span{font:italic 700 clamp(1.1rem,1.7vw,1.7rem)/1.15 "Jost",Arial,sans-serif;opacity:1;max-width:16em;margin-left:auto;text-shadow:0 0 5px #fff,0 0 5px #fff,0 0 10px #fff,0 0 16px #fff}
 #destinos{position:fixed;left:var(--m);bottom:calc(var(--m)*.8 + 5.2rem);display:flex;flex-wrap:wrap;gap:8px}

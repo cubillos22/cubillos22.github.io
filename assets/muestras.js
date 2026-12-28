@@ -35,7 +35,7 @@
       });
       function dice(x, dif) {
         var n = (en() ? x.en : x.es).toLowerCase(), m = num(x[e.m].m) + " m"; if (e.m === "pie") return o.di(m, en() ? "on foot to " + (/\d/.test(n) ? "" : "the ") + n : "a pie hasta " + (/^sala/.test(n) ? "la " : "el ") + n);
-        o.di(m, dif > 1 ? T("en silla de ruedas: " + dif + " metros más, por el ascensor", "in a wheelchair: " + dif + " metres more, using the lift") : T("en silla de ruedas, por la rampa de los carros: 18 % de pendiente", "in a wheelchair, down the car ramp: 18% slope"));
+        o.di(m, dif > 1 ? T("en silla de ruedas: " + dif + " metros más, por rampas más empinadas que la norma", "in a wheelchair: " + dif + " metres more, on ramps steeper than the standard allows") : T("en silla de ruedas, por la rampa de los carros: 18 % de pendiente", "in a wheelchair, down the car ramp: 18% slope"));
       }
       function pinta() {
         var x = R.dest[e.d], q = x[e.m].p, fin = q[q.length - 1][1]; base.textContent = "";

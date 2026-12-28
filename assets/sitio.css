@@ -1,4 +1,4 @@
-/* Lo arma tools/build_site.py con box.css, nivel.css, visitas.css, zoom.css, mesa.css, biombo.css, trayectoria.css, llega.css, ayuda.css, ritmo.css, oficio.css, muestras.css, piezas.css, indice.css, rutas.css, completa.css, ultimas.css: no editar aquí. */
+/* Lo arma tools/build_site.py con box.css, nivel.css, visitas.css, zoom.css, mesa.css, biombo.css, trayectoria.css, llega.css, ayuda.css, ritmo.css, oficio.css, muestras.css, piezas.css, indice.css, rutas.css, completa.css, ultimas.css, capitulos.css: no editar aquí. */
 :root{
 --red:#E2231A;
 --display:"Jost","Futura","Century Gothic",Arial,sans-serif;
@@ -626,7 +626,7 @@ html.live-open .wa-float{display:none}
 @media(hover:hover){.btn.wa:hover{background:#1ebe5a;border-color:#1ebe5a;color:#fff}}
 @media(max-width:640px){.wa-float{right:12px;bottom:12px;width:50px;height:50px}.wa-float svg{width:26px;height:26px}.float-cta{right:70px!important}}
 @media print{.wa-float{display:none}}
-html.frio main>:nth-child(n+3):not(.listo){content-visibility:auto;contain-intrinsic-size:1px 1400px}
+html.frio main>:nth-child(n+3):not(.listo,.cap){content-visibility:auto;contain-intrinsic-size:1px 1400px}
 .hero-proof{grid-column:1/-1;align-self:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:4px 0 0;padding:20px 0 0;border-top:1px solid var(--soft)}
 .hero-proof li{display:grid;gap:6px;align-content:start;min-width:0}
 .hero-proof b{font:600 clamp(22px,2.2vw,30px)/1.1 var(--display);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
@@ -1567,7 +1567,6 @@ html.js .pin-steps li,html.js .pin-steps li.is-on,.pin-steps li:last-child{min-h
 .trip-stats b{font-size:clamp(26px,2.6vw,40px)}
 .personal .globe-col{max-width:600px}
 .contact{margin:0;padding:0;border:0}
-.personal.negra+.contact{margin-top:0}
 .roja{position:relative;--bg:#E2231A;--ink:#fff;--muted:#fff;--line:#fff;--soft:rgba(255,255,255,.42);background:#E2231A;color:#fff;padding:clamp(84px,13vh,150px) 0 clamp(64px,10vh,110px)}
 .roja>.wrap{position:relative}
 .roja>.wrap>:not(.goo){position:relative;z-index:1}
@@ -2152,6 +2151,7 @@ html.calm .ru-t path{transition:none}
 .cq-la,.cq-lc{padding:4px 0;color:#fff;font:700 16px/1 var(--display)}.cq-l .sobre{padding:4px 9px;margin-left:8px;background:#0b0b0b}
 .cq-as::before{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;box-sizing:border-box;border:3px solid #0b0b0b;background:#fff}
 .cq-tip{position:absolute;left:0;top:0;margin:0;padding:7px 11px 8px;background:#fff;color:#0b0b0b;font:600 15px/1.1 var(--display);pointer-events:none;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+.cq-r:has(.cq-x:empty){min-height:calc(500px + 5.6vw)}   
 .cq-r{display:grid;align-items:start;min-width:0;padding:clamp(24px,2.8vw,46px);border-left:1px solid #2c2c2c}
 .cq-x{display:grid;gap:clamp(18px,2.6vh,28px);min-width:0;transition:opacity .2s}.pide .cq-x{opacity:.45}
 .cq-g{display:grid;gap:10px;margin:0}.cq-g b{font:800 clamp(60px,6.4vw,112px)/.86 var(--display);letter-spacing:-.055em;font-variant-numeric:tabular-nums}.cq-g.largo b{font-size:clamp(40px,4.3vw,76px);line-height:.95;letter-spacing:-.05em}
@@ -2173,7 +2173,7 @@ html.calm .ru-t path{transition:none}
 @media(hover:hover){.cq-g2 button:hover{background:#E2231A;border-color:#E2231A}.cq-a a:hover,.cq-a button:hover{text-decoration-color:#fff}.cq-y button:hover{background:#ff8d82}.cq-y [aria-pressed=true]:hover{background:#fff}}
 .cq-p button:focus-visible,.cq-p a:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:none}
 .cq-no{display:none}html:not(.js) :is(.cq-t,.cq-fs,.cq-p){display:none}html:not(.js) .cq-no{display:grid;gap:14px;margin:28px 0 0;padding:0;list-style:none;font:700 24px/1.2 var(--display);text-decoration:underline}
-@media(max-width:1000px){.cq-p{grid-template-columns:minmax(0,1fr)}.cq-m{min-height:min(96vw,560px)}.cq-r{border-left:0;border-top:1px solid #2c2c2c}}
+@media(max-width:1000px){.cq-p{grid-template-columns:minmax(0,1fr)}.cq-m{min-height:min(96vw,560px)}.cq-r:has(.cq-x:empty){min-height:570px}.cq-r{border-left:0;border-top:1px solid #2c2c2c}}
 @media(max-width:640px){
 .cq-t{gap:8px}.cq-t button{font-size:15.5px;line-height:1.1;padding-top:9px}
 .cq-e2 p{font-size:16px}.cq-e2 button{padding:0 12px}
@@ -2192,3 +2192,27 @@ html.calm .ru-t path{transition:none}
 .ult .af:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(max-width:900px){.ult-w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.ult-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+.cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px 32px;margin-top:clamp(84px,13vh,150px);scroll-margin-top:64px}
+.cap p{flex:none;margin:0;font:700 clamp(20px,1.7vw,26px)/1.1 var(--display);letter-spacing:-.025em}
+.cap ul{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2vw,30px);margin:0;padding:0;list-style:none}
+.cap a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--muted);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:7px;transition:color .2s,text-decoration-color .2s}
+.cap a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:hover){.cap a:hover{color:var(--ink);text-decoration-color:var(--red)}}
+.cap+section:not(.zoom,.blanca){padding-top:clamp(28px,4.4vh,48px)}
+.usos.usos{margin-top:0}
+#ayudo{--ink:#0b0b0b;--muted:#5c5c5c;padding-top:clamp(56px,8vh,92px);color:var(--ink);background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+#ayudo+#servicios.blanca{padding-top:clamp(28px,4.4vh,48px)}
+.usos .head{margin-bottom:0}
+.top nav a{white-space:nowrap}
+@media(min-width:1061px){
+.top nav a[aria-current]::after{transform:scaleX(1);height:3px}
+.top nav .pag{margin-left:clamp(4px,.8vw,14px);padding-left:clamp(16px,1.8vw,30px)}
+.top nav .pag::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--line);opacity:.6}
+.top nav .pag::after{left:clamp(16px,1.8vw,30px)}
+}
+@media(max-width:1060px){html.js .top nav a[aria-current]{font-weight:700;box-shadow:inset 4px 0 0 var(--red);padding-left:16px}}
+@media(max-width:640px){
+.cap{display:block;margin-top:72px}
+.cap p{font-size:22px}
+.cap ul{gap:0 14px;margin-top:4px}.cap a{font-size:15px}
+}

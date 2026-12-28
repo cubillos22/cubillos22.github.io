@@ -175,14 +175,18 @@
   /* ---------- cabecera, progreso y área activa ---------- */
   const top = d.querySelector(".top"), prog = d.querySelector(".progress"); let lastY = scrollY, ticking = false;
   let scrollHeight = html.scrollHeight;
-  new ResizeObserver(() => { scrollHeight = html.scrollHeight; ticking = true; }).observe(d.body);
+  // el menú marca el capítulo donde vas; en computador se queda fijo, menos en la bajada, que ocupa toda la pantalla
+  const caps = [...d.querySelectorAll('.top nav a[href^="#"]')].map(a => ({ a, s: d.getElementById(a.hash.slice(1)), y: 0 })).filter(c => c.s), fijo = matchMedia("(min-width:1061px) and (min-height:640px)");
+  const zs = d.getElementById("bajada"), pin = { a: 1e9, b: 0 }, mide = () => { scrollHeight = html.scrollHeight; if (zs) { const r = zs.getBoundingClientRect(); pin.a = r.top + scrollY; pin.b = pin.a + r.height - innerHeight * .6; } caps.forEach(c => { c.y = c.s.getBoundingClientRect().top + scrollY; }); };
+  const capitulo = y => { let on = null; for (const c of caps) if (c.y <= y + innerHeight * .4) on = c; if (caps.on === on) return; caps.on = on; caps.forEach(c => c === on ? c.a.setAttribute("aria-current", "true") : c.a.removeAttribute("aria-current")); };
+  mide(); new ResizeObserver(() => { mide(); ticking = true; }).observe(d.body);
   addEventListener("scroll", () => { ticking = true; }, { passive: true });
   function updateScroll() {
     if (!ticking) return;
     const y = scrollY;
     top.classList.toggle("is-scrolled", y > 24);
-    top.classList.toggle("is-hidden", y > lastY && y > 500 && !d.querySelector("dialog[open]") && !top.contains(d.activeElement));
-    lastY = y; ticking = false;
+    top.classList.toggle("is-hidden", y > lastY && y > 500 && (!fijo.matches || (y > pin.a && y < pin.b)) && !d.querySelector("dialog[open]") && !top.contains(d.activeElement));
+    lastY = y; ticking = false; capitulo(y);
     if (prog) prog.style.transform = `scaleX(${clamp(y / Math.max(1, scrollHeight - innerHeight), 0, 1)})`;
   }
   const areaLinks = new Map([...d.querySelectorAll(".areas-nav a")].map(a => [a.getAttribute("href").slice(1), a]));

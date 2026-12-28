@@ -43,6 +43,7 @@
 .cq-la,.cq-lc{padding:4px 0;color:#fff;font:700 16px/1 var(--display)}.cq-l .sobre{padding:4px 9px;margin-left:8px;background:#0b0b0b}
 .cq-as::before{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;box-sizing:border-box;border:3px solid #0b0b0b;background:#fff}
 .cq-tip{position:absolute;left:0;top:0;margin:0;padding:7px 11px 8px;background:#fff;color:#0b0b0b;font:600 15px/1.1 var(--display);pointer-events:none;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+.cq-r:has(.cq-x:empty){min-height:calc(500px + 5.6vw)}   /* guarda el sitio de la respuesta: al llegar no empuja lo de abajo */
 .cq-r{display:grid;align-items:start;min-width:0;padding:clamp(24px,2.8vw,46px);border-left:1px solid #2c2c2c}
 .cq-x{display:grid;gap:clamp(18px,2.6vh,28px);min-width:0;transition:opacity .2s}.pide .cq-x{opacity:.45}
 .cq-g{display:grid;gap:10px;margin:0}.cq-g b{font:800 clamp(60px,6.4vw,112px)/.86 var(--display);letter-spacing:-.055em;font-variant-numeric:tabular-nums}.cq-g.largo b{font-size:clamp(40px,4.3vw,76px);line-height:.95;letter-spacing:-.05em}
@@ -64,7 +65,7 @@
 @media(hover:hover){.cq-g2 button:hover{background:#E2231A;border-color:#E2231A}.cq-a a:hover,.cq-a button:hover{text-decoration-color:#fff}.cq-y button:hover{background:#ff8d82}.cq-y [aria-pressed=true]:hover{background:#fff}}
 .cq-p button:focus-visible,.cq-p a:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:none}
 .cq-no{display:none}html:not(.js) :is(.cq-t,.cq-fs,.cq-p){display:none}html:not(.js) .cq-no{display:grid;gap:14px;margin:28px 0 0;padding:0;list-style:none;font:700 24px/1.2 var(--display);text-decoration:underline}
-@media(max-width:1000px){.cq-p{grid-template-columns:minmax(0,1fr)}.cq-m{min-height:min(96vw,560px)}.cq-r{border-left:0;border-top:1px solid #2c2c2c}}
+@media(max-width:1000px){.cq-p{grid-template-columns:minmax(0,1fr)}.cq-m{min-height:min(96vw,560px)}.cq-r:has(.cq-x:empty){min-height:570px}.cq-r{border-left:0;border-top:1px solid #2c2c2c}}
 @media(max-width:640px){
  .cq-t{gap:8px}.cq-t button{font-size:15.5px;line-height:1.1;padding-top:9px}
  .cq-e2 p{font-size:16px}.cq-e2 button{padding:0 12px}

@@ -190,7 +190,6 @@ html.js:not(.calm) .hero :is(.lead,.busca,.ctas,.promesa){animation:llega .7s .2
 
 /* ---------- contacto: el único campo rojo de la página ---------- */
 .contact{margin:0;padding:0;border:0}
-.personal.negra+.contact{margin-top:0}
 .roja{position:relative;--bg:#E2231A;--ink:#fff;--muted:#fff;--line:#fff;--soft:rgba(255,255,255,.42);background:#E2231A;color:#fff;padding:clamp(84px,13vh,150px) 0 clamp(64px,10vh,110px)}
 .roja>.wrap{position:relative}
 .roja>.wrap>:not(.goo){position:relative;z-index:1}

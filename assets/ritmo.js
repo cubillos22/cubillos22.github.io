@@ -48,7 +48,7 @@
   /* ---------- saltos largos: una banda roja en vez de recorrer media página ---------- */
   d.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.dataset.wa || a.hasAttribute("data-open") || a.hasAttribute("data-ayuda") || a.hasAttribute("data-entry")) return;
-    var m = d.getElementById(a.getAttribute("href").slice(1)); if (!m || !/^(SECTION|MAIN)$/.test(m.tagName) || m.classList.contains("area") || calma() || !d.startViewTransition || Math.abs(m.getBoundingClientRect().top) < innerHeight * 2) return;
+    var m = d.getElementById(a.getAttribute("href").slice(1)); if (!m || !/^(SECTION|MAIN|NAV)$/.test(m.tagName) || m.classList.contains("area") || calma() || !d.startViewTransition || Math.abs(m.getBoundingClientRect().top) < innerHeight * 2) return;
     e.preventDefault(); history.pushState(null, "", a.getAttribute("href")); html.classList.add("vt-salto");
     var vt = d.startViewTransition(function () { m.scrollIntoView({ behavior: "instant", block: "start" }); if (!m.hasAttribute("tabindex")) m.setAttribute("tabindex", "-1"); m.focus({ preventScroll: true }); }); vt.ready.catch(function () {}); vt.finished.finally(function () { html.classList.remove("vt-salto"); });
   });
