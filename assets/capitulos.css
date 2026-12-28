@@ -20,6 +20,7 @@
  .top nav .pag::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--line);opacity:.6}
  .top nav .pag::after{left:clamp(16px,1.8vw,30px)}
 }
+@media(min-width:1061px) and (max-width:1200px){.top{gap:16px}.top nav{gap:clamp(12px,1.25vw,15px)}.top nav .pag{margin-left:0}}
 @media(max-width:1060px){html.js .top nav a[aria-current]{font-weight:700;box-shadow:inset 4px 0 0 var(--red);padding-left:16px}}
 @media(max-width:640px){
  .cap{display:block;margin-top:72px}

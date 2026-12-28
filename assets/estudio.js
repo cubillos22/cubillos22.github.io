@@ -185,7 +185,7 @@
     if (!ticking) return;
     const y = scrollY;
     top.classList.toggle("is-scrolled", y > 24);
-    top.classList.toggle("is-hidden", y > lastY && y > 500 && (!fijo.matches || (y > pin.a && y < pin.b)) && !d.querySelector("dialog[open]") && !top.contains(d.activeElement));
+    if (y !== lastY || y <= 500) top.classList.toggle("is-hidden", y > lastY && y > 500 && (!fijo.matches || (y > pin.a && y < pin.b)) && !d.querySelector("dialog[open]") && !top.contains(d.activeElement));
     lastY = y; ticking = false; capitulo(y);
     if (prog) prog.style.transform = `scaleX(${clamp(y / Math.max(1, scrollHeight - innerHeight), 0, 1)})`;
   }
