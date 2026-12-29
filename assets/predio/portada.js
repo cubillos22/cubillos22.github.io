@@ -81,6 +81,9 @@
 
   // ---------------------------------------------------------------- la portada: la misma manzana, con las cuatro lecturas y los cambios
   const sec = $('predio'); if (!sec) return;
+  // «Ahora busca la tuya»: la dirección pasa en sessionStorage, sin escribirse en el enlace
+  const cua = $('pred-b'), irC = () => 'vivo/cuadra.html' + (EN() ? '?lang=en' : '');
+  if (cua) { cua.addEventListener('submit', e => { e.preventDefault(); const d = $('pred-d').value.trim(); try { d ? sessionStorage.setItem('direccion', d) : sessionStorage.removeItem('direccion'); } catch (x) {} location.href = irC(); }); cua.querySelectorAll('[data-cuadra]').forEach(a => a.addEventListener('click', () => { a.href = irC(); })); }
   const lista = sec.querySelector('.pred-l'), B = [...lista.children], C = [...sec.querySelector('.pred-c').children], que = sec.querySelector('.pred-q'), fin = sec.querySelector('.pred-f'), lienzo = sec.querySelector('canvas');
   const VISTA = { fisica: { casa: 1, plano: 0, valor: 0, fiscal: 0, cota: 1 }, juridica: { casa: 0, plano: 1, valor: 0, fiscal: 0, cota: 0 }, economica: { casa: 0, plano: 0, valor: 1, fiscal: 0, cota: 0 }, fiscal: { casa: 0, plano: 0, valor: 0, fiscal: 1, cota: 0 } };
   const plata = v => '$' + NB + num(v, v < 10 ? 1 : 0) + NB + T('millones', 'million'); let maq = null, cara = 'fisica', caso = null;
