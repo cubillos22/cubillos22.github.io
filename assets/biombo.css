@@ -25,4 +25,12 @@
 .biombo-dots button[aria-current="true"]::before{width:26px;background:var(--red)}
 html.calm .biombo.is-on .case,html.calm .biombo-dots button::before{transition:none}
 @media(max-width:640px){.biombo-pie{gap:8px}.biombo-dots button{width:22px}.biombo-dots button::before{width:12px}.biombo-dots button[aria-current="true"]::before{width:18px}}
-@media print{.biombo-pie{display:none}}
+/* flechas de los lados: sobre las hojas dobladas, pegadas al caso del frente y sin taparlo; en el teléfono, al borde */
+.biombo-l{display:none}
+.biombo.is-on .biombo-l:not([hidden]){display:grid;position:absolute;z-index:2;top:calc(var(--fy,280px) - 32px);width:52px;height:64px;background:#fff;color:#0b0b0b;border:1px solid #0b0b0b;transition:background .2s,color .2s}
+.biombo-l svg{width:24px;height:24px}
+.biombo.is-on .biombo-l.iz{left:max(0px,calc(50% - var(--cw)/2 - 78px))}.biombo.is-on .biombo-l.de{right:max(0px,calc(50% - var(--cw)/2 - 78px))}
+.biombo.is-on .biombo-l:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(hover:hover){.biombo.is-on .biombo-l:hover{background:#e2231a;border-color:#e2231a;color:#fff}}
+@media(max-width:700px){.biombo.is-on .biombo-l:not([hidden]){width:44px;height:56px;top:calc(var(--fy,280px) - 28px)}}
+@media print{.biombo-pie,.biombo-l{display:none!important}}

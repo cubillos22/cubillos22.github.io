@@ -1,15 +1,15 @@
 /* Seis casos como un biombo que se dobla (assets/biombo.css). Idea tomada de las galerías de páginas que se pliegan.
-   Flechas, puntos, arrastre, teclado y rueda horizontal; un clic en una vecina la trae al frente; solo la del frente abre el caso.
+   Flechas a los lados y abajo, puntos, arrastre, teclado y rueda horizontal; un clic en una vecina la trae al frente; solo la del frente abre el caso.
    Respeta el filtro por entrada (nivel.js pone .is-out) y «menos movimiento» (html.calm). */
 (function (d, w) {
   var box = d.querySelector("[data-biombo]"); if (!box) return;
   var grid = box.querySelector(".case-grid"), todas = [].slice.call(grid.querySelectorAll(".case")), pie = box.querySelector(".biombo-pie"),
-      dots = box.querySelector(".biombo-dots"), num = box.querySelector(".biombo-n b"), tot = box.querySelector(".biombo-n span"), html = d.documentElement;
+      dots = box.querySelector(".biombo-dots"), num = box.querySelector(".biombo-n b"), tot = box.querySelector(".biombo-n span"), html = d.documentElement, lados = box.querySelectorAll(".biombo-l");
   var vis = [], act = 0, cw = 0, ang = 60, G = 12, arr = null, soltado = 0, firma = "";
   function en() { return (html.lang || "es").slice(0, 2) === "en"; }
   function medir() {
     vis = todas.filter(function (c) { return !c.classList.contains("is-out"); });
-    var on = vis.length > 0; box.classList.toggle("is-on", on); pie.hidden = vis.length < 2;
+    var on = vis.length > 0; box.classList.toggle("is-on", on); pie.hidden = vis.length < 2; lados.forEach(function (b) { b.hidden = pie.hidden; });
     if (!on) {
       todas.forEach(function (c) { c.style.transform = c.style.transformOrigin = c.style.zIndex = ""; c.classList.remove("is-frente", "is-lejos"); c.querySelectorAll("a").forEach(function (a) { a.removeAttribute("tabindex"); }); });
       grid.style.height = ""; return;
@@ -43,12 +43,17 @@
       var frente = Math.round(o) === 0; c.classList.toggle("is-frente", frente); c.classList.toggle("is-lejos", m > 1.55);
       c.querySelectorAll("a").forEach(function (l) { frente ? l.removeAttribute("tabindex") : l.setAttribute("tabindex", "-1"); });
     });
-    num.textContent = act + 1; if (!dx) d.dispatchEvent(new Event("biombo:frente"));
+    num.textContent = act + 1; if (!dx) altura(); if (!dx) d.dispatchEvent(new Event("biombo:frente"));
     [].slice.call(dots.children).forEach(function (b, i) { b.setAttribute("aria-current", String(i === act)); });
   }
+  // las flechas de los lados van a media altura de la imagen del frente
+  function altura() {
+    var e = vis[act] && vis[act].querySelector(".shot"); if (!e) return; var y = e.offsetHeight / 2;
+    while (e && e !== box) { y += e.offsetTop; e = e.offsetParent; }
+    box.style.setProperty("--fy", Math.round(y) + "px");
+  }
   function ir(i) { if (!vis.length) return; act = (i + vis.length) % vis.length; poner(0); }
-  box.querySelector("[data-biombo-ant]").addEventListener("click", function () { ir(act - 1); });
-  box.querySelector("[data-biombo-sig]").addEventListener("click", function () { ir(act + 1); });
+  [["ant", -1], ["sig", 1]].forEach(function (k) { box.querySelectorAll("[data-biombo-" + k[0] + "]").forEach(function (b) { b.addEventListener("click", function () { ir(act + k[1]); }); }); });
   grid.addEventListener("click", function (e) {
     if (!box.classList.contains("is-on")) return;
     if (Date.now() - soltado < 350) { e.preventDefault(); e.stopPropagation(); return; }      // venía de arrastrar
