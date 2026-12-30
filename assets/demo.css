@@ -13,6 +13,17 @@
 .demo-cta.izq{right:max(58px,env(safe-area-inset-right))}
 .demo-cta.abajo{top:auto;bottom:max(14px,env(safe-area-inset-bottom))}
 @media(max-width:640px){.demo-cta span{display:none}}
+/* la letra chica del laboratorio en teléfonos: dos líneas y «Fuentes» (assets/demo.js) */
+.lim-c{position:relative;grid-column:1/-1;min-width:0}.lim-c.con.corta{padding-right:74px}.lim-c.corta .lim{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.lim-c .lim-b{position:absolute;right:0;bottom:-6px;min-height:44px;padding:0;border:0;background:none;color:#fff;font:600 13px/1.2 "Archivo",system-ui,sans-serif;text-decoration:underline;text-decoration-color:#E2231A;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.lim-c .lim-b[hidden]{display:none}.lim-c.con:not(.corta){padding-bottom:30px}
+/* teléfono acostado: el texto a la izquierda y los mandos a la derecha */
+@media(max-height:480px) and (min-aspect-ratio:4/3){.demo-cta span{display:none}
+ html:not(.marco) body>.arriba{max-width:41vw}html:not(.marco) body>.arriba h1{font-size:1.12rem;margin:.5em 0 0}html:not(.marco) body>.arriba .num{font-size:3.3rem;margin:.1em 0 .14em -.03em}html:not(.marco) body>.arriba .txt{font-size:.86rem;line-height:1.35;max-width:none}html:not(.marco) body>.arriba #cifras{font-size:.82rem;margin-top:6px;gap:0 10px}
+ html:not(.marco) body>.abajo{left:45vw;right:0;bottom:0;padding:0 16px calc(12px + env(safe-area-inset-bottom)) 18px}html:not(.marco) body>.abajo::before{content:"";position:absolute;z-index:-1;inset:-44px 0 0 -20px;background:linear-gradient(90deg,rgba(11,11,11,0),rgba(11,11,11,.8) 12%);-webkit-mask:linear-gradient(transparent,#000 48px);mask:linear-gradient(transparent,#000 48px);pointer-events:none}html:not(.marco) body>.arriba::before{position:fixed;inset:0 auto 0 0;width:50vw;background:linear-gradient(90deg,rgba(11,11,11,.72),rgba(11,11,11,.5) 55%,rgba(11,11,11,0));-webkit-mask:linear-gradient(#000 50%,transparent 70%);mask:linear-gradient(#000 50%,transparent 70%)}
+ html:not(.marco) body>.abajo .b{min-height:44px;font-size:.94rem;padding:.35em .62em}html:not(.marco) body>.abajo .b.ic{width:44px;padding:0}html:not(.marco) body>.abajo .fila{gap:6px;margin-top:6px}
+ html:not(.marco) body>.velo{background:linear-gradient(90deg,rgba(0,0,0,.6) 0,rgba(0,0,0,.3) 30%,rgba(0,0,0,0) 44%)}html:not(.marco) body>section.abajo{grid-template-columns:minmax(0,1fr);gap:7px}html:not(.marco) body>section.abajo .grupo{gap:6px}
+}
 @media print{.demo-cta{display:none}}
 html.ajena .demo-cta{display:none}
 

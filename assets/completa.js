@@ -7,6 +7,7 @@
   const cv = $("canvas"), capa = $(".cq-l"), caja = $(".cq-x"), lista = $(".cq-s"), chico = matchMedia("(max-width:700px)").matches, N = chico ? 68000 : 110000, X = raiz.dataset;
   const nf = (n, c = 0) => n.toLocaleString(EN() ? "en-GB" : "es-CO", { minimumFractionDigits: c, maximumFractionDigits: c, useGrouping: n >= 1000 }), por = (n, c = 0) => nf(n, c) + (EN() ? "%" : "\u00a0%"), lim = (v, a, b) => v < a ? a : v > b ? b : v, sum = a => a.reduce((x, y) => x + y, 0);
   const plano = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(), slug = s => plano(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const todo = i => { i.select(); const f = () => setTimeout(() => i.selectionStart === i.selectionEnd && i.select()); i.addEventListener("click", f, { once: true }); setTimeout(() => i.removeEventListener("click", f), 700); };   // Safari suelta la selección al terminar el toque o el clic: se vuelve a poner
   const h = (t, c, x) => { const e = d.createElement(t); if (c) e.className = c; if (x != null) e.append(x); return e; };
   const bajado = {}, baja = (u, tipo = "json") => bajado[u] || (bajado[u] = fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r[tipo](); }).catch(e => { delete bajado[u]; throw e; }));
   const azar = new Float32Array(8192); { let s = 7; for (let i = 0; i < 8192; i++) { s = s * 16807 % 2147483647; azar[i] = s / 2147483647; } }
@@ -210,8 +211,8 @@
   const marca = n => { en = n; [...lista.children].forEach((l, j) => l.setAttribute("aria-selected", j === n)); campo().setAttribute("aria-activedescendant", "cq-o" + n); };
   $$(".cq-f").forEach(f => { f.addEventListener("submit", e => { e.preventDefault(); if (cual === "lote") { deLote(); d.activeElement.blur(); return; } if (op.length) elige(op[Math.max(0, en)]); }); });
   $$(".cq-h input").forEach(i => {
-    talla(i); i.addEventListener("input", () => { talla(i); if (i.name === "q") busca(); else deLote(); }); if (i.name !== "q") { i.addEventListener("focus", () => i.select()); i.addEventListener("blur", () => { const o = puesto.lote; if (o && !(num(i.value) >= 1)) { i.value = nf(o[i.name], o[i.name] % 1 ? 1 : 0); talla(i); } }); return; }
-    i.addEventListener("focus", () => { i.select(); busca(true); }); i.addEventListener("blur", () => setTimeout(() => { if (d.activeElement === i) return; cierra(); const o = puesto[i.form.dataset.q]; if (o && i.value !== o.n) { i.value = o.n; talla(i); } }, 180));
+    talla(i); i.addEventListener("input", () => { talla(i); if (i.name === "q") busca(); else deLote(); }); if (i.name !== "q") { i.addEventListener("focus", () => todo(i)); i.addEventListener("blur", () => { const o = puesto.lote; if (o && !(num(i.value) >= 1)) { i.value = nf(o[i.name], o[i.name] % 1 ? 1 : 0); talla(i); } }); return; }
+    i.addEventListener("focus", () => { todo(i); busca(true); }); i.addEventListener("blur", () => setTimeout(() => { if (d.activeElement === i) return; cierra(); const o = puesto[i.form.dataset.q]; if (o && i.value !== o.n) { i.value = o.n; talla(i); } }, 180));
     i.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!op.length) return busca(true); marca((en + (e.key === "ArrowDown" ? 1 : -1) + op.length + (en < 0 && e.key === "ArrowUp" ? 1 : 0)) % op.length); } else if (e.key === "Escape" && !lista.hidden) { e.stopPropagation(); cierra(); } });
   });
   $$("[data-ir]").forEach(b => { b.onclick = () => ir(b.dataset.ir); });

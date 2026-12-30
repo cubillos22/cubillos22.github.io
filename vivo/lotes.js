@@ -119,7 +119,7 @@ function textos() {
   if (i < 0) {
     $("h").textContent = fino ? t("Pasa el cursor por cualquier lote", "Hover over any lot") : t("Toca cualquier lote", "Tap any lot");
     $("n").innerHTML = `${NL}<small>${t("lotes", "lots")}</small>`;
-    $("t").textContent = modo === "area" ? t(`Los de Catastro alrededor del colegio, en Suba. La mitad mide menos de ${num(Math.round(orden[NL >> 1]))} m²; el más grande, ${num(Math.round(orden[NL - 1]))} m².`, `The cadastral lots around the school, in Suba, Bogotá. Half of them are under ${num(Math.round(orden[NL >> 1]))} m²; the largest is ${num(Math.round(orden[NL - 1]))} m².`)
+    $("t").textContent = modo === "area" ? t(`Los de Catastro alrededor del colegio, en Suba. La mitad mide menos de ${num(Math.round(orden[NL >> 1]))} m²; el más grande, ${num(Math.round(orden[NL - 1]))} m².`, `The cadastral lots around the school, in Suba, Bogotá. Half of them are under ${num(Math.round(orden[NL >> 1]))} m²; the largest is ${num(Math.round(orden[NL - 1]))} m².`)
       : modo === "pisos" ? t(`Cada construcción levantada según sus pisos en Catastro. La más alta tiene ${maxP}.`, `Each building raised by its floor count in the cadastre. The tallest has ${maxP}.`)
       : t(`${sinC} de ${NL} lotes no tienen construcción registrada. Muchos son vías, parques o zonas verdes: el dato no dice el uso.`, `${sinC} of ${NL} lots have no registered building. Many are streets, parks or green areas: the data does not say the use.`);
   } else {
@@ -133,7 +133,7 @@ function textos() {
 }
 function ley() {
   const s = (col, txt) => `<span style="border-color:${col}">${txt}</span>`;
-  $("ley").innerHTML = modo === "area" ? [`< ${num(CORTE[0])}`, ...CORTE.slice(0, 3).map((x, k) => `${num(x)}–${num(CORTE[k + 1])}`), `≥ ${num(CORTE[3])} m²`].map((x, k) => s(RAMPA[k], x)).join("")
+  $("ley").innerHTML = modo === "area" ? [`< ${num(CORTE[0])}`, ...CORTE.slice(0, 3).map((x, k) => `${num(x)}–${num(CORTE[k + 1])}`), `≥ ${num(CORTE[3])} m²`].map((x, k) => s(RAMPA[k], x)).join("")
     : modo === "pisos" ? [["#3a3a3a", t("Sin obra", "None")], [RP[0], "1–2"], [RP[1], "3–4"], [RP[2], "5–7"], [RP[3], t(`8–${maxP} pisos`, `8–${maxP} floors`)]].map(([a, b]) => s(a, b)).join("")
     : s(RED, t(`Sin construcción registrada (${sinC})`, `No registered building (${sinC})`)) + s("#555", t(`Con construcción (${NL - sinC})`, `With buildings (${NL - sinC})`));
 }

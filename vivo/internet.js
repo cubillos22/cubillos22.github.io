@@ -187,7 +187,7 @@ function lista(v) {
 }
 function marca() { $("bus").classList.toggle("abre", !li.hidden); [...li.children].forEach((o, k) => o.setAttribute("aria-selected", String(k === cu))); bs1.setAttribute("aria-expanded", String(!li.hidden)); if (cu >= 0 && !li.hidden) bs1.setAttribute("aria-activedescendant", "o" + cu); else bs1.removeAttribute("aria-activedescendant"); }
 function cierra(i) { li.hidden = true; marca(); if (i !== undefined) { elige(i, "busca"); bs1.blur(); } else bs1.value = sel >= 0 ? M[sel].n : ""; }
-bs1.addEventListener("input", () => lista(bs1.value)); bs1.addEventListener("focus", () => bs1.select()); bs1.addEventListener("blur", () => { if (!li.hidden) cierra(); else if (!bs1.value && sel >= 0) elige(-1); });
+bs1.addEventListener("input", () => lista(bs1.value)); bs1.addEventListener("focus", () => { bs1.select(); const f = () => setTimeout(() => bs1.selectionStart === bs1.selectionEnd && bs1.select()); bs1.addEventListener("click", f, { once: true }); setTimeout(() => bs1.removeEventListener("click", f), 700); }); bs1.addEventListener("blur", () => { if (!li.hidden) cierra(); else if (!bs1.value && sel >= 0) elige(-1); });
 bs1.addEventListener("keydown", e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!op.length) return; e.preventDefault(); cu = (cu + (e.key === "ArrowDown" ? 1 : op.length - 1)) % op.length; marca(); } else if (e.key === "Enter") { e.preventDefault(); if (op[cu] !== undefined && !li.hidden) cierra(op[cu]); } else if (e.key === "Escape" && !li.hidden) { e.preventDefault(); e.stopPropagation(); cierra(); } });
 addEventListener("keydown", e => { if (e.key !== "Escape") return; if (sel >= 0) elige(-1); else if (parent !== window) parent.postMessage("vivo:cerrar", location.origin); });
 

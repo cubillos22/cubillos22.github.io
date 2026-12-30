@@ -37,5 +37,16 @@
     // en una página larga se recoge a mitad de camino para no tapar controles; vuelve arriba y al final
     var ver = function () { var y = w.scrollY, a1 = d.documentElement.scrollHeight, v = w.innerHeight; a.classList.toggle("va", a1 > v * 2.2 && y > 240 && y + v < a1 - 500); }; w.addEventListener("scroll", ver, { passive: true }); w.addEventListener("resize", ver); ver();
   }
-  d.readyState === "loading" ? d.addEventListener("DOMContentLoaded", poner) : poner();
+  // en un teléfono (con las barras del navegador queda poco alto) la letra chica del laboratorio va en dos líneas; «Fuentes» la abre completa
+  function recoge() {
+    var l = d.getElementById("lim"), c = l && l.parentElement; if (!l || !c.classList.contains("abajo")) return;
+    var m = w.matchMedia("(max-width:640px) and (max-height:720px),(max-height:480px) and (min-aspect-ratio:4/3)"), k = d.createElement("div"), b = d.createElement("button"), abierta = false, era = "", avisa = function () { var x = l.textContent + "|" + k.className; if (x === era) return; era = x; w.dispatchEvent(new Event("resize")); };   // solo si algo cambió: hay páginas que reescriben el texto al acomodarse
+    k.className = "lim-c"; b.type = "button"; b.className = "lim-b"; b.setAttribute("aria-controls", "lim"); c.insertBefore(k, l); k.append(l, b);
+    var ver = function () { k.classList.toggle("corta", m.matches && !abierta); b.hidden = !m.matches || !abierta && l.scrollHeight <= l.clientHeight + 3; k.classList.toggle("con", !b.hidden); b.textContent = abierta ? (en ? "Close" : "Cerrar") : en ? "Sources" : "Fuentes"; b.setAttribute("aria-expanded", abierta); };
+    b.addEventListener("click", function () { abierta = !abierta; ver(); avisa(); }); m.addEventListener("change", function () { abierta = false; ver(); });
+    new MutationObserver(function () { ver(); avisa(); }).observe(l, { childList: true, characterData: true, subtree: true }); ver(); avisa();
+    if (d.fonts) d.fonts.ready.then(function () { ver(); avisa(); });
+  }
+  var listo = function () { poner(); recoge(); };
+  d.readyState === "loading" ? d.addEventListener("DOMContentLoaded", listo) : listo();
 })(document, window);

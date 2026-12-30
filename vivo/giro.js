@@ -25,12 +25,15 @@ const CASOS = [
   { la: 9.16818, lo: -70.463, km: 632, a: ["MAGNA Colombia Bogotá", "MAGNA Colombia Bogota"], b: ["UTM zona 18N", "UTM zone 18N"], d: ["Cae en Venezuela.", "It lands in Venezuela."] },
 ];
 let W = 1, H = 1, dpr = 1, g = 0, meta = 0, viaje = 0, destino = 0, caso = 0, vuelo = 0, M = medir(0), giro = false;
+const CJ = [0, 1].flatMap(i => { const v = D.piso.map(p => p[i]); return [Math.min(...v), Math.max(...v)]; });   // la caja del edificio: x0, x1, y0, y1
 const angN = Math.atan2(.3813465, .9244803);                                             // el norte de este plano está girado 22,4°
 function medidas() { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); c.width = W * dpr; c.height = H * dpr; }
 const camino = (r, f) => { x.beginPath(); r.forEach((p, i) => { const q = f(p); i ? x.lineTo(...q) : x.moveTo(...q); }); x.closePath(); };
 function dibujar() {
-  const e = eio(viaje), ancho = W > H * 1.35, V0 = ancho ? 235 : 165, Vf = 2.5e6, px = ancho ? W * .66 : W * .5, py = ancho ? H * .45 : mix(H * .47, H * .58, e), k = Math.min(W * (ancho ? .68 : 1), H * 1.1) / (V0 * Math.pow(Vf / V0, e));
-  const C0 = ancho ? [-18, 2] : [-2, 10], rot = angN * clamp(e * 3, 0, 1), cs = Math.cos(rot), sn = Math.sin(rot), q = CASOS[caso], S = merc(...SITIO), T = merc(q.la, q.lo), cen = [(S[0] + T[0]) / 2 - S[0], S[1] - (S[1] + T[1]) / 2], ce = clamp((e - .55) / .45, 0, 1);
+  const aj = document.querySelector(".abajo").getBoundingClientRect(), lado = aj.left > W * .3, e = eio(viaje), ancho = !lado && W > H * 1.35, V0 = ancho ? 235 : 165, Vf = 2.5e6, z0 = $("t").getBoundingClientRect().bottom + 10, z1 = lado ? H - 10 : aj.top - 10, zh = Math.max(90, z1 - z0), Z = lado ? aj.left - 4 : W,   // en un teléfono, el dibujo va en lo que dejan libre el texto y los mandos
+    rl = ancho ? Math.min(120, H * .17) : clamp(Math.min(zh * .24, Z * .14), 32, 110), anB = Z - 2 * rl - 58, kC = Math.min(anB / (CJ[1] - CJ[0]), (zh - 26) / (CJ[3] - CJ[2]), Z / V0),
+    px = ancho ? W * .66 : mix(16 + anB / 2, Z * .5, e), py = ancho ? H * .45 : mix(z0 + (zh - 22) / 2, z0 + zh * .5, e), k = ancho ? Math.min(W * .68, H * 1.1) / (V0 * Math.pow(Vf / V0, e)) : kC * Math.pow(Math.min(Z, H * 1.1) / Vf / kC, e);
+  const C0 = ancho ? [-18, 2] : [(CJ[0] + CJ[1]) / 2, (CJ[2] + CJ[3]) / 2], rot = angN * clamp(e * 3, 0, 1), cs = Math.cos(rot), sn = Math.sin(rot), q = CASOS[caso], S = merc(...SITIO), T = merc(q.la, q.lo), cen = [(S[0] + T[0]) / 2 - S[0], S[1] - (S[1] + T[1]) / 2], ce = clamp((e - .55) / .45, 0, 1);
   const f = p => { const X = p[0] - mix(C0[0], 0, clamp(e * 2, 0, 1)), Y = p[1] - mix(C0[1], 0, clamp(e * 2, 0, 1)); return [px + (X * cs - Y * sn - cen[0] * ce) * k, py + (X * sn + Y * cs - cen[1] * ce) * k]; };
   x.setTransform(dpr, 0, 0, dpr, 0, 0); x.fillStyle = "#0b0b0b"; x.fillRect(0, 0, W, H);
   if (e > .3 && rel.complete && rel.naturalWidth) { x.globalAlpha = clamp((e - .4) / .35, 0, 1); x.drawImage(rel, px + (REL[0] - S[0] - cen[0] * ce) * k, py + (S[1] - REL[3] - cen[1] * ce) * k, (REL[1] - REL[0]) * k, (REL[3] - REL[2]) * k); x.globalAlpha = 1; }
@@ -42,16 +45,16 @@ function dibujar() {
     if (g) { camino(D.piso, f); x.setLineDash([6, 6]); x.lineWidth = 1.5; x.strokeStyle = "rgba(255,255,255,.75)"; x.stroke(); x.setLineDash([]); }
     camino(M.P, f); x.fillStyle = mal ? RED : "#f4f4f2"; x.fill();
     const b = f(PIV); x.fillStyle = RED; x.beginPath(); x.arc(...b, 8, 0, 7); x.fill(); x.lineWidth = 3; x.strokeStyle = "#0b0b0b"; x.stroke();
-    x.font = "600 13px Archivo"; x.fillStyle = "#fff"; x.textAlign = "right"; x.fillText(t("punto base", "base point"), b[0] - 14, b[1] + 5);
+    x.font = "600 13px Archivo"; x.fillStyle = "#fff"; x.textAlign = "right"; if (ancho) x.fillText(t("punto base", "base point"), b[0] - 14, b[1] + 5); else { x.textAlign = "left"; x.fillText(t("punto base", "base point"), Math.max(16, b[0] - 8), b[1] + 24); }
     const l = f(gira(LEJOS, g)); x.strokeStyle = RED; x.lineWidth = 4; x.beginPath(); x.arc(...l, 11, 0, 7); x.stroke();
     // lupa en el punto más cercano al lindero
-    const r = Math.min(ancho ? 120 : 54, H * .17), z = r / 1.9, o = [M.p[0], M.p[1]], a = f(o), L = ancho ? [W - r - 44, H * .3] : [W - r - 16, H * .27 + r];
+    const r = rl, z = r / 1.9, o = [M.p[0], M.p[1]], a = f(o), L = ancho ? [W - r - 44, H * .3] : [Z - r - 16, z0 + r + 2];
     x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 1.5; x.beginPath(); x.arc(...a, 9, 0, 7); x.moveTo(a[0], a[1]); x.lineTo(L[0], L[1]); x.stroke();
     x.save(); x.beginPath(); x.arc(...L, r, 0, 7); x.clip(); x.fillStyle = "#151515"; x.fill(); const h = p => { const X = p[0] - o[0], Y = p[1] - o[1]; return [L[0] + X * z, L[1] + Y * z]; };
     camino(D.lote, h); x.fillStyle = "#3a3a3a"; x.fill(); camino(M.P, h); x.fillStyle = mal ? RED : "#f4f4f2"; x.fill(); if (g) { camino(D.piso, h); x.setLineDash([5, 5]); x.strokeStyle = "#999"; x.lineWidth = 1.5; x.stroke(); x.setLineDash([]); }
     camino(D.lote, h); x.strokeStyle = "#fff"; x.lineWidth = 4; x.stroke(); x.beginPath(); x.moveTo(...h(M.p)); x.lineTo(...h(M.z)); x.strokeStyle = mal ? "#000" : RED; x.lineWidth = 5; x.stroke(); x.restore();
     x.beginPath(); x.arc(...L, r, 0, 7); x.strokeStyle = mal ? RED : "#fff"; x.lineWidth = 4; x.stroke(); x.globalAlpha = 1;
-    $("lupaT").style.left = (ancho ? L[0] : L[0] - r - 92) + "px"; $("lupaT").style.top = (ancho ? L[1] + r + 10 : L[1] - 12) + "px"; $("lupaT").style.opacity = cerca;
+    $("lupaT").style.left = ancho ? L[0] + "px" : ""; $("lupaT").style.top = L[1] + r + (ancho ? 10 : 6) + "px"; $("lupaT").style.right = ancho ? "" : W - Z + 4 + "px"; $("lupaT").style.width = ancho ? "" : 2 * r + 24 + "px"; $("lupaT").classList.toggle("der", !ancho); $("lupaT").style.opacity = cerca;
   } else $("lupaT").style.opacity = 0;
   if (e > .2) {
     const a = [px - cen[0] * ce * k, py - cen[1] * ce * k], n = eio(vuelo), b = [px + (T[0] - S[0] - cen[0] * ce) * k, py + (S[1] - T[1] - cen[1] * ce) * k], m = [mix(a[0], b[0], n), mix(a[1], b[1], n) - Math.sin(n * Math.PI) * 50];

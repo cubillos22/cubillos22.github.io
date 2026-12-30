@@ -118,6 +118,7 @@
 
   /* ---------- mandos ---------- */
   const elige = (k, v) => { corta(); F[k] = F[k] === v ? null : v; van = DE_A; encima = null; pinta(); };
+  svg.addEventListener("click", () => {});                                              // Safari solo avisa el toque en un dibujo si el dibujo mismo escucha
   d.addEventListener("click", e => {
     if (e.target.closest(".len")) return idioma(EN() ? "es" : "en", true); if (!D) return; const q = s => e.target.closest(s); let b;
     if (q("[data-azar]")) azar(); else if (q("[data-para]")) para(); else if (q("[data-corre]")) corre(); else if (q("[data-todo]")) { corta(); F = { d: null, y: null, h: null, g: null, a: null }; van = DE_A; pinta(); $("button", gen).focus({ preventScroll: true }); }

@@ -27,19 +27,20 @@ const ESCALAS = [5000, 10000, 25000, 50000];
 let S = 25000, z = 1, zMeta = 1, off = [0, 0], W = 1, H = 1, dpr = 1, zona = [0, 1], A = [0, 0], B = [0, 0], pend = null;
 const c = $("c"), x = c.getContext("2d");
 const mpp = () => S / z / pxcm / 100;                               // metros de terreno por px CSS
-const centro = () => [W / 2, (zona[0] + zona[1]) / 2];
+let bajo = false, tocada = false, lado = 0, pisoL = 0; const centro = () => [(lado || W) / 2, (zona[0] + zona[1]) / 2];
 const aPantalla = p => { const [cx, cy] = centro(), m = mpp(); return [cx + (p[0] - off[0]) / m, cy - (p[1] - off[1]) / m]; };
 const aTerreno = q => { const [cx, cy] = centro(), m = mpp(); return [off[0] + (q[0] - cx) * m, off[1] - (q[1] - cy) * m]; };
 const sig = (v, n = 3) => { if (!v) return 0; const k = Math.pow(10, Math.floor(Math.log10(Math.abs(v))) - n + 1); return Math.round(v / k) * k; };
 const esc = v => "1:" + num(sig(v));
-const metros = (m, mayus) => { const s = m >= 10000 ? num(m / 1000, 1) + " km" : num(sig(m)) + " m"; return mayus ? s.toUpperCase() : s; };
+const metros = (m, mayus) => { const s = m >= 10000 ? num(m / 1000, 1) + "\u00a0km" : num(sig(m)) + "\u00a0m"; return mayus ? s.toUpperCase() : s; };
 const cmDe = () => Math.hypot(B[0] - A[0], B[1] - A[1]) / pxcm;
 
 function medidas() {
   W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
   zona = [$("t").getBoundingClientRect().bottom + 8, $("abajo").getBoundingClientRect().top - 8];
+  const aj = $("abajo").getBoundingClientRect(); lado = aj.left > W * .3 ? aj.left : 0; if (lado) zona[1] = H - 8; pisoL = zona[1]; bajo = lado > 0 || W < 700 && zona[1] - zona[0] < 330; if (bajo) zona[1] -= 42;   // en un teléfono el rótulo de la escala va en una sola línea
 }
-function regla4() { const [cx, cy] = centro(), l = 4 * pxcm, y = cy + Math.min(56, (zona[1] - zona[0]) * .18); A = [cx - l / 2, y]; B = [cx + l / 2, y]; pend = null; }   // un poco abajo, para no tapar la estación
+function regla4() { const [cx, cy] = centro(), l = 4 * pxcm, y = cy + (bajo ? 50 : Math.min(56, (zona[1] - zona[0]) * .18)); A = [cx - l / 2, y]; B = [cx + l / 2, y]; pend = null; tocada = false; }   // un poco abajo, para no tapar la estación
 function acotar() { const r = LADO[0] / 2 * .92; off = [clamp(off[0], -r, r), clamp(off[1], -r, r)]; }
 
 /* ---------- dibujo ---------- */
@@ -53,13 +54,20 @@ function dibujar() {
   const est = aPantalla([0, 0]);                                     // la estación, para ubicarse
   x.strokeStyle = "#fff"; x.lineWidth = 2.5; x.beginPath(); x.arc(est[0], est[1], 7, 0, 7); x.stroke();
   x.font = "600 13px Archivo"; x.fillStyle = "#fff"; x.textAlign = "left"; x.shadowColor = "#000"; x.shadowBlur = 6;
-  x.fillText(t("Estación Calle 72", "Calle 72 station"), est[0] + 12, est[1] + 4); x.shadowBlur = 0;
+  x.fillText(t("Estación Calle 72", "Calle 72 station"), est[0] + 12, est[1] + (bajo ? -4 : 4)); x.shadowBlur = 0;
   leyenda(); regla();
   if (pend) { const p = aPantalla(pend); x.strokeStyle = RED; x.lineWidth = 4; x.beginPath(); x.arc(p[0], p[1], 10, 0, 7); x.stroke(); x.fillStyle = RED; x.beginPath(); x.arc(p[0], p[1], 3, 0, 7); x.fill(); }
 }
 // el rótulo dice la escala elegida y no cambia; la barra se dibuja con el mapa y crece con él
 function leyenda() {
   const barM = S * 2 / 100, l = barM / mpp(), x0 = Math.max(16, W < 700 ? 18 : W * .026), y0 = $("abajo").getBoundingClientRect().top - 26, falso = Math.abs(z - 1) > .004;
+  if (bajo) {
+    const y = pisoL, rt = t("Escala ", "Scale ") + esc(S), m = metros(barM); x.font = "italic 800 17px Jost"; const w = x.measureText(rt).width, x1 = x0 + w + 16; x.font = "600 12px Archivo"; const wm = x.measureText(m).width;
+    x.fillStyle = "rgba(11,11,11,.82)"; x.fillRect(x0 - 12, y - 34, Math.min((lado || W) - x0 + 6, w + l + wm + 48), 34); x.textAlign = "left"; x.fillStyle = "#fff"; x.fillText(m, x1 + l + 8, y - 12);
+    x.save(); x.beginPath(); x.rect(x1 - 1, y - 24, W - x1 - 12, 14); x.clip(); for (let i = 0; i < 4; i++) { x.fillStyle = i % 2 ? "#0b0b0b" : "#fff"; x.fillRect(x1 + l * i / 4, y - 21, l / 4, 8); } x.strokeStyle = "#fff"; x.lineWidth = 1.5; x.strokeRect(x1, y - 21, l, 8); x.restore();
+    x.font = "italic 800 17px Jost"; x.fillStyle = falso ? "#a8a8a8" : "#fff"; x.fillText(rt, x0, y - 11); if (falso) { x.strokeStyle = RED; x.lineWidth = 3; x.beginPath(); x.moveTo(x0 - 3, y - 17); x.lineTo(x0 + w + 3, y - 17); x.stroke(); }
+    return;
+  }
   x.font = "italic 800 17px Jost"; const rot = t("Escala ", "Scale ") + esc(S), wr = x.measureText(rot).width, ancho = Math.max(wr, l + 40) + 24;
   x.fillStyle = "rgba(11,11,11,.82)"; x.fillRect(x0 - 12, y0 - 62, ancho, 76);
   x.fillStyle = falso ? "#a8a8a8" : "#fff"; x.textAlign = "left"; x.fillText(rot, x0, y0 - 38);
@@ -129,6 +137,7 @@ c.addEventListener("pointermove", e => {
     z = zMeta = clamp(pinza.z * d / (pinza.d || 1), .6, 4); const [cx, cy] = centro(), m = mpp(); off = [pinza.p[0] - (q[0] - cx) * m, pinza.p[1] + (q[1] - cy) * m]; acotar(); todo(); return;
   }
   if (!ini) return; const dx = p[0] - ini.p[0], dy = p[1] - ini.p[1]; ini.lejos = Math.max(ini.lejos, Math.hypot(dx, dy));
+  if (modo !== "mapa") tocada = true;
   if (modo === "a") A = [ini.A[0] + dx, ini.A[1] + dy]; else if (modo === "b") B = [ini.B[0] + dx, ini.B[1] + dy];
   else if (modo === "regla") { A = [ini.A[0] + dx, ini.A[1] + dy]; B = [ini.B[0] + dx, ini.B[1] + dy]; }
   else if (modo === "mapa") { const m = mpp(); off = [ini.off[0] - dx * m, ini.off[1] + dy * m]; acotar(); }
@@ -141,7 +150,7 @@ function suelta(e) {
   modo = null; ini = null; c.classList.remove("mueve");
 }
 c.addEventListener("pointerup", suelta); c.addEventListener("pointercancel", suelta);
-function tocar(q) {
+function tocar(q) { tocada = true;
   if (!pend) { pend = aTerreno(q); todo(); return; }
   A = aPantalla(pend); B = [...q]; pend = null; todo();
 }
@@ -182,6 +191,6 @@ const todo = () => { textos(); pedir(); };
 if (EN) { document.documentElement.lang = "en"; document.title = "How long is one centimetre? · Miguel Cubillos"; $("caja").href = "../index.html?lang=en#laboratorio"; c.setAttribute("aria-label", "Orthophoto of Bogotá around the Calle 72 Metro station, with a red ruler"); }
 $("h").textContent = t("¿Cuánto mide un centímetro?", "How long is one centimetre?");
 textos(); medidas(); regla4(); textos(); medidas();
-addEventListener("resize", () => { const w0 = W; medidas(); if (W !== w0 || A[0] > W || B[0] > W) regla4(); if (!$("cal").hidden) ponCal(); todo(); });
+addEventListener("resize", () => { const w0 = W; medidas(); if (W !== w0 || A[0] > W || B[0] > W || bajo && !tocada) regla4(); if (!$("cal").hidden) ponCal(); todo(); });
 await document.fonts.load("italic 800 20px Jost"); await document.fonts.load("600 13px Archivo"); todo();
 window.Escala = { get estado() { return { S, z, pxcm, calibrado, A: [...A], B: [...B], cm: cmDe(), terreno: cmDe() * S / z / 100, LADO, mpp: mpp() }; }, poner: s => { S = s; z = zMeta = 1; todo(); }, regla4: () => { regla4(); todo(); }, zoom: v => { zoomA(v, centro()); zMeta = z; todo(); } };

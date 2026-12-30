@@ -915,6 +915,7 @@ html.calm .hero-map canvas.live,html.calm .hero-map.live-on .layer{transition:no
 .case-grid{gap:64px 36px}.case h3{font-size:27px}.case-n>span,.case-l{font-size:15px}.hero-proof li>span{font-size:15px}
 }
 @media(max-width:640px){.hero{gap:10px;padding-top:82px}.hero .hero-copy{display:contents}.hero .edition-line{order:0}.hero .hero-kicker{order:1;margin:6px 0 2px}.hero h1{order:2}.hero .hero-map{order:3;min-height:0;height:min(88vw,40svh);margin:0 -12px}.hero .hero-map figcaption>span[lang]{display:none}.hero .hero-map figcaption>.cap-live{display:inline}.hero .hero-map .layer{inset:0 0 62px}.hero .ctas{order:4;margin-top:2px;flex-direction:row;flex-wrap:wrap;gap:8px}.hero .ctas .btn{flex:1 1 auto;justify-content:center;text-align:center}.hero .ctas .btn.solid{flex-basis:100%}.hero .lead{order:5;margin-top:14px}.hero .hero-proof{order:6}.hero .hero-word{font-size:21vw}}
+@media(pointer:coarse){html.menu-open body{cursor:pointer}}
 .visits{margin:clamp(64px,11vh,120px) 0 0;color:var(--muted);font:400 14px/1.5 var(--text)}
 .visits[hidden]{display:none}
 .visits p,.visits ul{margin:0;padding:0}
